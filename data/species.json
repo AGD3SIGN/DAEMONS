@@ -320,7 +320,7 @@
     ],
     "evolutions": [],
     "cmdb": { "category": "Slug / Thermal Paste", "entry": "Made entirely of thermal paste and always uses too much. Leaves a silver trail across every CPU it crawls over." } },
-  { "id": "pixelsier", "number": 39, "name": "Pixelsier", "demo": false, "types": ["hardware"],
+  { "id": "pixelsier", "number": 39, "name": "Pixelsier", "demo": true, "types": ["hardware"],
     "base_stats": { "uptime": 45, "throughput": 40, "hardening": 40, "compute": 95, "encryption": 60, "bandwidth": 90 },
     "growth_rate": "medium_fast", "catch_rate": 75, "base_exp": 110, "log_yield": { "compute": 2 },
     "learnset": [
@@ -329,7 +329,7 @@
     ],
     "evolutions": [],
     "cmdb": { "category": "Tarsier / Graphics Card", "entry": "Its huge eyes render everything they see, one pixel at a time. The fans on its back spin up when it gets excited." } },
-  { "id": "tieweaver", "number": 40, "name": "Tieweaver", "demo": false, "types": ["hardware", "network"],
+  { "id": "tieweaver", "number": 40, "name": "Tieweaver", "demo": true, "types": ["hardware", "network"],
     "base_stats": { "uptime": 50, "throughput": 65, "hardening": 55, "compute": 50, "encryption": 55, "bandwidth": 80 },
     "growth_rate": "medium_fast", "catch_rate": 110, "base_exp": 100, "log_yield": { "bandwidth": 2 },
     "learnset": [
@@ -338,7 +338,7 @@
     ],
     "evolutions": [],
     "cmdb": { "category": "Weaver Bird / Cable Management", "entry": "Weaves loose cables into tidy bundles and ties them off with zip ties. Can't pass a tangle without fixing it." } },
-  { "id": "spinode", "number": 41, "name": "Spinode", "demo": false, "types": ["network"],
+  { "id": "spinode", "number": 41, "name": "Spinode", "demo": true, "types": ["network"],
     "base_stats": { "uptime": 40, "throughput": 45, "hardening": 40, "compute": 50, "encryption": 45, "bandwidth": 60 },
     "growth_rate": "medium_fast", "catch_rate": 190, "base_exp": 52, "log_yield": { "bandwidth": 1 },
     "learnset": [
@@ -366,7 +366,7 @@
     ],
     "evolutions": [],
     "cmdb": { "category": "Spider / World Wide Web", "entry": "Its web spans the whole valley, and every strand carries traffic. It feels a new device join from miles away." } },
-  { "id": "calfiber", "number": 44, "name": "Calfiber", "demo": false, "types": ["network"], "art": { "flip_back": true },
+  { "id": "calfiber", "number": 44, "name": "Calfiber", "demo": true, "types": ["network"], "art": { "flip_back": true },
     "base_stats": { "uptime": 65, "throughput": 55, "hardening": 50, "compute": 55, "encryption": 50, "bandwidth": 45 },
     "growth_rate": "slow", "catch_rate": 120, "base_exp": 66, "log_yield": { "uptime": 1 },
     "learnset": [
@@ -385,7 +385,7 @@
     ],
     "evolutions": [],
     "cmdb": { "category": "Orca / Undersea Cable", "entry": "Lays internet cable across the valley's lake floor. A few of them keep the whole region online." } },
-  { "id": "proxkit", "number": 46, "name": "Proxkit", "demo": false, "types": ["network"],
+  { "id": "proxkit", "number": 46, "name": "Proxkit", "demo": true, "types": ["network"],
     "base_stats": { "uptime": 45, "throughput": 60, "hardening": 40, "compute": 45, "encryption": 40, "bandwidth": 75 },
     "growth_rate": "medium_fast", "catch_rate": 150, "base_exp": 60, "log_yield": { "bandwidth": 1 },
     "learnset": [

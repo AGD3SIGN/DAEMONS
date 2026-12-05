@@ -301,7 +301,7 @@ Trading / Sync, online features, Hard mode, secret upgrades, new regions, Steam 
 - [ ] Whether Ransom trainers use corrupted starters
 - [ ] Level cap number per Cert
 - [ ] Optional side areas: names and contents per act
-- [ ] Which expansion creatures join the demo roster
+- [x] Which expansion creatures join the demo roster (2026-12-05: Pixelsier, Tieweaver, Spinode, Calfiber, Proxkit; demo = 30 Forgelings, see data/demo_roster.json)
 - [ ] Code/ID rename (`DMN-###` → `HXF-###`, class and file names)
 - [ ] Balancing: corrupted stat mods, encounter `corrupted_chance` per area
 - [ ] Price and free vs. paid expansion split

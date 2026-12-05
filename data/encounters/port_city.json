@@ -21,12 +21,6 @@
         "max": 14
       },
       {
-        "species": "jellyband",
-        "rarity": "uncommon",
-        "min": 12,
-        "max": 14
-      },
-      {
         "species": "phishgill",
         "rarity": "uncommon",
         "min": 12,
@@ -37,12 +31,6 @@
         "rarity": "rare",
         "min": 12,
         "max": 13
-      },
-      {
-        "species": "tieweaver",
-        "rarity": "rare",
-        "min": 13,
-        "max": 14
       }
     ]
   }

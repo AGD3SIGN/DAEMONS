@@ -21,41 +21,17 @@
         "max": 33
       },
       {
-        "species": "servurtle",
-        "rarity": "uncommon",
-        "min": 31,
-        "max": 33,
-        "corrupted_chance": 0.15
-      },
-      {
-        "species": "transistant",
-        "rarity": "uncommon",
-        "min": 31,
-        "max": 33
-      },
-      {
         "species": "badgerpot",
         "rarity": "uncommon",
         "min": 31,
         "max": 33
       },
       {
-        "species": "doublesting",
+        "species": "servurtle",
         "rarity": "uncommon",
         "min": 31,
-        "max": 33
-      },
-      {
-        "species": "lockling",
-        "rarity": "uncommon",
-        "min": 31,
-        "max": 32
-      },
-      {
-        "species": "hashling",
-        "rarity": "uncommon",
-        "min": 31,
-        "max": 33
+        "max": 33,
+        "corrupted_chance": 0.15
       },
       {
         "species": "wormhole",
@@ -64,13 +40,7 @@
         "max": 33
       },
       {
-        "species": "pufflet",
-        "rarity": "rare",
-        "min": 31,
-        "max": 33
-      },
-      {
-        "species": "cuckling",
+        "species": "murmuroute",
         "rarity": "rare",
         "min": 31,
         "max": 33

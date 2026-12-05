@@ -15,22 +15,10 @@
         "max": 18
       },
       {
-        "species": "wormby",
-        "rarity": "uncommon",
-        "min": 15,
-        "max": 17
-      },
-      {
         "species": "dillodisk",
         "rarity": "uncommon",
         "min": 15,
         "max": 17
-      },
-      {
-        "species": "fanbat",
-        "rarity": "uncommon",
-        "min": 16,
-        "max": 18
       },
       {
         "species": "logster",
@@ -48,18 +36,6 @@
         "species": "servurtle",
         "rarity": "rare",
         "min": 16,
-        "max": 17
-      },
-      {
-        "species": "pasteslug",
-        "rarity": "rare",
-        "min": 16,
-        "max": 18
-      },
-      {
-        "species": "synclet",
-        "rarity": "rare",
-        "min": 15,
         "max": 17
       },
       {

@@ -3,42 +3,17 @@
   "zones": {
     "cable_tangle": [
       {
-        "species": "wormby",
-        "rarity": "common",
-        "min": 20,
-        "max": 22
-      },
-      {
-        "species": "spigeon",
-        "rarity": "common",
-        "min": 20,
-        "max": 22
-      },
-      {
-        "species": "fanbat",
-        "rarity": "uncommon",
-        "min": 21,
-        "max": 23,
-        "corrupted_chance": 0.35
-      },
-      {
         "species": "clawptop",
-        "rarity": "uncommon",
+        "rarity": "common",
         "min": 20,
         "max": 22
       },
       {
         "species": "servurtle",
-        "rarity": "uncommon",
+        "rarity": "common",
         "min": 21,
         "max": 23,
         "corrupted_chance": 0.35
-      },
-      {
-        "species": "nutcache",
-        "rarity": "uncommon",
-        "min": 20,
-        "max": 22
       },
       {
         "species": "ratkit",
@@ -47,10 +22,10 @@
         "max": 22
       },
       {
-        "species": "coolippo",
-        "rarity": "rare",
-        "min": 21,
-        "max": 23
+        "species": "hummodem",
+        "rarity": "uncommon",
+        "min": 20,
+        "max": 22
       },
       {
         "species": "synclet",

@@ -9,26 +9,8 @@
         "max": 14
       },
       {
-        "species": "cablesnake",
-        "rarity": "common",
-        "min": 11,
-        "max": 13
-      },
-      {
         "species": "ramster",
-        "rarity": "uncommon",
-        "min": 11,
-        "max": 13
-      },
-      {
-        "species": "hummodem",
-        "rarity": "uncommon",
-        "min": 11,
-        "max": 13
-      },
-      {
-        "species": "clawptop",
-        "rarity": "uncommon",
+        "rarity": "common",
         "min": 11,
         "max": 13
       },
@@ -40,12 +22,6 @@
       },
       {
         "species": "tieweaver",
-        "rarity": "rare",
-        "min": 12,
-        "max": 14
-      },
-      {
-        "species": "coolippo",
         "rarity": "rare",
         "min": 12,
         "max": 14

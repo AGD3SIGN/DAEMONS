@@ -15,12 +15,6 @@
         "max": 20
       },
       {
-        "species": "tieweaver",
-        "rarity": "uncommon",
-        "min": 18,
-        "max": 20
-      },
-      {
         "species": "pasteslug",
         "rarity": "uncommon",
         "min": 18,
@@ -33,22 +27,10 @@
         "max": 19
       },
       {
-        "species": "synclet",
-        "rarity": "uncommon",
-        "min": 17,
-        "max": 19
-      },
-      {
         "species": "meerstat",
         "rarity": "uncommon",
         "min": 18,
         "max": 20
-      },
-      {
-        "species": "beavbit",
-        "rarity": "uncommon",
-        "min": 17,
-        "max": 19
       },
       {
         "species": "cuckling",
@@ -61,24 +43,6 @@
         "rarity": "uncommon",
         "min": 17,
         "max": 19
-      },
-      {
-        "species": "pixelsier",
-        "rarity": "rare",
-        "min": 18,
-        "max": 20
-      },
-      {
-        "species": "transistant",
-        "rarity": "rare",
-        "min": 19,
-        "max": 21
-      },
-      {
-        "species": "murmuroute",
-        "rarity": "rare",
-        "min": 17,
-        "max": 20
       },
       {
         "species": "pupkey",

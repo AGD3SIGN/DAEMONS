@@ -22,18 +22,6 @@
         "max": 26
       },
       {
-        "species": "pasteslug",
-        "rarity": "uncommon",
-        "min": 25,
-        "max": 27
-      },
-      {
-        "species": "deskclaw",
-        "rarity": "uncommon",
-        "min": 25,
-        "max": 27
-      },
-      {
         "species": "beavbit",
         "rarity": "uncommon",
         "min": 24,
@@ -46,10 +34,10 @@
         "max": 26
       },
       {
-        "species": "coolapotamus",
-        "rarity": "rare",
-        "min": 27,
-        "max": 28
+        "species": "jellyband",
+        "rarity": "uncommon",
+        "min": 24,
+        "max": 26
       },
       {
         "species": "pufflet",
