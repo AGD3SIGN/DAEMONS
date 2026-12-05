@@ -212,6 +212,7 @@
         "pizza_friday",
         "hard_reboot",
         "firewall_rule",
+        "ctrl_z",
         "thumb_drive",
         "encrypted_key",
         "hardware_token"

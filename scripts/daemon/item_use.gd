@@ -22,8 +22,9 @@ static func use_on(item_id: String, d: DaemonInstance) -> Dictionary:
 	return result
 
 
-## Items used on nothing in particular (Firewall Rule, Ctrl+Z, keys). Same return shape.
-static func use_in_field(item_id: String) -> Dictionary:
+## Items used on nothing in particular (Firewall Rule, Ctrl+Z, keys). Same return shape. Ctrl+Z also returns
+## "warp": {"map", "spawn"} (the dungeon's "escape" point, data/maps), which the Overworld does once the menu closes.
+static func use_in_field(item_id: String, map_id: String = "") -> Dictionary:
 	if int(GameState.bag.get(item_id, 0)) <= 0:
 		return {"ok": false, "messages": ["You don't have any."]}
 	var item := DataRegistry.get_item(item_id)
@@ -35,7 +36,12 @@ static func use_in_field(item_id: String) -> Dictionary:
 			_consume(item_id)
 			return {"ok": true, "messages": ["You applied a %s. Weaker wild Forgelings will be blocked." % item["name"]]}
 		"escape":
-			return {"ok": false, "messages": ["Ctrl+Z only works inside dungeons."]}
+			var here := map_id if not map_id.is_empty() else String(GameState.location.get("map", ""))
+			var to: Variant = DataRegistry.get_map(here).get("escape") if not here.is_empty() else null
+			if typeof(to) != TYPE_DICTIONARY:
+				return {"ok": false, "messages": ["Ctrl+Z only works inside dungeons."]}
+			_consume(item_id)
+			return {"ok": true, "messages": ["You press Ctrl+Z. The last few rooms undo themselves..."], "warp": to}
 		"capture":
 			return {"ok": false, "messages": ["Quarantine Keys only work in wild battles."]}
 	return {"ok": false, "messages": ["That can't be used right now."]}

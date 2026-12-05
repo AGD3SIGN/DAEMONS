@@ -149,7 +149,10 @@
     "how": "Port City, top right: walk to the end of the pier where Pyrewall used to stand.",
     "resolved": "Harbor IT: An outside login, using Pyrewall's own certificate? Only the security office issues those. ...Huh.",
     "reward": {
-      "credits": 2000
+      "credits": 2000,
+      "items": {
+        "root_key": 1
+      }
     },
     "opens_when": {
       "flag": "pyrewall_taken"

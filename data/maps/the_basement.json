@@ -149,5 +149,9 @@
       "item": "hard_reboot",
       "flag": "hidden_basement_reboot"
     }
-  ]
+  ],
+  "escape": {
+    "map": "port_city",
+    "spawn": "from_basement"
+  }
 }

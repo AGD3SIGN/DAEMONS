@@ -314,3 +314,27 @@ func test_every_item_description_fits_the_menu() -> void:
 		assert_lte(width.y, font.get_height(size) * 2.0 + 4.0, "%s fits in two lines: %s" % [id, desc])
 	var source := FileAccess.get_file_as_string("res://scripts/ui/field_menus.gd")
 	assert_string_contains(source, "_hide_talk()\n\t\tvar r := await list.choose(\"BUY")
+
+
+func test_ctrl_z_undoes_a_dungeon_and_only_a_dungeon() -> void:
+	GameState.bag = {"ctrl_z": 2}
+	var out := ItemUse.use_in_field("ctrl_z", "port_city")
+	assert_false(out["ok"], "no escape outside dungeons")
+	assert_eq(GameState.bag["ctrl_z"], 2, "not used up")
+	out = ItemUse.use_in_field("ctrl_z", "the_basement")
+	assert_true(out["ok"])
+	assert_eq(out["warp"], {"map": "port_city", "spawn": "from_basement"})
+	assert_eq(GameState.bag["ctrl_z"], 1)
+
+
+func test_every_escape_lands_on_a_real_spawn() -> void:
+	var found := 0
+	for map_id in DataRegistry.map_ids():
+		var to: Variant = DataRegistry.get_map(map_id).get("escape")
+		if typeof(to) != TYPE_DICTIONARY:
+			continue
+		found += 1
+		var dest := DataRegistry.get_map(String(to["map"]))
+		assert_false(dest.is_empty(), "%s escapes to a real map" % map_id)
+		assert_true(dest.get("spawns", {}).has(String(to["spawn"])), "%s escapes to a real spawn" % map_id)
+	assert_gte(found, 3, "the dungeons have an escape")

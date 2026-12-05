@@ -199,5 +199,9 @@
       "y": 1,
       "dialogue": "hexforge_gate"
     }
-  ]
+  ],
+  "escape": {
+    "map": "devops_heights",
+    "spawn": "from_data_center"
+  }
 }

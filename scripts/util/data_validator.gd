@@ -316,6 +316,10 @@ func validate_map(m: Variant, map_id: String) -> PackedStringArray:
 	_string(m, "name", where)
 	if m.has("tint") and (typeof(m["tint"]) != TYPE_STRING or not Color.html_is_valid(m["tint"])):
 		_err(where, "'tint' must be a hex color")
+	if m.has("escape"):  # where Ctrl+Z takes you from this dungeon
+		var esc: Variant = m["escape"]
+		if typeof(esc) != TYPE_DICTIONARY or not esc.has("map") or not esc.has("spawn"):
+			_err(where, "'escape' must be {\"map\": id, \"spawn\": name}")
 	if m.has("battle_zone") and not String(m["battle_zone"]) in BattleStyle.ZONES:
 		_err(where, "'battle_zone' must be one of: %s" % ", ".join(PackedStringArray(BattleStyle.ZONES.keys())))
 	var legend: Variant = m.get("legend")

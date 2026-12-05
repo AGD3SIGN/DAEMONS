@@ -549,6 +549,11 @@ func open_pause(app: String = "") -> void:
 	player.input_enabled = false
 	AudioManager.play_sfx("select")
 	await field_menus.open_pause(app)
+	if not field_menus.escape_warp.is_empty():
+		var to := field_menus.escape_warp
+		field_menus.escape_warp = {}
+		await warp_to(String(to["map"]), String(to["spawn"]))
+		return
 	_busy = false
 	player.input_enabled = true
 	await check_progress()

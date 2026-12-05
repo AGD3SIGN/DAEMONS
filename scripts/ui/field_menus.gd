@@ -18,6 +18,8 @@ const POCKET_NAMES := {"items": "ITEMS", "keys": "QUARANTINE KEYS", "scripts": "
 const DEBUG_MENU := "res://scenes/debug/debug_menu.tscn"
 
 var world: Overworld
+## Set when Ctrl+Z worked: the phone closes and the Overworld warps here ({"map", "spawn"}).
+var escape_warp: Dictionary = {}
 var list: MenuList
 var side: MenuList      # top-right: pause, rack, shop
 var sub: MenuList       # bottom-right: small submenus over a list (SUMMARY/SWAP, USE/TOSS)
@@ -119,6 +121,8 @@ func open_pause(start_app: String = "") -> void:
 				SceneRouter.goto(DEBUG_MENU)
 				return
 		_hide_talk()  # e.g. "Saved." must not linger over the next app (Brandon, 2026-11-15)
+		if not escape_warp.is_empty():
+			break  # Ctrl+Z: put the phone away and leave the dungeon
 		app = ""
 		start_app = ""
 
@@ -814,6 +818,8 @@ func bag_screen() -> void:
 		match choice["index"]:
 			0:
 				await _use_item(item_id)
+				if not escape_warp.is_empty():
+					break
 			1:
 				await _toss(item_id)
 	list.close()
@@ -896,10 +902,12 @@ func _use_item(item_id: String) -> void:
 		if r["action"] == "pick":
 			await _use_on(item_id, GameState.active_stack[r["index"]])
 	else:
-		var result := ItemUse.use_in_field(item_id)
+		var result := ItemUse.use_in_field(item_id, world.map.map_id if world != null and world.map != null else "")
 		if result["ok"]:
 			Progress.count("items_used")
 		await _say_all(result["messages"])
+		if result.has("warp"):
+			escape_warp = result["warp"]
 
 
 func _toss(item_id: String) -> void:
