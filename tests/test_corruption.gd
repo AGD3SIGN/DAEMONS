@@ -40,10 +40,12 @@ func test_stat_mods_only_while_corrupted() -> void:
 	var clean := d.stats()
 	d.is_corrupted = true
 	var bad := d.stats()
-	assert_eq(bad["throughput"], floori(clean["throughput"] * 1.10))
-	assert_eq(bad["encryption"], floori(clean["encryption"] * 0.90))
+	assert_eq(bad["throughput"], floori(clean["throughput"] * 1.15))
+	assert_eq(bad["compute"], floori(clean["compute"] * 1.10))
+	assert_eq(bad["hardening"], floori(clean["hardening"] * 0.90))
+	assert_eq(bad["encryption"], floori(clean["encryption"] * 0.85))
 	assert_eq(bad["uptime"], clean["uptime"], "Uptime is never modified")
-	assert_eq(bad["compute"], clean["compute"])
+	assert_eq(bad["bandwidth"], clean["bandwidth"])
 	d.is_corrupted = false
 	assert_eq(d.stats(), clean, "back to normal once cleaned")
 
@@ -233,3 +235,68 @@ func test_validation_rejects_corruption_before_the_power_plant() -> void:
 	var raw := DataRegistry.read_raw(PackedStringArray())
 	raw["encounters"]["route_2"]["zones"]["cable_tangle"][1]["corrupted_chance"] = 0.3
 	assert_string_contains("\n".join(DataValidator.new().validate(raw)), "no corrupted Forgelings before the Power Plant")
+
+
+## Balanced 2026-12-05: corruption makes a glass cannon (hits harder, breaks easier), never a free upgrade,
+## and how often it shows up follows the story: first seen at the Power Plant, worst at the forge.
+func test_corruption_is_a_trade_not_a_buff() -> void:
+	for id: String in DataRegistry.species:
+		var s: Dictionary = DataRegistry.species[id]
+		if not s.has("corrupted"):
+			continue
+		var mods: Dictionary = s["corrupted"]["stat_mods"]
+		var net := 0.0
+		for stat: String in mods:
+			net += float(mods[stat]) - 1.0
+		assert_almost_eq(net, 0.0, 0.051, "%s: offense up, defense down, about even" % id)
+		assert_gt(float(mods.get("throughput", 1.0)) + float(mods.get("compute", 1.0)), 2.0, "%s hits harder" % id)
+
+
+func test_corrupted_chance_follows_the_story() -> void:
+	var chance := {}
+	for map_id: String in ["power_plant", "abandoned_data_center", "cloud_summit", "secops_fortress"]:
+		var top := 0.0
+		for zone: Array in DataRegistry.encounters[map_id]["zones"].values():
+			for slot: Dictionary in zone:
+				top = maxf(top, float(slot.get("corrupted_chance", 0.0)))
+		chance[map_id] = top
+	assert_between(chance["power_plant"], 0.1, 0.25, "the reveal: rare enough to be a surprise")
+	assert_gt(chance["abandoned_data_center"], chance["power_plant"], "the forge is where it comes from")
+	for map_id: String in chance:
+		assert_lte(chance[map_id], chance["abandoned_data_center"], "%s is never worse than the forge" % map_id)
+	assert_lt(chance["secops_fortress"], chance["cloud_summit"], "SecOps keeps its own floor cleaner")
+
+
+## 2026-12-05 (Brandon: "That would make sense"): Ransom runs corrupted starters, taken from the same e-waste
+## bins as yours. Only after the reveal: no trainer before the Power Plant has an ERR:: Forgeling.
+func test_ransom_runs_corrupted_starters_only_after_the_reveal() -> void:
+	var starters := ["chipmunk", "munkboard", "mainmunk", "pingo", "pengwan", "emperoute", "glowbit", "scriptfly", "compilume"]
+	for id in starters:
+		assert_true(DaemonInstance.can_be_corrupted(id), id)
+	var seen := {}
+	for map_id in DataRegistry.map_ids():
+		for e: Dictionary in DataRegistry.get_map(map_id).get("events", []):
+			if not e.has("trainer"):
+				continue
+			for entry: Array in DataRegistry.trainers[e["trainer"]]["team"]:
+				if entry.size() > 2 and entry[2]:
+					assert_false(map_id in DataValidator.PRE_POWER_PLANT_AREAS, "%s on %s is before the reveal" % [e["trainer"], map_id])
+					assert_true(String(DataRegistry.trainers[e["trainer"]]["name"]).begins_with("Phisher"), "only Ransom")
+					seen[entry[0]] = true
+	for line in [["chipmunk", "munkboard", "mainmunk"], ["pingo", "pengwan", "emperoute"], ["glowbit", "scriptfly", "compilume"]]:
+		assert_true(line.any(func(id: String) -> bool: return seen.has(id)), "an ERR:: %s line on a Ransom team" % line[0])
+
+
+func test_a_trainer_can_send_out_a_corrupted_forgeling() -> void:
+	var cfg := BattleScene.trainer_config("phisher_phelix")
+	var scene: BattleScene = load(BattleScene.SCENE).instantiate()
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 4
+	GameState.add_daemon(DaemonInstance.create("pingo", 30, rng, 1))
+	cfg["time_scale"] = 0.0
+	scene.setup(cfg)
+	var foes: Array = scene.state.sides[1].stack
+	assert_false(foes[0].is_corrupted)
+	assert_true(foes[1].is_corrupted)
+	assert_eq(foes[1].display_name(), "ERR::MUNKBOARD")
+	scene.free()

@@ -19,7 +19,7 @@
         "rarity": "uncommon",
         "min": 21,
         "max": 23,
-        "corrupted_chance": 0.5
+        "corrupted_chance": 0.35
       },
       {
         "species": "clawptop",
@@ -32,7 +32,7 @@
         "rarity": "uncommon",
         "min": 21,
         "max": 23,
-        "corrupted_chance": 0.5
+        "corrupted_chance": 0.35
       },
       {
         "species": "nutcache",

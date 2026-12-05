@@ -25,7 +25,7 @@
         "rarity": "uncommon",
         "min": 31,
         "max": 33,
-        "corrupted_chance": 0.3
+        "corrupted_chance": 0.15
       },
       {
         "species": "transistant",

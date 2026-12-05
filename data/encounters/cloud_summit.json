@@ -55,7 +55,7 @@
         "rarity": "rare",
         "min": 29,
         "max": 31,
-        "corrupted_chance": 0.4
+        "corrupted_chance": 0.25
       },
       {
         "species": "murmuroute",
