@@ -47,6 +47,22 @@
 - flag 'trainer_kevin_rival_2_pingo' is set but never checked (fine for bookkeeping)
 - flag 'trainer_kevin_rival_2_glowbit' is set but never checked (fine for bookkeeping)
 - flag 'trainer_kevin_rival_2_chipmunk' is set but never checked (fine for bookkeeping)
+- flag 'goal_a1_report_in' is set but never checked (fine for bookkeeping)
+- flag 'goal_a1_report_in_done' is set but never checked (fine for bookkeeping)
+- flag 'goal_a1_onboarding' is set but never checked (fine for bookkeeping)
+- flag 'goal_a1_onboarding_done' is set but never checked (fine for bookkeeping)
+- flag 'goal_a1_patch_town_done' is set but never checked (fine for bookkeeping)
+- dialogue 'goal_a1_report_in' is never used
+- dialogue 'goal_a1_report_in_nudge_1' is never used
+- dialogue 'goal_a1_report_in_nudge_2' is never used
+- dialogue 'goal_a1_report_in_nudge_3' is never used
+- dialogue 'goal_a1_onboarding' is never used
+- dialogue 'goal_a1_onboarding_nudge_1' is never used
+- dialogue 'goal_a1_onboarding_nudge_2' is never used
+- dialogue 'goal_a1_patch_town' is never used
+- dialogue 'goal_a1_patch_town_nudge_1' is never used
+- dialogue 'goal_a1_patch_town_nudge_2' is never used
+- dialogue 'goal_a1_patch_town_nudge_3' is never used
 - dialogue 'pipeline_notes' is never used
 - dialogue 'hx_a5_forge' is never used
 - dialogue 'hx_a5_sudofox_stolen' is never used
