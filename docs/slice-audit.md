@@ -39,8 +39,8 @@
 - flag 'trainer_kevin_rival_3_pingo' is set but never checked (fine for bookkeeping)
 - flag 'trainer_kevin_rival_3_glowbit' is set but never checked (fine for bookkeeping)
 - flag 'trainer_kevin_rival_3_chipmunk' is set but never checked (fine for bookkeeping)
-- flag 'corruption_revealed' is set but never checked (fine for bookkeeping)
 - flag 'hq_traced' is set but never checked (fine for bookkeeping)
+- flag 'pyrewall_restored' is set but never checked (fine for bookkeeping)
 - flag 'trainer_kevin_rival_1_pingo' is set but never checked (fine for bookkeeping)
 - flag 'trainer_kevin_rival_1_glowbit' is set but never checked (fine for bookkeeping)
 - flag 'trainer_kevin_rival_1_chipmunk' is set but never checked (fine for bookkeeping)
@@ -93,7 +93,7 @@
 - dialogue 'hx_a3_kevin_trouble_3' is never used
 - dialogue 'hx_a2_dead_zone_signal' is never used
 - dialogue 'hx_a2_kevin_trouble_1' is never used
-- maps reachable: 24 of 24; arrival points: 47
+- maps reachable: 25 of 25; arrival points: 49
 - trainer kevin_rival_3_pingo: levels [23, 21, 22]
 - trainer kevin_rival_3_glowbit: levels [23, 21, 22]
 - trainer kevin_rival_3_chipmunk: levels [23, 21, 22]

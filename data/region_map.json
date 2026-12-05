@@ -108,7 +108,8 @@
       "x": 128,
       "y": 112,
       "maps": [
-        "abandoned_data_center"
+        "abandoned_data_center",
+        "the_hexforge"
       ],
       "blurb": "Decommissioned years ago. The lights are still on."
     },

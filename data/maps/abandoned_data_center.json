@@ -17,7 +17,7 @@
     "\"": "cable_tangle"
   },
   "rows": [
-    "IIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+    "IIIIIIIIIIIIIIIIIIIIIIIIIIIMII",
     "I____cccccccccccccccccccc____I",
     "I____________________________I",
     "I____________________________I",
@@ -54,6 +54,11 @@
       "x": 14,
       "y": 24,
       "facing": "up"
+    },
+    "from_hexforge": {
+      "x": 27,
+      "y": 1,
+      "facing": "down"
     }
   },
   "events": [
@@ -172,6 +177,27 @@
       "y": 24,
       "item": "hardware_token",
       "flag": "hidden_dc_token"
+    },
+    {
+      "type": "warp",
+      "x": 27,
+      "y": 0,
+      "to_map": "the_hexforge",
+      "to_spawn": "south"
+    },
+    {
+      "type": "barrier",
+      "x": 27,
+      "y": 1,
+      "open_flags": [
+        "corruption_revealed"
+      ]
+    },
+    {
+      "type": "sign",
+      "x": 24,
+      "y": 1,
+      "dialogue": "hexforge_gate"
     }
   ]
 }

@@ -5,6 +5,10 @@ extends MapEvent
 ## frames), says its "dialogue" if it has one, and a wild battle starts. Catching or beating it sets
 ## "flag", which keeps it off the map for good; running or losing leaves it waiting. "requires_flag"
 ## keeps it away until the story gets there.
+## Story options (2026-12-05, the Pyrewall arc): "battle": false makes it watch-only (wings and dialogue, no fight;
+## "flag" is then the story flag that sends it away). "uncatchable" and "flees_after" (turns) make the fight a story
+## fight: no Quarantine Keys, it breaks away on its own, and the flag is set on any ending but running.
+## A corrupted legendary is drawn with a glitch tint (GLITCH_TINT).
 ## Art: assets/sprites/overworld/<sprite>.png, one row of FRAME_SIZE poses standing on the bottom edge
 ## (tools/art_import/import_legendary_art.py overworld). "sprite" defaults to "<species>_overworld".
 
@@ -12,6 +16,7 @@ const FRAME_SIZE := Vector2i(40, 32)
 const IDLE_FRAME_TIME := 0.6
 const SPREAD_FRAME_TIME := 0.18
 const SPREAD_HOLD := 0.5
+const GLITCH_TINT := Color(1.0, 0.55, 0.75)
 
 @export var species_id: String = ""
 @export var level: int = 50
@@ -20,6 +25,9 @@ const SPREAD_HOLD := 0.5
 @export var flag: String = ""
 @export var requires_flag: String = ""
 @export var sprite_id: String = ""
+@export var battle: bool = true
+@export var uncatchable: bool = false
+@export var flees_after: int = 0
 
 var spreading := false
 var sprite: Sprite2D
@@ -39,6 +47,17 @@ func configure(data: Dictionary) -> void:
 	flag = data["flag"]
 	requires_flag = data.get("requires_flag", "")
 	sprite_id = data.get("sprite", species_id + "_overworld")
+	battle = data.get("battle", true)
+	uncatchable = data.get("uncatchable", false)
+	flees_after = int(data.get("flees_after", 0))
+
+
+## Extra battle config for the fight: the done flag, plus the story-fight keys.
+func battle_config() -> Dictionary:
+	var extra := {"done_flag": flag}
+	if uncatchable or flees_after > 0:
+		extra.merge({"uncatchable": uncatchable, "foe_flees_after": flees_after, "story": true})
+	return extra
 
 
 ## On the map right now: the story has reached it and it hasn't been caught or beaten.
@@ -54,6 +73,8 @@ func _ready() -> void:
 	sprite.texture = load(sprite_path(sprite_id))
 	sprite.centered = false
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	if corrupted:
+		sprite.modulate = GLITCH_TINT
 	sprite.hframes = maxi(1, sprite.texture.get_width() / FRAME_SIZE.x)
 	var tile := OverworldTiles.TILE_SIZE
 	sprite.offset = Vector2((tile - FRAME_SIZE.x) / 2, tile - FRAME_SIZE.y)  # centered, feet on its tile
@@ -85,6 +106,7 @@ func interact() -> void:
 	if world != null:
 		if not dialogue_id.is_empty():
 			await world.run_dialogue(dialogue_id)
-		await world.start_wild_battle(species_id, level, corrupted, {"done_flag": flag})
+		if battle:
+			await world.start_wild_battle(species_id, level, corrupted, battle_config())
 	spreading = false
 	sprite.frame = 0

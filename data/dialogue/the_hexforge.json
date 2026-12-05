@@ -1,0 +1,93 @@
+{
+  "hexforge_gate": [
+    {
+      "if_flag": "corruption_revealed",
+      "then": [
+        {
+          "text": "The encrypted gate's lock is scorched open. Someone didn't have the key, so they brought a bigger key."
+        },
+        {
+          "text": "Past it, something hums like a server room at full load."
+        }
+      ],
+      "else": [
+        {
+          "text": "AN ENCRYPTED GATE. ACCESS DENIED. CERTIFICATE NOT RECOGNIZED."
+        },
+        {
+          "text": "Behind it, something hums like a server room at full load. The floor is warm."
+        }
+      ]
+    }
+  ],
+  "hexforge_arrival": [
+    {
+      "text": "The Hexforge. The machine that compiled every Forgeling in Root Valley."
+    },
+    {
+      "text": "Its build queue is full of jobs nobody here submitted. Every one of them is tagged ERR::."
+    },
+    {
+      "text": "On the build plate in the middle, something big is wired down by a ring of thick cables."
+    },
+    {
+      "if_flag": "pyrewall_seen",
+      "then": [
+        {
+          "text": "Brick-wall wings. An orange glow, glitching magenta. ...That's Pyrewall. From Port 443."
+        }
+      ],
+      "else": [
+        {
+          "text": "Brick-wall wings. An orange glow, glitching magenta. Whatever it is, it used to guard something."
+        }
+      ]
+    }
+  ],
+  "hexforge_queue": [
+    {
+      "text": "BUILD QUEUE: 2,048 jobs. Owner: unknown. Priority: yes."
+    },
+    {
+      "text": "The oldest job is called 'firewall_override_FINAL_v2_actualfinal'."
+    }
+  ],
+  "hexforge_console": [
+    {
+      "text": "The forge console shows a session that isn't yours: REMOTE / PORT 443 / CERTIFICATE: PYREWALL."
+    },
+    {
+      "text": "Somebody is logging in with Pyrewall's own badge."
+    }
+  ],
+  "pyrewall_forge": [
+    {
+      "text": "ERR::PYREWALL. Its certificate reads EXPIRED, then REVOKED, then a row of question marks."
+    },
+    {
+      "text": "The cables hum. It sees you and throws its wings open."
+    },
+    {
+      "text": "(Quarantine Keys can't lock on to something still wired into the forge. Just hold it off!)"
+    }
+  ],
+  "pyrewall_pulled": [
+    {
+      "text": "The cables snap tight. Every screen in the room flashes the same line:"
+    },
+    {
+      "text": "REMOTE SESSION OPENED. PULLING ASSET THROUGH PORT 443.",
+      "speaker": "Hexforge"
+    },
+    {
+      "text": "ERR::PYREWALL flickers once... and it's gone. The build plate is empty and still warm."
+    },
+    {
+      "text": "Whoever did that knew the port, knew the certificate, and knew exactly where Pyrewall lived."
+    },
+    {
+      "cmd": "sfx",
+      "id": "error"
+    }
+  ]
+}

@@ -105,5 +105,47 @@
       "stat": "wild_wins",
       "at_least": 1
     }
+  },
+  {
+    "id": "pyrewall_missing",
+    "number": 443,
+    "title": "Port 443 is unguarded",
+    "from": "Harbor IT",
+    "priority": "urgent",
+    "category": "side",
+    "text": "Pyrewall was pulled off the Port 443 dock through a remote session. The beacon is dark and the dock gate is open. Please find out who has it.",
+    "goal": {
+      "flag": "pyrewall_restored"
+    },
+    "goal_text": "Get Pyrewall back online at Port 443.",
+    "how": "Whoever pulled it used the Hexforge. Fix the forge and Pyrewall comes home.",
+    "resolved": "Harbor IT: Beacon's back! We have a ticket open for the 'OUT OF OFFICE' tape. Low priority.",
+    "reward": {
+      "credits": 2000
+    },
+    "opens_when": {
+      "flag": "pyrewall_taken"
+    }
+  },
+  {
+    "id": "pyrewall_home",
+    "number": 4430,
+    "title": "Pyrewall is back on the pier",
+    "from": "Harbor IT",
+    "priority": "urgent",
+    "category": "side",
+    "text": "Pyrewall is patched, cleaned and back on the Port 443 pier. It's asking every visitor for a valid certificate. It's also asking for a rematch. With you. Specifically.",
+    "goal": {
+      "flag": "pyrewall_settled"
+    },
+    "goal_text": "Meet Pyrewall at the end of the Port 443 pier.",
+    "how": "Port City, top right, the pier past the PORT 443 sign. It's Lv 70 and this time Quarantine Keys work. Bring your best Keys.",
+    "resolved": "Harbor IT: Pyrewall signed off on you. That's the first certificate it has ever issued.",
+    "reward": {
+      "credits": 5000
+    },
+    "opens_when": {
+      "flag": "postgame"
+    }
   }
 ]

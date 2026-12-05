@@ -187,11 +187,17 @@ func is_free() -> bool:
 	return not _busy
 
 
+## Two events can share a tile when the story swaps one for the other (Pyrewall at Port 443 in Act 2 and after
+## the game); the one you can talk to right now wins.
 func _event_at(cell: Vector2i) -> MapEvent:
+	var fallback: MapEvent = null
 	for event in events:
 		if event.cell == cell and not event is WarpEvent and not event is TriggerEvent and not event is BarrierEvent:
-			return event
-	return null
+			if event.can_interact():
+				return event
+			if fallback == null:
+				fallback = event
+	return fallback
 
 
 # --- stepping, warping, triggers ---------------------------------------------

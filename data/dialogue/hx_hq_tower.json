@@ -24,6 +24,10 @@
   "hx_a7_patch_forge": [
     {
       "text": "TODO: Patch the forge; Pyrewall cleaned first and back online at Port 443; the valley returns to normal."
+    },
+    {
+      "cmd": "set_flag",
+      "flag": "pyrewall_restored"
     }
   ],
   "hx_a7_epilogue": [

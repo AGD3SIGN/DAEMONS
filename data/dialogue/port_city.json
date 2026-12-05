@@ -105,15 +105,35 @@
   ],
   "port443_sign": [
     {
-      "if_flag": "port443_flicker",
+      "if_flag": "postgame",
       "then": [
         {
-          "text": "PORT 443 - SECURE DOCK. Guarded by Pyrewall. The sign's lights stutter every few seconds."
+          "text": "PORT 443 - SECURE DOCK. Guarded by Pyrewall. Back online. All traffic must present a valid certificate."
         }
       ],
       "else": [
         {
-          "text": "PORT 443 - SECURE DOCK. Guarded by Pyrewall. All traffic must present a valid certificate."
+          "if_flag": "corruption_revealed",
+          "then": [
+            {
+              "text": "PORT 443 - SECURE DOCK. Guarded by Pyrewall. Someone has taped 'OUT OF OFFICE' over the last word."
+            }
+          ],
+          "else": [
+            {
+              "if_flag": "port443_flicker",
+              "then": [
+                {
+                  "text": "PORT 443 - SECURE DOCK. Guarded by Pyrewall. The sign's lights stutter every few seconds."
+                }
+              ],
+              "else": [
+                {
+                  "text": "PORT 443 - SECURE DOCK. Guarded by Pyrewall. All traffic must present a valid certificate."
+                }
+              ]
+            }
+          ]
         }
       ]
     }
@@ -223,21 +243,47 @@
   ],
   "dockworker": [
     {
-      "if_flag": "port443_flicker",
+      "if_flag": "postgame",
       "then": [
         {
-          "text": "Pyrewall's been guarding Port 443 since before I was born. Lately it flickers.",
-          "speaker": "Dockworker"
-        },
-        {
-          "text": "Harbor IT says it's bad signal. Bad signal doesn't usually come in through a locked gate.",
+          "text": "Pyrewall's back on the pier! Patched, cleaned, and grumpier than ever. Go say hi. Bring Keys.",
           "speaker": "Dockworker"
         }
       ],
       "else": [
         {
-          "text": "See the orange beacon on Dock 443? That's Pyrewall. Nothing gets in without a valid certificate.",
-          "speaker": "Dockworker"
+          "if_flag": "corruption_revealed",
+          "then": [
+            {
+              "text": "The beacon over Port 443 went dark. Pyrewall's just... gone. Harbor IT says it's on 'scheduled maintenance.'",
+              "speaker": "Dockworker"
+            },
+            {
+              "text": "Nobody scheduled it. I checked the calendar.",
+              "speaker": "Dockworker"
+            }
+          ],
+          "else": [
+            {
+              "if_flag": "port443_flicker",
+              "then": [
+                {
+                  "text": "Pyrewall's been guarding Port 443 since before I was born. Lately it flickers.",
+                  "speaker": "Dockworker"
+                },
+                {
+                  "text": "Harbor IT says it's bad signal. Bad signal doesn't usually come in through a locked gate.",
+                  "speaker": "Dockworker"
+                }
+              ],
+              "else": [
+                {
+                  "text": "See the orange beacon on Dock 443? That's Pyrewall. Nothing gets in without a valid certificate.",
+                  "speaker": "Dockworker"
+                }
+              ]
+            }
+          ]
         }
       ]
     }
@@ -358,10 +404,37 @@
       "text": "PYREWALL stands at the end of the pier, rebuilt and back on watch over Port 443."
     },
     {
-      "text": "Its wings open: two brick firewalls, every flame kept inside where it belongs."
+      "text": "Its wings open: two brick firewalls, every flame kept inside where it belongs. No more stutter."
     },
     {
       "text": "It runs a quick check on you. Your certificate is valid. It wants to test you anyway."
+    },
+    {
+      "text": "(No cables, no forge, no remote session. This time a Quarantine Key can lock on.)"
+    }
+  ],
+  "pyrewall_watch": [
+    {
+      "text": "PYREWALL stands at the end of the pier, wings folded, watching every packet that comes into Port 443."
+    },
+    {
+      "text": "Its wings open: two brick firewalls with the flames kept neatly inside. It checks your badge, then ignores you."
+    },
+    {
+      "if_flag": "port443_flicker",
+      "then": [
+        {
+          "text": "Up close you can see it: every few seconds its outline stutters, like a video call on hotel Wi-Fi."
+        }
+      ],
+      "else": []
+    },
+    {
+      "text": "It's busy. Legendary Forgelings don't take meetings with new hires."
+    },
+    {
+      "cmd": "set_flag",
+      "flag": "pyrewall_seen"
     }
   ]
 }

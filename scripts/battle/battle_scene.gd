@@ -161,9 +161,11 @@ func setup(cfg: Dictionary) -> void:
 			foe.nickname = "???"
 	state = BattleState.new(BattleSide.new("You", player_stack, items),
 		BattleSide.new(trainer_name if not trainer_name.is_empty() else "Wild", foe_stack), rng, wild)
-	state.uncatchable = bool(cfg.get("teaser", false))
+	# Scripted fights (the demo teaser, ERR::PYREWALL at the Hexforge): Keys can't lock on, and the foe leaves on
+	# its own after "foe_flees_after" turns.
+	state.uncatchable = bool(cfg.get("uncatchable", cfg.get("teaser", false)))
 	state.level_cap = int(cfg.get("level_cap", GameState.level_cap()))
-	state.foe_flees_after = 2 if cfg.get("teaser", false) else 0
+	state.foe_flees_after = int(cfg.get("foe_flees_after", 2 if cfg.get("teaser", false) else 0))
 	if is_inside_tree() and not _started:
 		_start()
 
@@ -374,6 +376,8 @@ func _after_battle() -> void:
 				await _black_out()
 	if state.is_wild and state.outcome in ["player_won", "caught"]:
 		_set_done_flag()  # a legendary on the map: caught or beaten, it's gone for good
+	elif state.is_wild and state.outcome == "foe_fled" and config.get("story", false):
+		_set_done_flag()  # a story fight that ends with the foe breaking away still moves the story on
 	if state.outcome == "caught" and state.captured != null:
 		Progress.count("caught")
 		var caught := state.captured

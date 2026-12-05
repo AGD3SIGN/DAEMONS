@@ -1,0 +1,91 @@
+{
+  "id": "the_hexforge",
+  "name": "The Hexforge",
+  "battle_zone": "overheat",
+  "music": "dead_zone",
+  "tint": "#8a6e9e",
+  "legend": {
+    "_": "floor",
+    "I": "interior_wall",
+    "M": "exit_mat",
+    "c": "server_rack",
+    "t": "terminal",
+    "r": "rug"
+  },
+  "rows": [
+    "IIIIIIIIIIIIIII",
+    "Icc_cc___cc_ccI",
+    "I_____________I",
+    "I__t_______t__I",
+    "I_____________I",
+    "I_____rrr_____I",
+    "I__t__rrr__t__I",
+    "I_____________I",
+    "Ic___________cI",
+    "I_____________I",
+    "IIIIIIIMIIIIIII"
+  ],
+  "spawns": {
+    "default": {
+      "x": 7,
+      "y": 9,
+      "facing": "up"
+    },
+    "south": {
+      "x": 7,
+      "y": 9,
+      "facing": "up"
+    }
+  },
+  "events": [
+    {
+      "type": "warp",
+      "x": 7,
+      "y": 10,
+      "to_map": "abandoned_data_center",
+      "to_spawn": "from_hexforge"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 9,
+      "dialogue": "hexforge_arrival",
+      "once_flag": "hexforge_arrived"
+    },
+    {
+      "type": "legendary",
+      "species": "pyrewall",
+      "x": 7,
+      "y": 4,
+      "level": 40,
+      "corrupted": true,
+      "uncatchable": true,
+      "flees_after": 4,
+      "dialogue": "pyrewall_forge",
+      "flag": "pyrewall_forge_fought",
+      "requires_flag": "corruption_revealed"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 3,
+      "w": 3,
+      "h": 3,
+      "dialogue": "pyrewall_pulled",
+      "once_flag": "pyrewall_taken",
+      "requires_flag": "pyrewall_forge_fought"
+    },
+    {
+      "type": "sign",
+      "x": 3,
+      "y": 3,
+      "dialogue": "hexforge_queue"
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 3,
+      "dialogue": "hexforge_console"
+    }
+  ]
+}

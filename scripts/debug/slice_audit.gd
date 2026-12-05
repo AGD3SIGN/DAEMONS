@@ -255,6 +255,10 @@ func _collect_dialogue_facts() -> void:
 			if e["type"] == "hidden_item":
 				_flags_set[e["flag"]] = map_id
 				_flags_read[e["flag"]] = map_id
+			if e["type"] == "legendary":
+				_flags_read[e["flag"]] = map_id  # it leaves the map once this is set
+				if e.get("battle", true):
+					_flags_set[e["flag"]] = "fighting %s on %s" % [e["species"], map_id]
 			if e["type"] == "barrier":
 				for flag: String in e.get("open_flags", []) + e.get("closed_flags", []):
 					_flags_read[flag] = "%s laser door" % map_id
