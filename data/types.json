@@ -14,7 +14,7 @@
     { "id": "peripheral", "name": "Peripheral", "color": "#9a9aa6" }
   ],
   "chart": {
-    "hardware":   { "hardware": 0.5, "network": 0.5, "software": 2, "legacy": 2, "peripheral": 2 },
+    "hardware":   { "hardware": 0.5, "network": 0.5, "software": 2, "power": 2, "legacy": 2, "peripheral": 2 },
     "network":    { "hardware": 2, "network": 0.5, "software": 0.5, "cloud": 2, "mobile": 2 },
     "software":   { "hardware": 0.5, "network": 2, "software": 0.5, "data": 2 },
     "power":      { "hardware": 2, "power": 0.5, "mobile": 2, "peripheral": 2 },

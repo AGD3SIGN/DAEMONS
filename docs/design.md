@@ -68,7 +68,7 @@ Draft type chart (attacker → defender; 2 = super effective, ½ = resisted, 0 =
 
 | Atk \ Def | HW | NET | SW | PWR | CLD | DATA | SEC | MAL | LEG | MOB | AI | PER |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Hardware | ½ | ½ | 2 | | | | | | 2 | | | 2 |
+| Hardware | ½ | ½ | 2 | 2 | | | | | 2 | | | 2 |
 | Network | 2 | ½ | ½ | | 2 | | | | | 2 | | |
 | Software | ½ | 2 | ½ | | | 2 | | | | | | |
 | Power | 2 | | | ½ | | | | | | 2 | | 2 |
@@ -81,7 +81,9 @@ Draft type chart (attacker → defender; 2 = super effective, ½ = resisted, 0 =
 | AI | | | 2 | | | 2 | ½ | | | | ½ | |
 | Peripheral | | | | ½ | | | | | | | | ½ |
 
-(Blank = normal damage. Security being immune to Malware gives the anti-virus fantasy.)
+(Blank = normal damage. Security being immune to Malware gives the anti-virus fantasy. 2026-12-04: Hardware hits
+Power ×2, grounding, surge protectors and breakers; before that nothing beat Power. data/types.json is the live chart;
+docs/type-map.html draws it.)
 
 ### Status effects
 | Status | Effect |
