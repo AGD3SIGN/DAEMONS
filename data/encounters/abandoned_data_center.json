@@ -87,6 +87,12 @@
         "rarity": "very_rare",
         "min": 22,
         "max": 23
+      },
+      {
+        "species": "spoofish",
+        "rarity": "rare",
+        "min": 21,
+        "max": 23
       }
     ]
   }
