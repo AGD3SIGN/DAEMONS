@@ -10,7 +10,10 @@ tamer and Forgelings sprites as they are.
 
 Rules:
 - Forgelings is not "demon". No demonic, occult or hellfire imagery anywhere.
-- It reads as a data center or terminal, not a field. No grass, sky or nature ground.
+- It reads as a data center or terminal, not a field. No grass, sky or nature ground in this default arena.
+- Changed 2026-12-05 (Brandon): an area can have its own painted background (docs/art-prompts/11-battle-backgrounds.md).
+  Outdoor areas may show sky or grass as long as IT gear is in the scene (spools, towers, server terraces). Never a
+  plain grass field.
 - Internal resolution 960×640 (3:2), scaled by whole numbers with nearest-neighbor filtering. Every coordinate
   below is in that space, origin top-left.
 

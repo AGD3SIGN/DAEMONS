@@ -39,7 +39,8 @@ Architecture/System-Notes.md. Append; don't overwrite.
 - Tiles 16x16. Overworld characters 20x28 frames, centered on their 16x16 tile. Battle sprites 64x64.
 - On wider/taller screens, show more world instead of letterboxing where possible.
 - Battle scene: a 960x640 frame scaled by whole numbers of physical pixels ("Server Floor" arena, see
-  docs/battle-scene-spec.md). No grass/sky/field visuals in battle.
+  docs/battle-scene-spec.md). Areas can have their own painted background (docs/art-prompts/11-battle-backgrounds.md);
+  outdoor ones may show sky or grass if IT gear is in the scene (2026-12-05). Never a plain grass field.
 
 ## Architecture rules (do not break these)
 1. Data-driven. Species, moves, types, items, encounters, trainers live in data/ as JSON
