@@ -33,6 +33,12 @@
         "max": 14
       },
       {
+        "species": "servurtle",
+        "rarity": "rare",
+        "min": 11,
+        "max": 13
+      },
+      {
         "species": "pixelsier",
         "rarity": "very_rare",
         "min": 10,
