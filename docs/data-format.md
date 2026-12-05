@@ -157,6 +157,7 @@ upgraded forms are very_rare and at or above their upgrade level. Level is rando
 |---|---|
 | open_shop | `{"cmd": "open_shop", "stock": ["coffee", "thumb_drive"]}` (items need a price) |
 | open_rack | `{"cmd": "open_rack"}` (Server Rack storage) |
+| phone | `{"cmd": "phone", "kind": "text", "from": "Marge", "lines": ["Hi {player}."]}` or `"kind": "email"` with a `"subject"`. Buzzes, shows each line, and keeps it on the phone's MESSAGES list (GameState.messages) |
 
 ## trainers/<file>.json
 Object of `trainer id → trainer`. Ids are unique across files.
@@ -368,7 +369,15 @@ yes/no. Before the ticket, the same sign or NPC says something else. For a fight
 
 **Conditions** (tickets and Kudos; every key must hold): `{"flag": f}`, `{"any_flags": [f, ...]}`, `{"all_flags": [f, ...]}`,
 `{"stat": s, "at_least": n}` (stats: battles_won, wild_wins, trainer_wins, caught, items_used, upgrades,
-tickets_resolved), `{"certs": n}`, `{"stack_size": n}`, `{"cmdb_caught": n}`.
+tickets_resolved), `{"certs": n}`, `{"stack_size": n}`, `{"cmdb_caught": n}`, `{"tickets_closed": [id, ...]}` (each resolved or skipped).
+
+## goals.json (the story's current assignment, 2026-12-05)
+An ordered list. The current goal is the first whose `done_when` isn't met, once its optional `starts_when` holds
+(both conditions). Goals only run after a new game's opening (flag `intro_done`).
+`{"id", "text" (one line, shown as NOW: on the phone's tickets screen), "starts_when"?, "done_when", "start" (dialogue played
+when it starts, usually a phone message), "wait_in"? (maps where it doesn't start yet), "maps" (where you're on track),
+"nudges" (up to 3 dialogues)}`. Steps off `maps` count up; nudges go out at 45, 140 and 280 steps (scripts/util/goals.gd).
+Starting a goal sets flag `goal_<id>`, finishing it `goal_<id>_done`.
 
 ## kudos.json (achievements, GDD §6)
 A list of `{"id", "name", "text", "goal" (condition)}`. Unlocked Kudos show on the phone's KUDOS app.

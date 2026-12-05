@@ -159,12 +159,12 @@ func test_back_on_the_map_a_finished_ticket_is_announced() -> void:
 
 
 func test_a_veteran_can_skip_training() -> void:
+	# The training choice comes by email once you step out of the Help Desk (2026-12-05).
 	GameState.add_daemon(_daemon("chipmunk", 5))
-	GameState.flags["got_starter"] = true
-	GameState.flags["starter_chipmunk"] = true
-	GameState.flags["kevin_rival_1_done"] = true
-	GameState.location = {"map": "help_desk", "x": 8, "y": 6, "facing": "up"}
-	SceneRouter.params = {}
+	GameState.bag["thumb_drive"] = 5  # from Marge
+	for f in ["intro_done", "got_starter", "starter_chipmunk", "kevin_rival_1_done", "kevin_left_help_desk"]:
+		GameState.flags[f] = true
+	SceneRouter.params = {"map": "onboarding_town", "spawn": "default"}
 	world = load(Overworld.SCENE).instantiate()
 	world.allow_scene_change = false
 	world.auto_advance_text = true
@@ -172,11 +172,14 @@ func test_a_veteran_can_skip_training() -> void:
 	world.auto_picks = [1]  # SKIP IT
 	add_child_autofree(world)
 	world.set_time_scale(0.0)
-	await wait_until(func() -> bool: return GameState.flags.get("kevin_left_help_desk", false) and world.is_idle(), 10.0)
+	await wait_until(func() -> bool: return GameState.tickets.get("onb_items") == "skipped" and world.is_idle(), 10.0)
+	assert_true(_logged("Welcome aboard!"), "HR's email")
 	assert_true(_logged("I've done this before"))
 	for id in ["onb_battle", "onb_catch", "onb_items"]:
 		assert_eq(GameState.tickets.get(id), "skipped")
 	assert_eq(GameState.bag.get("thumb_drive", 0), 8, "Marge's 5 plus the training reward")
+	assert_true(_logged("first real assignment") or GameState.flags.get("goal_a1_patch_town", false),
+		"with training waived, Marge sends the assignment")
 
 
 func test_phone_has_tickets_and_kudos_apps() -> void:

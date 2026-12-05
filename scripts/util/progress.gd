@@ -12,6 +12,7 @@ extends RefCounted
 ##   {"certs": 1}                                       holding at least this many Certifications
 ##   {"stack_size": 6}                                  this many Forgelings in the Active Stack
 ##   {"cmdb_caught": 10}                                this many species quarantined (CMDB)
+##   {"tickets_closed": ["onb_battle", "onb_catch"]}    every one of these tickets is resolved or skipped
 ##
 ## Ticket states in GameState.tickets: "open" (in the queue), "resolved" (goal met, reward paid), "skipped"
 ## (onboarding skipped by a veteran; the reward is paid anyway).
@@ -19,7 +20,7 @@ extends RefCounted
 ## Play stats kept in GameState.counters as "stat_<name>" (count() adds to them).
 const STATS: PackedStringArray = ["battles_won", "wild_wins", "trainer_wins", "caught", "items_used", "upgrades",
 	"tickets_resolved"]
-const CONDITION_KEYS: PackedStringArray = ["flag", "any_flags", "all_flags", "stat", "at_least", "certs", "stack_size", "cmdb_caught"]
+const CONDITION_KEYS: PackedStringArray = ["flag", "any_flags", "all_flags", "stat", "at_least", "certs", "stack_size", "cmdb_caught", "tickets_closed"]
 const PRIORITIES: PackedStringArray = ["urgent", "high", "medium", "low"]  # shown as P1..P4
 
 
@@ -54,6 +55,10 @@ static func met(cond: Dictionary) -> bool:
 		return false
 	if cond.has("cmdb_caught") and GameState.cmdb_caught.size() < int(cond["cmdb_caught"]):
 		return false
+	if cond.has("tickets_closed"):
+		for id: String in cond["tickets_closed"]:
+			if not GameState.tickets.get(id, "") in ["resolved", "skipped"]:
+				return false
 	return true
 
 

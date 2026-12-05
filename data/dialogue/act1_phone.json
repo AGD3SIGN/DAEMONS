@@ -1,0 +1,194 @@
+{
+  "goal_a1_report_in": [
+    {
+      "cmd": "phone",
+      "kind": "text",
+      "from": "Marge",
+      "lines": [
+        "Morning, {player}! Big day. Badge pickup and your first Forgeling at 9.",
+        "Help Desk is the blue roof, south of the big road. I saved you a mug. It says WORLD'S OKAYEST TECH. - Marge"
+      ]
+    }
+  ],
+  "goal_a1_report_in_nudge_1": [
+    {
+      "cmd": "phone",
+      "kind": "text",
+      "from": "Marge",
+      "lines": [
+        "It's 9:04. No pressure! Small pressure. Blue roof, south of the big road."
+      ]
+    }
+  ],
+  "goal_a1_report_in_nudge_2": [
+    {
+      "cmd": "phone",
+      "kind": "email",
+      "from": "Kevin",
+      "lines": [
+        "Is the new hire coming or should I just take ALL the Forgelings? Asking for me.",
+        "(This message was sent to Everyone@RootValley.)"
+      ],
+      "subject": "RE: RE: RE: new hire??"
+    }
+  ],
+  "goal_a1_report_in_nudge_3": [
+    {
+      "cmd": "phone",
+      "kind": "text",
+      "from": "Mom",
+      "lines": [
+        "Your manager called the house. I said you left an hour ago. Did you leave an hour ago??"
+      ]
+    }
+  ],
+  "goal_a1_onboarding": [
+    {
+      "cmd": "phone",
+      "kind": "email",
+      "from": "HR",
+      "lines": [
+        "Welcome to Root Valley IT! Before your first real assignment, please complete Onboarding Training.",
+        "Three short tickets are attached: a safety battle, asset intake and break room orientation. They'll be in TICKETS on your phone.",
+        "Experienced? Reply for a training waiver. HR will assume you aced it."
+      ],
+      "subject": "Welcome aboard! (ACTION REQUIRED)"
+    },
+    {
+      "choose": "Reply to HR?",
+      "speaker": "EMAIL: HR",
+      "options": [
+        {
+          "label": "TRAIN ME",
+          "then": [
+            {
+              "cmd": "open_ticket",
+              "ticket": "onb_battle"
+            },
+            {
+              "cmd": "open_ticket",
+              "ticket": "onb_catch"
+            },
+            {
+              "cmd": "open_ticket",
+              "ticket": "onb_items"
+            },
+            {
+              "text": "There's an attachment too: a Coffee voucher for the break room ticket. You check twice. It's real."
+            },
+            {
+              "cmd": "give_item",
+              "item": "coffee",
+              "count": 1
+            },
+            {
+              "text": "The cable tangles on Route 1, just north of town, are where the wild Forgelings are. The menu button opens your phone."
+            }
+          ]
+        },
+        {
+          "label": "SKIP IT",
+          "then": [
+            {
+              "text": "{player}: Waiver, please. I've done this before."
+            },
+            {
+              "speaker": "EMAIL: HR",
+              "text": "Auto-reply: Waiver approved! We've marked you as \"aced it\". Please do not tell Legal."
+            },
+            {
+              "cmd": "skip_tickets",
+              "category": "onboarding"
+            }
+          ]
+        }
+      ],
+      "cancel": [
+        {
+          "cmd": "open_ticket",
+          "ticket": "onb_battle"
+        },
+        {
+          "cmd": "open_ticket",
+          "ticket": "onb_catch"
+        },
+        {
+          "cmd": "open_ticket",
+          "ticket": "onb_items"
+        },
+        {
+          "cmd": "give_item",
+          "item": "coffee",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "goal_a1_onboarding_nudge_1": [
+    {
+      "cmd": "phone",
+      "kind": "email",
+      "from": "HR",
+      "lines": [
+        "Friendly reminder: your onboarding tickets are still open. The cable tangles on Route 1 are a great place to start!"
+      ],
+      "subject": "Reminder: Onboarding Training"
+    }
+  ],
+  "goal_a1_onboarding_nudge_2": [
+    {
+      "cmd": "phone",
+      "kind": "email",
+      "from": "Kevin",
+      "lines": [
+        "I finished MY training in four minutes. I skipped the reading. And the safety part. It's fine.",
+        "(This message was sent to Everyone@RootValley.)"
+      ],
+      "subject": "RE: training (done!!)"
+    }
+  ],
+  "goal_a1_patch_town": [
+    {
+      "cmd": "phone",
+      "kind": "text",
+      "from": "Marge",
+      "lines": [
+        "HR says you're officially trained. Congrats!",
+        "Your first real assignment: Patch Town, north up Route 1. The Desktop Support department there runs certification trials.",
+        "Earn your first cert. Dana runs the trials. She doesn't do small talk. - Marge"
+      ]
+    }
+  ],
+  "goal_a1_patch_town_nudge_1": [
+    {
+      "cmd": "phone",
+      "kind": "text",
+      "from": "Marge",
+      "lines": [
+        "Patch Town is north. North is the direction away from your house. :)"
+      ]
+    }
+  ],
+  "goal_a1_patch_town_nudge_2": [
+    {
+      "cmd": "phone",
+      "kind": "email",
+      "from": "Kevin",
+      "lines": [
+        "Almost at Patch Town. The cert is basically mine. Quick question: which way is north.",
+        "(This message was sent to Everyone@RootValley.)"
+      ],
+      "subject": "Cert update"
+    }
+  ],
+  "goal_a1_patch_town_nudge_3": [
+    {
+      "cmd": "phone",
+      "kind": "text",
+      "from": "Mom",
+      "lines": [
+        "Your manager called ME. Go get that certificate!! Also we're out of milk."
+      ]
+    }
+  ]
+}

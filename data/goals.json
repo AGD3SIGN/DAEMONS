@@ -1,0 +1,69 @@
+{
+  "note": "The story's assignments, in order (see scripts/util/goals.gd). Each starts with a phone message; nudges arrive after 45, 140 and 280 steps off its maps.",
+  "goals": [
+    {
+      "id": "a1_report_in",
+      "text": "Get to the Help Desk (blue roof, south of the big road).",
+      "done_when": {
+        "flag": "got_starter"
+      },
+      "start": "goal_a1_report_in",
+      "maps": [
+        "onboarding_town",
+        "help_desk"
+      ],
+      "nudges": [
+        "goal_a1_report_in_nudge_1",
+        "goal_a1_report_in_nudge_2",
+        "goal_a1_report_in_nudge_3"
+      ]
+    },
+    {
+      "id": "a1_onboarding",
+      "text": "Finish HR onboarding: the 3 tickets in TICKETS.",
+      "starts_when": {
+        "flag": "kevin_left_help_desk"
+      },
+      "done_when": {
+        "tickets_closed": [
+          "onb_battle",
+          "onb_catch",
+          "onb_items"
+        ]
+      },
+      "start": "goal_a1_onboarding",
+      "wait_in": [
+        "help_desk"
+      ],
+      "maps": [
+        "onboarding_town",
+        "help_desk",
+        "route_1",
+        "player_house"
+      ],
+      "nudges": [
+        "goal_a1_onboarding_nudge_1",
+        "goal_a1_onboarding_nudge_2"
+      ]
+    },
+    {
+      "id": "a1_patch_town",
+      "text": "Go north up Route 1 to Patch Town and earn the Desktop Support Cert.",
+      "done_when": {
+        "certs": 1
+      },
+      "start": "goal_a1_patch_town",
+      "maps": [
+        "route_1",
+        "patch_town",
+        "department_1",
+        "help_desk_patch"
+      ],
+      "nudges": [
+        "goal_a1_patch_town_nudge_1",
+        "goal_a1_patch_town_nudge_2",
+        "goal_a1_patch_town_nudge_3"
+      ]
+    }
+  ]
+}

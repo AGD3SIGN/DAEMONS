@@ -47,6 +47,7 @@ const DIALOGUE_COMMANDS := {
 	"demo_teaser": [],
 	"open_ticket": ["ticket"],
 	"skip_tickets": ["category"],
+	"phone": ["from", "kind", "lines"],
 }
 const EVENT_TYPES := {
 	"warp": ["to_map", "to_spawn"],
@@ -98,6 +99,7 @@ var items: Dictionary = {}
 var config_profiles: Dictionary = {}
 var tiles: Dictionary = {}   # tile name -> {name, atlas, collision, behavior}
 var dialogues: Dictionary = {}  # dialogue id -> list of steps
+var goals: Array = []            # data/goals.json, in order
 var encounters: Dictionary = {}  # map id -> {rate, zones: {tile name: [slots]}}
 var trainers: Dictionary = {}    # trainer id -> {name, team, ai, prize, sight, intro, defeat, after, cert}
 var certifications: Dictionary = {}  # cert id -> {id, name, department, type, order}
@@ -141,6 +143,7 @@ func validate(raw: Dictionary) -> PackedStringArray:
 	_validate_tickets(raw.get("tickets"))
 	_validate_kudos(raw.get("kudos"))
 	_validate_dialogue_files(raw.get("dialogue", {}))
+	_validate_goals(raw.get("goals"))
 	var bal: Variant = raw.get("balance")
 	rarity_weights = bal.get("encounter_rarity", {}) if typeof(bal) == TYPE_DICTIONARY else {}
 	_validate_encounters(raw.get("encounters", {}))
@@ -1207,6 +1210,50 @@ func _validate_condition(cond: Variant, where: String) -> void:
 	for key in ["certs", "stack_size", "cmdb_caught"]:
 		if cond.has(key):
 			_int(cond, key, where, 1, 999)
+	if cond.has("tickets_closed"):
+		if typeof(cond["tickets_closed"]) != TYPE_ARRAY or cond["tickets_closed"].is_empty():
+			_err(where, "'tickets_closed' must be a list of ticket ids")
+		else:
+			for id: Variant in cond["tickets_closed"]:
+				if not tickets.has(String(id)):
+					_err(where, "unknown ticket '%s'" % id)
+
+
+# --- goals ---------------------------------------------------------------------
+
+## data/goals.json: {"goals": [{id, text, done_when, starts_when?, start?, wait_in?, maps, nudges?}]} (see Goals).
+## Dialogue ids must exist; map ids are checked by tests (maps load lazily).
+func _validate_goals(raw: Variant) -> void:
+	goals = []
+	if typeof(raw) != TYPE_DICTIONARY or typeof(raw.get("goals")) != TYPE_ARRAY:
+		_err("goals", "must be {\"goals\": [...]}")
+		return
+	var seen := {}
+	for g: Variant in raw["goals"]:
+		if typeof(g) != TYPE_DICTIONARY:
+			_err("goals", "each goal must be an object")
+			continue
+		var where := "goals › " + String(g.get("id", "?"))
+		if not _string(g, "id", where) or not _string(g, "text", where):
+			continue
+		if seen.has(g["id"]):
+			_err(where, "duplicate goal id")
+		seen[g["id"]] = true
+		_validate_condition(g.get("done_when"), where + " › done_when")
+		if g.has("starts_when"):
+			_validate_condition(g["starts_when"], where + " › starts_when")
+		var refs: Array = g.get("nudges", []).duplicate()
+		if g.has("start"):
+			refs.append(g["start"])
+		if g.get("nudges", []).size() > Goals.NUDGE_AT.size():
+			_err(where, "at most %d nudges" % Goals.NUDGE_AT.size())
+		for id: Variant in refs:
+			if not dialogues.has(String(id)):
+				_err(where, "unknown dialogue '%s'" % id)
+		for key in ["maps", "wait_in"]:
+			if g.has(key) and typeof(g[key]) != TYPE_ARRAY:
+				_err(where, "'%s' must be a list of map ids" % key)
+		goals.append(g)
 
 
 # --- level caps ----------------------------------------------------------------

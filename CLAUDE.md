@@ -76,8 +76,8 @@ res://
   autoload/        DataRegistry, GameState, SaveManager, AudioManager, SceneRouter, ScreenFitter, Settings,
                    InputPrompts, TouchControls, AppLifecycle
   data/            species, moves, types, items, config_profiles, tiles, balance, level_caps, region_map, tickets,
-                   kudos, certifications, demo_roster, demo_end, title_screen, whats_new, feedback, build_info (.json);
-                   maps/, encounters/, dialogue/ (per-town files + hx_* story placeholders), trainers/
+                   kudos, goals, certifications, demo_roster, demo_end, title_screen, whats_new, feedback, build_info (.json);
+                   maps/, encounters/, dialogue/ (per-town files, act1_phone, hx_* story placeholders), trainers/
   scenes/          overworld/, battle/, ui/, debug/, menus/ (empty for now)
   scripts/         battle/ (battle_scene.gd, sim/, ui/), overworld/ (+ events/), ui/ (+ title/), daemon/, util/, debug/
   assets/          sprites/daemons/ (<id>_sheet.png), sprites/characters/, battle_bg/ (<map_id>.png + 2 pads), tiles/,

@@ -232,6 +232,10 @@ func _on_stepped(cell: Vector2i, _behavior: String) -> void:
 			await show_message("The Firewall Rule expired.")
 			_busy = false
 			player.input_enabled = true
+	var nudge := Goals.on_step(map.map_id)
+	if not nudge.is_empty():  # wandered off the assignment: someone checks in
+		await run_dialogue(nudge)
+		return
 	_check_encounter(cell)
 
 
@@ -402,20 +406,35 @@ func check_progress() -> void:
 	if not is_inside_tree() or not is_instance_valid(map) or _leaving:
 		return  # on the way to a battle: the notes wait until you're back
 	var notes := Progress.collect()
-	if notes.is_empty():
-		return
-	var was_busy := _busy
-	_busy = true
-	player.input_enabled = false
-	for note: Dictionary in notes:
-		AudioManager.play_sfx("select" if note["kind"] == "new_ticket" else "confirm")
-		for line: String in note["lines"]:
-			await say(line)
-	text_box.visible = false
-	_speaker_tab.visible = false
-	if not was_busy:
-		_busy = false
-		player.input_enabled = true
+	if not notes.is_empty():
+		var was_busy := _busy
+		_busy = true
+		player.input_enabled = false
+		for note: Dictionary in notes:
+			AudioManager.play_sfx("select" if note["kind"] == "new_ticket" else "confirm")
+			for line: String in note["lines"]:
+				await say(line)
+		text_box.visible = false
+		_speaker_tab.visible = false
+		if not was_busy:
+			_busy = false
+			player.input_enabled = true
+	await _check_goals()
+
+
+## The story's next assignment, when one is ready to start here (Goals): usually a text or email arrives.
+func _check_goals() -> void:
+	for i in 3:  # finishing one goal can start the next right away
+		if not is_inside_tree() or _leaving:
+			return
+		var dialogue_id := Goals.collect(map.map_id)
+		if dialogue_id.is_empty():
+			return
+		var was_busy := _busy
+		await run_dialogue(dialogue_id)
+		if was_busy:
+			_busy = true
+			player.input_enabled = false
 
 
 ## Dialogue's "send_player" can't reload the map while the sign or NPC that started it is still running (the

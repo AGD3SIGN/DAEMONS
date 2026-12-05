@@ -958,25 +958,69 @@ func ticket_rows(ids: Array[String]) -> PackedStringArray:
 	return rows
 
 
+## The TICKETS app: MESSAGES first (your texts and emails, and what you're meant to be doing right now),
+## then the ticket queue.
 func tickets_screen() -> void:
 	var ids := Progress.ticket_queue()
-	if ids.is_empty():
-		await _say("No tickets in your queue. Enjoy it while it lasts.")
-		return
 	var start := 0
 	while true:
 		var open := ids.filter(func(id: String) -> bool: return GameState.tickets[id] == "open").size()
+		var rows := PackedStringArray(["MESSAGES (%d)" % GameState.messages.size()])
+		rows.append_array(ticket_rows(ids))
 		list.describe = func(i: int) -> String:
-			return ("TO DO: " + String(DataRegistry.tickets[ids[i]]["goal_text"])) if GameState.tickets[ids[i]] == "open" else "Closed."
-		var r := await list.choose("TICKETS  %d OPEN" % open, ticket_rows(ids), [], start)
+			if i == 0:
+				var now := Goals.reminder()
+				return ("NOW: " + now) if not now.is_empty() else "Texts and emails."
+			var id := ids[i - 1]
+			return ("TO DO: " + String(DataRegistry.tickets[id]["goal_text"])) if GameState.tickets[id] == "open" else "Closed."
+		var r := await list.choose("TICKETS  %d OPEN" % open, rows, [], start)
 		list.describe = Callable()
 		if r["action"] != "pick":
 			break
 		start = r["index"]
 		list.visible = false
-		await _say_all(ticket_lines(ids[start]))
+		if start == 0:
+			await messages_screen()
+		else:
+			await _say_all(ticket_lines(ids[start - 1]))
 		_hide_talk()
 	list.close()
+
+
+## Every text and email you've had, newest first; pick one to read it again.
+func messages_screen() -> void:
+	if GameState.messages.is_empty():
+		await _say("No messages yet. Enjoy the quiet.")
+		return
+	var order: Array = range(GameState.messages.size())
+	order.reverse()
+	var start := 0
+	while true:
+		var r := await list.choose("MESSAGES", message_rows(), [], start)
+		if r["action"] != "pick":
+			break
+		start = r["index"]
+		list.visible = false
+		await _say_all(message_lines(GameState.messages[order[start]]))
+		_hide_talk()
+	list.close()
+
+
+## One row per message, newest first: "TXT Marge: Morning, ..." / "EML HR: Welcome aboard!".
+static func message_rows() -> PackedStringArray:
+	var rows := PackedStringArray()
+	for i in range(GameState.messages.size() - 1, -1, -1):
+		var m: Dictionary = GameState.messages[i]
+		var first: String = String(m.get("subject", "")) if not String(m.get("subject", "")).is_empty() else String(m["lines"][0])
+		rows.append(("%s %s: %s" % ["TXT" if m["kind"] == "text" else "EML", m["from"], first]).left(34))
+	return rows
+
+
+static func message_lines(m: Dictionary) -> Array:
+	var head := ("Text from %s" % m["from"]) if m["kind"] == "text" else ("Email from %s" % m["from"])
+	if not String(m.get("subject", "")).is_empty():
+		head += ": \"%s\"" % m["subject"]
+	return [head] + Array(m["lines"])
 
 
 ## What reading a ticket says: who sent it, the body, the goal, a tip, and its state.

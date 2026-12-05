@@ -84,6 +84,9 @@ func _audit() -> void:
 		if not _can_reach(node, _node(HOME["map"], HOME["spawn"]), exits):
 			problems.append("%s: can't get back to Onboarding Town from here" % node)
 
+	for g: Dictionary in DataRegistry.goals:  # set by Goals when a goal starts / finishes
+		_flags_set["goal_" + g["id"]] = "goals.json"
+		_flags_set["goal_%s_done" % g["id"]] = "goals.json"
 	for flag: String in _flags_read:
 		if not _flags_set.has(flag):
 			problems.append("flag '%s' is checked (%s) but nothing sets it" % [flag, _flags_read[flag]])

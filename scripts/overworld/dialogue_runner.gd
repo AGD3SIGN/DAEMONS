@@ -35,7 +35,30 @@ extends RefCounted
 ##   {"cmd": "move_player", "path": ["down"]}                     walk the player in a cutscene
 ##   {"cmd": "open_ticket", "ticket": "onb_battle"}              put a help desk ticket in the queue (data/tickets.json)
 ##   {"cmd": "skip_tickets", "category": "onboarding"}           close a category's tickets as skipped (rewards paid)
+##   {"cmd": "phone", "kind": "text", "from": "Marge", "lines": ["..."]}   a text (or "kind": "email" with a
+##        "subject") buzzes in: shown with the sender, and kept in the phone's MESSAGES (TICKETS app)
 ## Text can use {player} for the player's name and {var:load} for a counter's value.
+
+## A text or email arrives: two buzzes, who it's from, then the message, and it's kept on the phone.
+static func phone_message(w: Overworld, step: Dictionary, fill: Callable) -> void:
+	var from := String(fill.call(step["from"]))
+	var kind := String(step["kind"])
+	var subject := String(fill.call(step.get("subject", "")))
+	var lines: Array = []
+	for line: String in step["lines"]:
+		lines.append(String(fill.call(line)))
+	GameState.messages.append({"from": from, "kind": kind, "subject": subject, "lines": lines})
+	AudioManager.play_sfx("phone")
+	if kind == "text":
+		await w.say("*BZZT* Your phone buzzes. A text from %s." % from)
+	elif subject.is_empty():
+		await w.say("*BZZT* Your phone buzzes. New email from %s." % from)
+	else:
+		await w.say("*BZZT* Your phone buzzes. New email from %s: \"%s\"" % [from, subject])
+	var speaker := ("TEXT: " if kind == "text" else "EMAIL: ") + from
+	for line: String in lines:
+		await w.say(line, speaker)
+
 
 ## Until the intro asks for a name (Phase 7).
 const DEFAULT_PLAYER_NAME := "New Hire"
@@ -86,6 +109,8 @@ func _run_step(step: Dictionary) -> void:
 
 func _command(step: Dictionary) -> void:
 	match step["cmd"]:
+		"phone":
+			await phone_message(world, step, _fill)
 		"set_flag":
 			GameState.flags[step["flag"]] = step.get("value", true)
 			await _story_upgrades()

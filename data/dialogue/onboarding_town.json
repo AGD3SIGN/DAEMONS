@@ -73,7 +73,7 @@
       "else": [
         {
           "speaker": "Mom",
-          "text": "First day at the Help Desk! I'm so proud of you, {player}."
+          "text": "First day at the Help Desk! I ironed your lanyard. Don't tell anyone."
         },
         {
           "speaker": "Mom",
@@ -87,6 +87,10 @@
         {
           "cmd": "set_flag",
           "flag": "got_mom_coffee"
+        },
+        {
+          "speaker": "Mom",
+          "text": "And if anyone asks you to look at their personal laptop, you say no. Start as you mean to go on."
         }
       ]
     }
@@ -224,23 +228,25 @@
   ],
   "intro_wake": [
     {
-      "text": "BZZZT. BZZZT. Your alarm goes off. 7:59 AM."
+      "text": "BZZZT. BZZZT. 7:59 AM."
+    },
+    {
+      "text": "Your alarm. Then your backup alarm. You set two. You always set two."
     },
     {
       "text": "Today is your first day on the Help Desk at Root Valley IT."
     },
     {
-      "text": "Your badge photo looks terrible. Your name is printed below it..."
+      "text": "Your new badge is on the nightstand. The photo was taken mid-blink. Under it, your name..."
     },
     {
       "cmd": "name_player"
     },
     {
-      "text": "...{player}. That's you. Time to go!"
+      "text": "...{player}. That's you. Lanyard on. Shoes on. Mostly the right shoes."
     },
     {
-      "speaker": "Mom",
-      "text": "{player}! Your manager is waiting at the Help Desk. It's the building with the blue roof, south of the big road."
+      "text": "Downstairs, Mom is singing to the toaster again."
     }
   ],
   "kevin_town_pre": [
@@ -279,16 +285,27 @@
       ]
     },
     {
-      "speaker": "Marge",
-      "text": "There you are, {player}! I'm Marge, your manager. Welcome to the Help Desk."
+      "text": "The Help Desk smells like burnt coffee and warm laptops. Somewhere in the back, a printer is jammed in a way that sounds personal."
     },
     {
       "speaker": "Marge",
-      "text": "Every new hire gets a Forgeling to help with tickets. We keep them in the e-waste bin. Don't ask."
+      "text": "There you are, {player}! I'm Marge. I run the Help Desk, the break room and, apparently, the fire drills."
     },
     {
       "speaker": "Marge",
-      "text": "Pick one. They all still have their warranty stickers."
+      "text": "Badge looks great. Okay, it looks like a hostage photo. Everyone's does. It's the camera."
+    },
+    {
+      "speaker": "Marge",
+      "text": "Now the good part. Every new hire gets a Forgeling to help with tickets."
+    },
+    {
+      "speaker": "Marge",
+      "text": "These three came out of the e-waste bin behind the building. Somebody taped a note to it years ago: STILL WORKS. DON'T THROW OUT."
+    },
+    {
+      "speaker": "Marge",
+      "text": "Nobody knows who. But they were right. Pick one."
     },
     {
       "cmd": "choose_starter",
@@ -300,11 +317,14 @@
       "level": 5
     },
     {
+      "text": "Your new Forgeling blinks its status lights at you. Handshake complete."
+    },
+    {
       "speaker": "Marge",
       "text": "Good choice. Treat it well and it'll outlast every laptop in this building."
     },
     {
-      "text": "The front door bursts open!"
+      "text": "The front door bangs open!"
     },
     {
       "cmd": "show_npc",
@@ -371,36 +391,38 @@
       ],
       "else": [
         {
-          "speaker": "Marge",
-          "text": "Your first assignment: head north up Route 1 to Patch Town."
-        },
-        {
-          "speaker": "Marge",
-          "text": "The Desktop Support department there runs certification trials. Earn your first cert."
-        },
-        {
-          "if_flag": "got_manager_keys",
+          "if_flag": "goal_a1_patch_town",
           "then": [
             {
               "speaker": "Marge",
-              "text": "Use Thumb Drives on weakened wild Forgelings. Quarantine them, don't fight them all."
+              "text": "Patch Town is north up Route 1. Desktop Support runs the cert trials. Dana's tough, but fair. Mostly tough."
             }
           ],
           "else": [
             {
               "speaker": "Marge",
-              "text": "Take these. Company property, so try not to lose them."
-            },
-            {
-              "cmd": "give_item",
-              "item": "thumb_drive",
-              "count": 5
-            },
-            {
-              "cmd": "set_flag",
-              "flag": "got_manager_keys"
+              "text": "Training first. HR's email should be on your phone. Read it outside, the Wi-Fi in here is mostly decorative."
             }
           ]
+        }
+      ]
+    },
+    {
+      "if_flag": "got_manager_keys",
+      "then": [],
+      "else": [
+        {
+          "speaker": "Marge",
+          "text": "Oh! Take these. Company property, so try not to lose them."
+        },
+        {
+          "cmd": "give_item",
+          "item": "thumb_drive",
+          "count": 5
+        },
+        {
+          "cmd": "set_flag",
+          "flag": "got_manager_keys"
         }
       ]
     }
@@ -461,11 +483,7 @@
         },
         {
           "speaker": "Marge",
-          "text": "Anyway. Your first assignment, {player}: head north up Route 1 to Patch Town."
-        },
-        {
-          "speaker": "Marge",
-          "text": "The Desktop Support department there runs certification trials. Earn your first cert."
+          "text": "Okay. You've got a Forgeling now, which means you can go where the wild ones are."
         },
         {
           "if_flag": "got_manager_keys",
@@ -473,7 +491,7 @@
           "else": [
             {
               "speaker": "Marge",
-              "text": "Take these. Company property, so try not to lose them."
+              "text": "Take these Thumb Drives. Point one at a tired wild Forgeling and it quarantines it. Company property, so try not to lose them."
             },
             {
               "cmd": "give_item",
@@ -483,92 +501,16 @@
             {
               "cmd": "set_flag",
               "flag": "got_manager_keys"
-            },
-            {
-              "speaker": "Marge",
-              "text": "Use Thumb Drives on weakened wild Forgelings. Quarantine them, don't fight them all."
             }
           ]
         },
         {
           "speaker": "Marge",
-          "text": "One more thing. HR needs you to finish onboarding training. Three tickets. They're on your phone already."
+          "text": "HR is emailing your onboarding packet. Read it outside. The Wi-Fi in here is mostly decorative."
         },
         {
-          "choose": "Do the onboarding training?",
           "speaker": "Marge",
-          "options": [
-            {
-              "label": "TRAIN ME",
-              "then": [
-                {
-                  "cmd": "open_ticket",
-                  "ticket": "onb_battle"
-                },
-                {
-                  "cmd": "open_ticket",
-                  "ticket": "onb_catch"
-                },
-                {
-                  "cmd": "open_ticket",
-                  "ticket": "onb_items"
-                },
-                {
-                  "speaker": "Marge",
-                  "text": "Here's a Coffee for the break room one. Don't ask why that's a ticket."
-                },
-                {
-                  "cmd": "give_item",
-                  "item": "coffee",
-                  "count": 1
-                },
-                {
-                  "speaker": "Marge",
-                  "text": "Open TICKETS on your phone any time to see what's left. The menu button opens your phone."
-                }
-              ]
-            },
-            {
-              "label": "SKIP IT",
-              "then": [
-                {
-                  "speaker": "{player}",
-                  "text": "Skip training. I've done this before."
-                },
-                {
-                  "speaker": "Marge",
-                  "text": "A veteran! HR will be thrilled. I'll mark it all as done and say you aced it."
-                },
-                {
-                  "cmd": "skip_tickets",
-                  "category": "onboarding"
-                }
-              ]
-            }
-          ],
-          "cancel": [
-            {
-              "speaker": "Marge",
-              "text": "I'll take that as a yes. They're on your phone."
-            },
-            {
-              "cmd": "open_ticket",
-              "ticket": "onb_battle"
-            },
-            {
-              "cmd": "open_ticket",
-              "ticket": "onb_catch"
-            },
-            {
-              "cmd": "open_ticket",
-              "ticket": "onb_items"
-            },
-            {
-              "cmd": "give_item",
-              "item": "coffee",
-              "count": 1
-            }
-          ]
+          "text": "I'll text you when I've got your first real assignment. Go on. Get some air."
         },
         {
           "cmd": "set_flag",

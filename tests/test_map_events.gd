@@ -220,8 +220,10 @@ func test_kevin_stays_hidden_by_the_door_on_later_visits() -> void:
 
 
 ## Feedback #5: after the first fight Kevin used to just vanish. Coming back from the battle (to the spot
-## where it started), Kevin walks up, says his piece, runs out the door, and Marge gives the first assignment.
-func test_after_the_first_fight_kevin_leaves_and_marge_sends_you_to_patch_town() -> void:
+## where it started), Kevin walks up, says his piece, runs out the door, and Marge hands over the Thumb Drives.
+## 2026-12-05 (Brandon: the opening was "super fast in one prompt"): training and the first assignment now
+## arrive later, by phone (test_goals.gd), not in this scene.
+func test_after_the_first_fight_kevin_leaves_and_marge_hands_over_the_keys() -> void:
 	GameState.flags["got_starter"] = true
 	GameState.flags["starter_chipmunk"] = true
 	GameState.flags["kevin_rival_1_done"] = true
@@ -231,16 +233,15 @@ func test_after_the_first_fight_kevin_leaves_and_marge_sends_you_to_patch_town()
 	world.allow_scene_change = false
 	world.auto_advance_text = true
 	world.auto_choice = true
-	world.auto_picks = [0]  # Marge: "Do the onboarding training?" -> TRAIN ME
 	watch_signals(world)
 	add_child_autofree(world)
 	world.set_time_scale(0.0)
 	await wait_until(func() -> bool: return GameState.flags.get("kevin_left_help_desk", false) and world.is_idle(), 10.0)
 	assert_true(_logged("CC'ing my lawyer"), "Kevin had the last word")
 	for id in ["onb_battle", "onb_catch", "onb_items"]:
-		assert_eq(GameState.tickets.get(id), "open", "HR training ticket %s is in the queue" % id)
-	assert_eq(GameState.bag.get("coffee", 0), 1, "a Coffee for the break room ticket")
-	assert_true(_logged("Patch Town"), "and Marge gave the first assignment")
+		assert_false(GameState.tickets.has(id), "training comes by email once you're outside")
+	assert_true(_logged("onboarding packet"), "Marge says HR's email is coming")
+	assert_false(_logged("Earn your first cert"), "the assignment waits")
 	var kevin := world.find_npc("kevin_burst")
 	assert_eq(kevin.cell, kevin.home, "Kevin ran back out the door")
 	assert_true(kevin.off_map and not kevin.visible, "and is gone")

@@ -22,6 +22,7 @@ var location: Dictionary = {}       # {"map": id, "x": cell x, "y": cell y, "fac
 var counters: Dictionary = {}       # story/puzzle numbers (power load, pipeline stage), name -> int; play stats as "stat_<name>"
 var tickets: Dictionary = {}        # help desk ticket id -> "open" | "resolved" | "skipped" (see Progress)
 var kudos: Dictionary = {}          # Kudos id -> true once unlocked
+var messages: Array = []            # phone texts and emails, oldest first: {from, kind, subject, lines}
 var visited: Dictionary = {}
 var quarantined: Array = []         # corrupted Forgelings you caught, waiting for a Help Desk clean (can't battle)
 var cmdb_compromised: Dictionary = {}  # species_id -> true once you've seen a corrupted one
@@ -66,6 +67,7 @@ func reset() -> void:
 	counters.clear()
 	tickets.clear()
 	kudos.clear()
+	messages.clear()
 	repel_steps = 0
 	trainer_id = 0
 	last_help_desk = DEFAULT_HELP_DESK.duplicate()
@@ -264,6 +266,7 @@ func to_dict() -> Dictionary:
 		"counters": counters.duplicate(),
 		"tickets": tickets.duplicate(),
 		"kudos": kudos.keys(),
+		"messages": messages.duplicate(true),
 		"last_help_desk": last_help_desk.duplicate(),
 		"repel_steps": repel_steps,
 	}
@@ -311,6 +314,9 @@ func from_dict(d: Dictionary) -> void:
 		counters[name] = int(d["counters"][name])
 	for id: String in d.get("tickets", {}):
 		tickets[id] = String(d["tickets"][id])
+	for m: Variant in d.get("messages", []):
+		if typeof(m) == TYPE_DICTIONARY:
+			messages.append(m)
 	for id: String in d.get("kudos", []):
 		kudos[id] = true
 	for place: String in d.get("visited", []):
