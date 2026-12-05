@@ -1,7 +1,8 @@
-# Story choices waiting on Brandon (2026-12-05)
+# Story choices (decided 2026-12-05)
 
-Proposals for the GDD's open story decisions (§13). Nothing here is in the game yet. Shipped dialogue avoids these
-names until you pick; the story placeholders (`data/dialogue/hx_*.json`) still say `[SYSADMIN_NAME]` etc.
+**Decided 2026-12-05:** sysadmin **Walt Tapper**, vendor **SkyVault**, Ransom leader **Vance Lockwood**, insider **the
+CISO**. The GDD, the story agent prompt and the hx_ story placeholders use these names. The other options stay below
+for the record.
 
 ## 1. Names
 

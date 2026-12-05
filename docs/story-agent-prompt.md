@@ -13,8 +13,9 @@ The player is a new Help Desk hire in Root Valley. Creatures are **Forgelings**;
 ## Sources of truth (read before writing)
 
 1. `docs/gdd.md`: story, acts, world order, lore rules. **If anything disagrees with the GDD, the GDD wins.**
-2. `docs/story-choices.md`: proposed names and the insider. Use the bracket placeholders (`[SYSADMIN_NAME]`,
-   `[VENDOR_NAME]`, `[RANSOM_LEADER]`, `[INSIDER]`) until Brandon picks; never invent other names for them.
+2. `docs/story-choices.md`: the cast names (decided 2026-12-05): sysadmin **Walt Tapper** (signs notes "W.T."),
+   vendor **SkyVault**, Ransom leader **Vance Lockwood** (SkyVault's CEO), insider **the CISO** (no personal name
+   yet; leave it as "the CISO"). Plant the CISO clues listed there.
 3. `docs/side-areas.md`: side-area options (only write for the ones Brandon picked).
 4. `data/dialogue/*.json`: what's built. `docs/data-format.md` "dialogue": the step format.
 5. `docs/story-outline.md` is **superseded** (old DAEMONS story). Don't use it except for cast details the GDD
@@ -39,11 +40,11 @@ The player is a new Help Desk hire in Root Valley. Creatures are **Forgelings**;
 
 ## The story in one paragraph
 
-Years ago `[SYSADMIN_NAME]` held Root Valley's IT together. He wrote the Hexforge (the compiler that turns code into
+Years ago **Walt Tapper** held Root Valley's IT together. He wrote the Hexforge (the compiler that turns code into
 Forgelings), built **Pyrewall** (No. 000) to guard **Port 443**, and quietly set up 3-2-1 backups. The valley "moved
-to the cloud" with `[VENDOR_NAME]` and laid him off; his last untested build, `encrypt_for_safekeeping()`, was cut
-off mid-compile and left a backdoor through Port 443. `[RANSOM_LEADER]` runs `[VENDOR_NAME]` and uses the backdoor
-to corrupt Forgelings, then sells towns a fake "recovery service" (break it, sell the fix). `[INSIDER]`, a C-Suite
+to the cloud" with **SkyVault** and laid him off; his last untested build, `encrypt_for_safekeeping()`, was cut
+off mid-compile and left a backdoor through Port 443. **Vance Lockwood** runs **SkyVault** and uses the backdoor
+to corrupt Forgelings, then sells towns a fake "recovery service" (break it, sell the fix). **the CISO**, a C-Suite
 member, signed the contract and laid off the sysadmin on purpose. **Kevin**, the rival who replies-all to
 everything, is the red herring; he's just very annoying.
 
@@ -57,7 +58,7 @@ everything, is the red herring; he's just very annoying.
 | 4 Outage | Route 4, Power Plant (Cert 4) | Rolling blackouts, **first real ERR:: Forgeling (the halfway point)**, corruption gets its name, cleaning tutorial, **Kevin cleared**. Pyrewall's pier goes dark | The insider |
 | 5 Breach | Abandoned Data Center, Cloud Summit, Data Dept (Cert 5) | **The Hexforge** and ERR::PYREWALL (built, see below), Sudofox's root key stolen, the vendor revealed as Ransom, Clondor's off-site copy | The insider (clues only) |
 | 6 Incident Response | SecOps Fortress (Cert 6), Mobile Dept (Cert 7), AI Lab (Cert 8) | Towns encrypted; fight back town by town; recovery-service quest chains; SecOps gives the patch but you need root | The insider (clues only) |
-| 7 Restore | Final route, HQ Tower | C-Suite, insider unmasked, The Board, `[RANSOM_LEADER]`; free Sudofox; the trio restores ("The backups were tested. A miracle."); patch the forge, Pyrewall cleaned first; epilogue: sysadmin rehired as a contractor at 3x salary, Kevin replies-all | — |
+| 7 Restore | Final route, HQ Tower | C-Suite, insider unmasked, The Board, **Vance Lockwood**; free Sudofox; the trio restores ("The backups were tested. A miracle."); patch the forge, Pyrewall cleaned first; epilogue: sysadmin rehired as a contractor at 3x salary, Kevin replies-all | — |
 
 ## Pyrewall's arc (built 2026-12-05; write around it, don't change it)
 
@@ -88,5 +89,5 @@ everything, is the red herring; he's just very annoying.
 - Name who's talking in `speaker` for people; narration has no speaker. `{player}` is the player's name.
 - Kevin: confident, wrong, buzzwords, CCs everyone, secretly scared of failing; never fully admits a mistake.
 - Ransom grunts (Phishers, Brutes): petty, overconfident, bad at their jobs. Leaders: smooth corporate villains.
-- When something isn't decided (names, insider, side areas), leave the placeholder and list it at the end of your
+- When something isn't decided (the CISO's personal name, side areas), leave the placeholder and list it at the end of your
   reply instead of deciding.

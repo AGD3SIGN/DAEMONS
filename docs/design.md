@@ -155,13 +155,13 @@ Routes sit between every town; at least one optional side area per act (`[TBD]`)
 14. **Data/Analytics Dept** (Cert 5) — Act 5 (not built)
 15. **SecOps Fortress** (Cert 6) — Act 6
 16. **Mobile Dept** (Cert 7), **AI Lab** (Cert 8) — Act 6 (not built)
-17. **Final route → HQ Tower**: the C-Suite, The Board, `[RANSOM_LEADER]` — Act 7 (not built)
+17. **Final route → HQ Tower**: the C-Suite, The Board, **Vance Lockwood** — Act 7 (not built)
 
 ### Story
 The source of truth is **docs/gdd.md §4** (lore rules, backstory, villain, the sysadmin, the backup trio, 7-act pacing,
-post-game). Short version: the laid-off sysadmin `[SYSADMIN_NAME]` built the Hexforge; his untested last build left a
-backdoor at Port 443. `[RANSOM_LEADER]`, who runs the cloud vendor `[VENDOR_NAME]`, uses it to corrupt the valley's
-Forgelings and sell a fake "recovery service", helped by `[INSIDER]` in the C-Suite. The sysadmin is never on screen
+post-game). Short version: the laid-off sysadmin **Walt Tapper** built the Hexforge; his untested last build left a
+backdoor at Port 443. **Vance Lockwood**, who runs the cloud vendor **SkyVault**, uses it to corrupt the valley's
+Forgelings and sell a fake "recovery service", helped by **the CISO** in the C-Suite. The sysadmin is never on screen
 (notes, commits, tape labels; some fresh) and is not the villain. Kevin is a red herring, cleared in Act 4.
 Corruption is a slow reveal: Acts 1–3 only hint; the first real ERR:: Forgelings appears at the Power Plant (Act 4).
 The backup trio (Restorephant, Clondor, Sudofox) runs the restore in Act 7. The demo is Acts 1–2 and ends in Port City

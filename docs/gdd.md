@@ -108,14 +108,14 @@ The story is a slow-burn mystery: a cloud vendor secretly running Ransom has hij
 
 ### Backstory
 
-Years ago Root Valley had one sysadmin, `[SYSADMIN_NAME]`, who held everything together. He wrote the Hexforge, a compiler that turns code into living creatures. Its first and finest build was **Pyrewall (No. 000)**, set to guard **Port 443**, the gate the forge talks through. He also quietly set up the valley's backups by the 3-2-1 rule.
+Years ago Root Valley had one sysadmin, **Walt Tapper**, who held everything together. He wrote the Hexforge, a compiler that turns code into living creatures. Its first and finest build was **Pyrewall (No. 000)**, set to guard **Port 443**, the gate the forge talks through. He also quietly set up the valley's backups by the 3-2-1 rule.
 
-Then the valley "moved to the cloud" with `[VENDOR_NAME]`, and the sysadmin got laid off. On his last night he pushed an untested protection build, `encrypt_for_safekeeping()`. His access was cut mid-compile, leaving the Hexforge glitched with an open backdoor through Port 443.
+Then the valley "moved to the cloud" with **SkyVault**, and the sysadmin got laid off. On his last night he pushed an untested protection build, `encrypt_for_safekeeping()`. His access was cut mid-compile, leaving the Hexforge glitched with an open backdoor through Port 443.
 
 ### The villain (locked: Option B combo)
 
-- **`[RANSOM_LEADER]`** runs `[VENDOR_NAME]`, the cloud vendor that sold the migration. They found the backdoor and use it to corrupt good Forgelings and compile new malware ones, then sell towns a fake "recovery service." Break it, sell the fix.
-- **`[INSIDER]`**, a C-Suite member, signed the vendor contract and laid off the sysadmin on purpose. Unmasked during the HQ Tower climb.
+- **Vance Lockwood**, CEO of **SkyVault**, runs Ransom from inside SkyVault, the cloud vendor that sold the migration. They found the backdoor and use it to corrupt good Forgelings and compile new malware ones, then sell towns a fake "recovery service." Break it, sell the fix.
+- **The CISO** (Root Valley's head of security) signed the vendor contract and laid off the sysadmin on purpose. Unmasked during the HQ Tower climb.
 - **Kevin is the red herring.** He keeps turning up where things go wrong. Cleared in Act 4; he was just very annoying.
 
 ### The sysadmin
@@ -144,7 +144,7 @@ Early hook: a Help Desk ticket mentions "the 3-2-1 rule" as an office in-joke no
 | 4. Outage | Route 4 → Power Plant **(Cert 4, Power)** | Rolling blackouts. **First real ERR:: Forgeling (halfway point).** Corruption gets a name. Kevin cleared |
 | 5. Breach | Abandoned Data Center → Cloud Summit → Data Dept **(Cert 5)** | The forge and corrupted ERR::PYREWALL (a story fight you can't catch; then a remote session pulls it through Port 443 with its own certificate). Sudofox's root key stolen. The vendor revealed as Ransom. Clondor's off-site copy |
 | 6. Incident Response | SecOps Fortress **(Cert 6)** → Mobile Dept **(Cert 7)** → AI Lab **(Cert 8)** | Corruption everywhere, towns encrypted. Fight back town by town; recovery-service quest chains open. SecOps gives the patch, but you need root |
-| 7. Restore | Final route → HQ Tower | C-Suite, insider unmasked, The Board, `[RANSOM_LEADER]`. Free Sudofox; the trio runs the restore ("The backups were tested. A miracle."); patch the forge; Pyrewall cleaned first; the valley returns to normal |
+| 7. Restore | Final route → HQ Tower | C-Suite, insider unmasked, The Board, **Vance Lockwood**. Free Sudofox; the trio runs the restore ("The backups were tested. A miracle."); patch the forge; Pyrewall cleaned first; the valley returns to normal |
 
 Ransom's malware lines stay in the world as normal species after the ending; they just can't corrupt anything anymore.
 
@@ -294,9 +294,9 @@ Trading / Sync, online features, Hard mode, secret upgrades, new regions, Steam 
 ## 13. Open Decisions
 
 - [ ] Final tagline (suggested: CATCH · CLEAN · RESTORE; kept for now, 2026-12-05)
-- [ ] `[SYSADMIN_NAME]` (proposals in docs/story-choices.md)
-- [ ] `[RANSOM_LEADER]` and `[VENDOR_NAME]` (proposals in docs/story-choices.md)
-- [ ] Which C-Suite member is `[INSIDER]` (options and a recommendation in docs/story-choices.md)
+- [x] Sysadmin: **Walt Tapper**, signs notes "W.T." (2026-12-05)
+- [x] Ransom leader **Vance Lockwood**, CEO of the vendor **SkyVault** (2026-12-05)
+- [x] The insider is **the CISO**; Pyrewall's certificate is the clue (2026-12-05, docs/story-choices.md)
 - [x] When clean Pyrewall becomes catchable (2026-12-05: right after the ending at Port 443; ticket #4430 points there)
 - [x] Whether Ransom trainers use corrupted starters (2026-12-05: yes, after the Power Plant reveal; data/trainers/act3.json)
 - [x] Level cap number per Cert (2026-12-05: each cap is the next Department ace + 1 to 3; data/level_caps.json)

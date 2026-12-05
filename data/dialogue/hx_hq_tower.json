@@ -1,14 +1,14 @@
 {
   "hx_a7_csuite": [
     {
-      "text": "TODO: The C-Suite; [INSIDER] unmasked during the climb.",
-      "speaker": "[INSIDER]"
+      "text": "TODO: The C-Suite; the CISO unmasked during the climb.",
+      "speaker": "CISO"
     }
   ],
   "hx_a7_board": [
     {
-      "text": "TODO: The Board, then [RANSOM_LEADER].",
-      "speaker": "[RANSOM_LEADER]"
+      "text": "TODO: The Board, then Vance Lockwood.",
+      "speaker": "Vance Lockwood"
     }
   ],
   "hx_a7_free_sudofox": [
@@ -32,7 +32,7 @@
   ],
   "hx_a7_epilogue": [
     {
-      "text": "TODO: [SYSADMIN_NAME] rehired as a contractor at 3x his old salary. Kevin replies-all to the announcement.",
+      "text": "TODO: Walt Tapper rehired as a contractor at 3x his old salary. Kevin replies-all to the announcement.",
       "speaker": "Kevin"
     },
     {
