@@ -1,7 +1,7 @@
-# Optional side areas: options to choose from (2026-12-05)
+# Optional side areas (decided 2026-12-05)
 
 The GDD wants at least one optional side area per act (§5), and Brandon asked that each one tie into the story.
-Pick one or more per act (or mix and match); nothing here is built yet. Every option gives the player something
+**Decided 2026-12-05: Brandon picked every option, so the game gets all 15 side areas (two per act plus the post-game one).** Nothing here is built yet. Every option gives the player something
 to do there (a puzzle, a quest, a hunt) plus a story payoff, and most hold a sysadmin note for the notes hunt (§6).
 
 Names use the working names from docs/story-choices.md where they'd appear; swap them if you pick others.

@@ -158,7 +158,7 @@ Root Valley is the only region at launch; it's longer than the original 13-area 
 
 - **Main path (in order):** Onboarding Town, Route 1: Cable Run, Patch Town, Route 2, Wi-Fi Dead Zone, Port City, Route 3, The Basement, DevOps Heights, Route 4, Power Plant, Abandoned Data Center, Cloud Summit, Data/Analytics Dept, SecOps Fortress, Mobile Dept, AI Lab, final route, HQ Tower.
 - **Change from the old plan:** the Power Plant now comes before the Abandoned Data Center, so the blackouts set up the forge reveal.
-- **Optional side areas:** at least one per act, for extra creatures, items, sysadmin notes and quest chains. Names and contents `[TBD]`.
+- **Optional side areas:** two per act plus one post-game, each tied to the story, for extra creatures, items, sysadmin notes and quest chains. The full list (names, puzzles, story payoffs) is in docs/side-areas.md (decided 2026-12-05).
 - **Hot zones:** cable tangles (tall grass), server racks, Wi-Fi dead zones, water.
 - **Corruption on the map:** as the story goes on, later areas look more corrupted (flickering lights, glitched tiles); they heal after the restore.
 
@@ -300,7 +300,7 @@ Trading / Sync, online features, Hard mode, secret upgrades, new regions, Steam 
 - [x] When clean Pyrewall becomes catchable (2026-12-05: right after the ending at Port 443; ticket #4430 points there)
 - [x] Whether Ransom trainers use corrupted starters (2026-12-05: yes, after the Power Plant reveal; data/trainers/act3.json)
 - [x] Level cap number per Cert (2026-12-05: each cap is the next Department ace + 1 to 3; data/level_caps.json)
-- [ ] Optional side areas: names and contents per act (options to pick from in docs/side-areas.md)
+- [x] Optional side areas: all 15 in docs/side-areas.md (2026-12-05)
 - [x] Which expansion creatures join the demo roster (2026-12-05: Pixelsier, Tieweaver, Spinode, Calfiber, Proxkit; demo = 30 Forgelings, see data/demo_roster.json)
 - [ ] Code/ID rename: CMDB ids are `HXF-###` (done 2026-12-05); class and file names still say Daemon
 - [x] Balancing: corrupted stat mods, encounter `corrupted_chance` per area (2026-12-05: a trade, not a buff; chance follows the story)

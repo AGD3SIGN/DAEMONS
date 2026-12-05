@@ -16,7 +16,7 @@ The player is a new Help Desk hire in Root Valley. Creatures are **Forgelings**;
 2. `docs/story-choices.md`: the cast names (decided 2026-12-05): sysadmin **Walt Tapper** (signs notes "W.T."),
    vendor **SkyVault**, Ransom leader **Vance Lockwood** (SkyVault's CEO), insider **the CISO** (no personal name
    yet; leave it as "the CISO"). Plant the CISO clues listed there.
-3. `docs/side-areas.md`: side-area options (only write for the ones Brandon picked).
+3. `docs/side-areas.md`: the 15 side areas (all picked 2026-12-05) and the story payoff each one carries.
 4. `data/dialogue/*.json`: what's built. `docs/data-format.md` "dialogue": the step format.
 5. `docs/story-outline.md` is **superseded** (old DAEMONS story). Don't use it except for cast details the GDD
    doesn't cover (Marge, Kevin's personality).
@@ -89,5 +89,5 @@ everything, is the red herring; he's just very annoying.
 - Name who's talking in `speaker` for people; narration has no speaker. `{player}` is the player's name.
 - Kevin: confident, wrong, buzzwords, CCs everyone, secretly scared of failing; never fully admits a mistake.
 - Ransom grunts (Phishers, Brutes): petty, overconfident, bad at their jobs. Leaders: smooth corporate villains.
-- When something isn't decided (the CISO's personal name, side areas), leave the placeholder and list it at the end of your
+- When something isn't decided (e.g. the CISO's personal name), leave the placeholder and list it at the end of your
   reply instead of deciding.
