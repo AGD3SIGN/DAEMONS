@@ -1,7 +1,20 @@
 {
   "hx_a5_cert5": [
     {
-      "text": "TODO: Data/Analytics Dept (not built) awards Cert 5 (Data)."
+      "text": "Your numbers tell a story, {player}. So do Ransom's. Every outage lines up with a SkyVault invoice. To the minute.",
+      "speaker": "Data Lead"
+    },
+    {
+      "text": "Here's the Data Cert. Cert 5. Facts beat opinions, and charts beat facts.",
+      "speaker": "Data Lead"
+    },
+    {
+      "text": "I ran one more report. Every Ransom login came in on a valid badge. A real one, issued by Root Valley security.",
+      "speaker": "Data Lead"
+    },
+    {
+      "text": "Somebody inside is handing them the keys. I can't see who. The audit log for that office is empty.",
+      "speaker": "Data Lead"
     }
   ]
 }

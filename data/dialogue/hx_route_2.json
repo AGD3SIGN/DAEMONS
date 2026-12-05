@@ -1,7 +1,15 @@
 {
   "hx_a2_aggressive": [
     {
-      "text": "TODO: Wild Forgelings are oddly aggressive. Locals: 'it's just bad signal.'"
+      "text": "A wild Forgeling lunges at you before you've even stepped into the cable tangle."
+    },
+    {
+      "text": "Did it charge you too? They've been like that all week. Snappy. Twitchy.",
+      "speaker": "Route 2 Worker"
+    },
+    {
+      "text": "It's just bad signal, I reckon. Bad signal makes anyone grumpy. Look at me after a dropped call.",
+      "speaker": "Route 2 Worker"
     }
   ]
 }

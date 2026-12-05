@@ -1,7 +1,18 @@
 {
   "hx_a1_route_1_phisher": [
     {
-      "text": "TODO: A Phisher grunt tries a petty scam (fake 'IT survey'). Phishers are small-time scammers in Act 1.",
+      "text": "Hi there! Quick IT survey! Just three questions and you could win a FREE gift card!",
+      "speaker": "Phisher"
+    },
+    {
+      "text": "Question one: what's your password? Question two: what's your password again, but slower?",
+      "speaker": "Phisher"
+    },
+    {
+      "text": "He's wearing a lanyard that says IT DEPARTMENT. In marker. Spelled 'DEPARMENT'."
+    },
+    {
+      "text": "Fine, no survey. But I'm still taking your lunch money. Through battle. Legally.",
       "speaker": "Phisher"
     }
   ]

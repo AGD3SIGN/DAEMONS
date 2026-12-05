@@ -1,22 +1,64 @@
 {
   "hx_a3_commit_history": [
     {
-      "text": "TODO: Hexforge commit history: Walt Tapper's last commit, 11:59 PM, 'temp fix, will clean up later'; every commit after is from an unknown account."
+      "text": "The staging server's screen still shows the Hexforge repository. You scroll down to the history."
+    },
+    {
+      "text": "Years of commits by W.Tapper. Small, careful, all tested. Then the last one, at 11:59 PM:"
+    },
+    {
+      "text": "'temp fix, will clean up later.'"
+    },
+    {
+      "text": "Every commit after that is from one account: svc_backup_temp. The same account that logged into Patch Town's router."
+    },
+    {
+      "text": "Its email address ends in @skyvault.cloud. The company that ran the big cloud move."
+    },
+    {
+      "text": "Temp fixes are never temporary. Everybody in IT knows that."
     }
   ],
   "hx_a3_first_fresh_note": [
     {
-      "text": "TODO: First fresh note in Walt Tapper's handwriting, dated this week. The player had assumed every note was old."
+      "text": "Tucked under the keyboard is a folded note in the same neat block capitals."
+    },
+    {
+      "text": "'SOMEONE IS USING MY OLD BUILD. DON'T TRUST THE TEMP ACCOUNT. FIND THE OTHER TWO COPIES. - W.T.'"
+    },
+    {
+      "text": "You look for the date, expecting something from years ago. It says this Tuesday."
+    },
+    {
+      "text": "The ink isn't even faded. W.T. didn't just work here once. W.T. was here this week."
     }
   ],
   "hx_a3_glitch_flees": [
     {
-      "text": "TODO: A creature glitches mid-battle and flees."
+      "text": "Mid-battle, the wild Forgeling's outline splits into two copies a pixel apart."
+    },
+    {
+      "text": "Its name tag flickers into a row of symbols. Then it backs away, skipping frames, and drops out of the fight."
+    },
+    {
+      "text": "It didn't run like a scared Forgeling. It ran like a program that crashed."
     }
   ],
   "hx_a3_cert3": [
     {
-      "text": "TODO: Devi Shah awards Cert 3 (Software).",
+      "text": "Clean pipeline, green tests, and you didn't deploy on a Friday. That's rarer than you'd think.",
+      "speaker": "Devi"
+    },
+    {
+      "text": "Here's the Software Cert. Cert 3. You're officially allowed to say 'works on my machine'.",
+      "speaker": "Devi"
+    },
+    {
+      "text": "And {player}? Somebody's been pushing changes to the forge from a temp account. No reviews. No tests.",
+      "speaker": "Devi"
+    },
+    {
+      "text": "That's not how you write software. That's how you break it on purpose.",
       "speaker": "Devi"
     }
   ]

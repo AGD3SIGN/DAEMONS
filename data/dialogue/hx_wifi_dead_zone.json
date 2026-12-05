@@ -1,12 +1,32 @@
 {
   "hx_a2_dead_zone_signal": [
     {
-      "text": "TODO: No bars. The creatures here bite harder than usual. Still 'just bad signal.'"
+      "text": "Your phone shows no bars. Then one bar. Then a little spinning wheel that just gives up."
+    },
+    {
+      "text": "Something in the static hisses at you. The Forgelings here bite harder than anything on Route 1."
+    },
+    {
+      "text": "Everyone in Patch Town said the same thing: it's just bad signal out here. It's always been bad signal."
+    },
+    {
+      "text": "It never used to bite, though."
     }
   ],
   "hx_a2_kevin_trouble_1": [
     {
-      "text": "TODO: Kevin is already standing where the trouble is. 'I just got here.' (red herring)",
+      "text": "Kevin is already standing right where the static is worst."
+    },
+    {
+      "text": "I just got here. Literally just now. Don't look at me like that.",
+      "speaker": "Kevin"
+    },
+    {
+      "text": "I'm checking my bars. For science. I have zero bars. That's a lot of zero.",
+      "speaker": "Kevin"
+    },
+    {
+      "text": "If anyone asks, I was never here. Also I was here first. Both of those.",
       "speaker": "Kevin"
     }
   ]

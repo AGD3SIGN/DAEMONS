@@ -1,12 +1,36 @@
 {
   "hx_a1_ticket_router": [
     {
-      "text": "TODO: Ticket: a router that drops every 20 minutes. Plain fix (overheating closet); odd detail: its logs show a login nobody recognizes."
+      "text": "TICKET: Patch Town's router drops every twenty minutes. The coffee shop is in open revolt."
+    },
+    {
+      "text": "The router lives in a closet next to the water heater. The closet is about the temperature of soup."
+    },
+    {
+      "text": "You prop the door open and move the router off the heater. Its lights settle to a calm green."
+    },
+    {
+      "text": "Plain fix. But the admin log has one line you don't recognize: a login at 3:12 AM from a user called 'svc_backup_temp'."
+    },
+    {
+      "text": "Nobody in Patch Town has heard of that account. Probably an old one somebody forgot to delete."
     }
   ],
   "hx_a1_cert1": [
     {
-      "text": "TODO: Dana awards Cert 1 (Hardware).",
+      "text": "You kept a printer alive, rebooted a router and didn't cry once. That's Desktop Support.",
+      "speaker": "Dana"
+    },
+    {
+      "text": "Here's your Desktop Support Cert. Cert 1. Frame it, or at least don't spill coffee on it.",
+      "speaker": "Dana"
+    },
+    {
+      "text": "Network trouble's coming up next. Port City's harbor keeps dropping out. Everyone says it's bad signal.",
+      "speaker": "Dana"
+    },
+    {
+      "text": "Bring a spare cable. Bring two. The cable you need is always the one you left at home.",
       "speaker": "Dana"
     }
   ]

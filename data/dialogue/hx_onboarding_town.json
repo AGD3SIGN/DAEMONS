@@ -1,35 +1,140 @@
 {
   "hx_a1_ewaste_starter": [
     {
-      "text": "TODO: Manager offers a starter from the e-waste bin: Chipmunk, Pingo or Glowbit.",
-      "speaker": "Manager"
+      "text": "Marge sets three scuffed carry cases on the counter. Each one has an e-waste sticker half peeled off."
+    },
+    {
+      "text": "These came out of the bin behind the building. Somebody taped a note to it years ago: STILL WORKS. DON'T THROW OUT.",
+      "speaker": "Marge"
+    },
+    {
+      "text": "Chipmunk, Hardware. Chews through a jammed printer in four seconds. I timed it.",
+      "speaker": "Marge"
+    },
+    {
+      "text": "Pingo, Network. Finds a dead access point from across the building. Loves a good handshake.",
+      "speaker": "Marge"
+    },
+    {
+      "text": "Glowbit, Software. Small, bright, patches things while you're still reading the error.",
+      "speaker": "Marge"
+    },
+    {
+      "text": "Whoever saved these knew what they were doing. Pick one. It's yours, and that's on the asset register now.",
+      "speaker": "Marge"
     }
   ],
   "hx_a1_kevin_counter": [
     {
-      "text": "TODO: Kevin picks the counter starter and replies-all to announce it.",
+      "text": "Kevin grabs the case off the counter before Marge finishes pointing at it."
+    },
+    {
+      "text": "Mine! I'll take this one. I don't need to read the specs. I'm a gut-feeling engineer.",
+      "speaker": "Kevin"
+    },
+    {
+      "text": "Kevin pulls out his phone and types very fast."
+    },
+    {
+      "text": "Sent! Reply-all to the whole company: 'Kevin has joined the Help Desk. Forgeling secured. Questions? Don't.'",
+      "speaker": "Kevin"
+    },
+    {
+      "text": "Three hundred people just got that, Kevin. The CEO is on that list.",
+      "speaker": "Marge"
+    },
+    {
+      "text": "Exactly. Visibility. You're welcome.",
       "speaker": "Kevin"
     }
   ],
   "hx_a1_onboarding_tickets": [
     {
-      "text": "TODO: HR-style onboarding tickets teach catching, battling and items. Offer 'Skip training - I've done this before'.",
+      "text": "Welcome aboard! I'm from HR. I have a binder, a lanyard and some tickets for you.",
       "speaker": "HR"
+    },
+    {
+      "text": "Onboarding is three short tickets: catch a Forgeling, win a battle, use an item. Easy, measurable, compliant.",
+      "speaker": "HR"
+    },
+    {
+      "text": "Every ticket you close goes in your file. Your file is very important. I've laminated it.",
+      "speaker": "HR"
+    },
+    {
+      "choice": "Start the onboarding tickets?",
+      "yes": [
+        {
+          "text": "Wonderful. Your queue is in the pause menu. Priority: Onboarding. Mood: positive.",
+          "speaker": "HR"
+        }
+      ],
+      "no": [
+        {
+          "text": "Skip training? I've done this before."
+        },
+        {
+          "text": "...Fine. I'll mark it 'completed via prior experience'. Please don't tell Legal.",
+          "speaker": "HR"
+        }
+      ]
     }
   ],
   "hx_a1_ticket_printer": [
     {
-      "text": "TODO: Ticket: the printer prints a blank page every morning at 6:00. Plain fix; small odd detail: it's always exactly 6:00:00."
+      "text": "TICKET: The front-office printer prints one blank page every morning. Nobody sends it anything."
+    },
+    {
+      "text": "You open the tray. A tiny Floppit is curled up in the paper feed, warm and very pleased with itself."
+    },
+    {
+      "text": "Every morning it wakes up, stretches, and the printer counts that as a print job. Mystery solved."
+    },
+    {
+      "text": "Odd, though. The printer log says every blank page came out at exactly 6:00:00. Not 6:00:01. Every single day."
+    },
+    {
+      "text": "Probably just a very punctual Floppit."
     }
   ],
   "hx_a1_ticket_321": [
     {
-      "text": "TODO: Ticket from accounting: 'what's the 3-2-1 rule? It's on a sticky note on the old server.' Nobody remembers. Office in-joke."
+      "text": "TICKET from Accounting: 'There's a sticky note on the old server that says 3-2-1. Is that a password? Asking for a friend.'"
+    },
+    {
+      "text": "Not a password. Please never make that a password.",
+      "speaker": "Marge"
+    },
+    {
+      "text": "It's... a rule. A backup thing. The guy before me used to say it every Friday. Three... copies? Of something?",
+      "speaker": "Marge"
+    },
+    {
+      "text": "Honestly, nobody remembers the rest. It's an office joke now. Somebody says '3-2-1' and everyone nods.",
+      "speaker": "Marge"
+    },
+    {
+      "if_flag": "read_321_note",
+      "then": [
+        {
+          "text": "You've seen that sticky note. Under the coffee ring, there was definitely more writing."
+        }
+      ],
+      "else": []
     }
   ],
   "hx_a1_first_tape_label": [
     {
-      "text": "TODO: First old tape label in the Help Desk storeroom, in Walt Tapper's handwriting: 'BACKUP - DO NOT REUSE. Tested Fridays.'"
+      "text": "At the back of the storeroom, behind a box of mouse balls nobody has needed since 2004, there's a shelf of backup tapes."
+    },
+    {
+      "text": "One label is in neat block capitals, pressed hard enough to dent the plastic: BACKUP - DO NOT REUSE. TESTED FRIDAYS."
+    },
+    {
+      "text": "Initials in the corner: W.T."
+    },
+    {
+      "text": "Tested Fridays. You've worked here two days and nobody has tested anything."
     }
   ]
 }

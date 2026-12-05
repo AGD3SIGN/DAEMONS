@@ -4,6 +4,18 @@ Newest entries at the top. Each entry: what's done, decisions, what's next.
 
 ---
 
+## 2026-12-05 — hx_ story dialogue written (7 acts)
+
+All 45 `data/dialogue/hx_*.json` placeholders now have finished scenes, following docs/story-agent-prompt.md: same ids,
+same flags (`pyrewall_restored`, `postgame`; `hx_a4_first_err` also sets `corruption_revealed`,
+`hx_a5_sudofox_stolen` sets `sudofox_taken`). No "corruption", ERR:: or Ransom before the Power Plant; SkyVault first
+appears as an email domain in Act 3. CISO clues planted: the empty chair at the outage all-hands (Rolf, Act 4), the
+APPROVED contract (Act 5), the delayed-patch memo (Kalb, Act 6), the SKYVAULT CONTRACTOR badge (Act 7). Ransom, not
+Cron, takes Sudofox. Still **not wired to maps**: the built scenes (Cron, `cron_takes_sudofox`, `clondor_flees`) play
+until they are swapped. Open: names for the Data, Mobile and AI leads ("Data Lead" etc.), the CISO's name.
+
+---
+
 ## 2026-12-04 — Title screen restyled to match the game
 
 Brandon: "enhance the title page to fit the style of the game now". The title still had the 2026-11-11 neon look

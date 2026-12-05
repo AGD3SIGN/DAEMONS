@@ -1,18 +1,75 @@
 {
   "hx_a5_forge": [
     {
-      "text": "TODO: The Hexforge, fed malicious code. ERR::PYREWALL chained behind an encrypted gate."
+      "text": "The encrypted gate at the top of the data center slides open with a sigh of stale air."
+    },
+    {
+      "text": "Beyond it, a forge the size of a building hums with a sound you can feel in your teeth: the Hexforge."
+    },
+    {
+      "text": "Its build queue is full of code nobody in Root Valley wrote. Every job ends in ERR::."
+    },
+    {
+      "text": "Wired to the build plate in the middle, its wings pinned under thick cables, is something you've seen before."
+    },
+    {
+      "if_flag": "pyrewall_seen",
+      "then": [
+        {
+          "text": "Pyrewall. The guardian of Port 443. Somebody brought it here and plugged it in."
+        }
+      ],
+      "else": [
+        {
+          "text": "Brick-wall wings, flames kept inside. Whatever it is, it was built to guard something."
+        }
+      ]
     }
   ],
   "hx_a5_sudofox_stolen": [
     {
-      "text": "TODO: You learn Sudofox's root key was stolen."
+      "text": "In the last rack, a cradle sits empty. A label in block capitals: ROOT KEY - SUDOFOX. NEVER UNPLUG."
+    },
+    {
+      "text": "Someone unplugged it. A grey hoodie hangs off the rack, with a Ransom badge still clipped to it."
+    },
+    {
+      "text": "Your phone buzzes. Marge."
+    },
+    {
+      "text": "{player}, every restore in the valley needs root. And root is Sudofox. If Ransom has it, nobody can restore anything.",
+      "speaker": "Marge"
+    },
+    {
+      "text": "Not the tape vault, not the cloud copy, nothing. They didn't steal a Forgeling. They stole the master key.",
+      "speaker": "Marge"
+    },
+    {
+      "cmd": "set_flag",
+      "flag": "sudofox_taken"
     }
   ],
   "hx_a5_vendor_reveal": [
     {
-      "text": "TODO: SkyVault revealed as Ransom; Vance Lockwood runs it.",
+      "text": "A man in a very nice suit steps out from behind the racks. His lanyard says SKYVAULT - EXECUTIVE."
+    },
+    {
+      "text": "Vance Lockwood, CEO of SkyVault. Let me be the first to say: what a terrible outage. Truly. Awful.",
       "speaker": "Vance Lockwood"
+    },
+    {
+      "text": "Good news! SkyVault offers a full recovery service. Premium tier. Monthly billing. No refunds.",
+      "speaker": "Vance Lockwood"
+    },
+    {
+      "text": "He hands you a glossy brochure. On the back, very small: 'A Ransom company.'"
+    },
+    {
+      "text": "Break it, then sell the fix. It's not a crime, it's a business model. Let's circle back after you've had time to panic.",
+      "speaker": "Vance Lockwood"
+    },
+    {
+      "text": "He drops a signed contract on his way out. SECURITY REVIEW: APPROVED. The signature is just a title: CISO."
     }
   ]
 }

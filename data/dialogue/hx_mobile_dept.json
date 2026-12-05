@@ -1,7 +1,20 @@
 {
   "hx_a6_cert7": [
     {
-      "text": "TODO: Mobile Dept (not built) awards Cert 7. Towns encrypted; recovery-service quest chains open."
+      "text": "Every phone in the valley is showing the same lock screen: YOUR FILES ARE SAFE WITH SKYVAULT. PAY TO VIEW.",
+      "speaker": "Mobile Lead"
+    },
+    {
+      "text": "You fought your way in here anyway. Here's the Mobile Cert. Cert 7.",
+      "speaker": "Mobile Lead"
+    },
+    {
+      "text": "Three towns paid SkyVault's recovery fee. Two refused. Guess which ones still can't open their email?",
+      "speaker": "Mobile Lead"
+    },
+    {
+      "text": "All five. Go help them. Every town you get back online makes Ransom's sales pitch a little harder.",
+      "speaker": "Mobile Lead"
     }
   ]
 }

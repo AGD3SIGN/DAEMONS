@@ -1,13 +1,40 @@
 {
   "hx_a6_patch": [
     {
-      "text": "TODO: SecOps gives the patch that closes Port 443 and strips corruption, but pushing it needs root.",
+      "text": "We've built a patch. It closes the backdoor on Port 443 and strips the bad code from every corrupted build.",
+      "speaker": "Kalb"
+    },
+    {
+      "text": "One problem. A patch this deep needs root to install. Root is Sudofox, and Ransom has Sudofox.",
+      "speaker": "Kalb"
+    },
+    {
+      "text": "And a second problem. My release was blocked this morning. Look.",
+      "speaker": "Kalb"
+    },
+    {
+      "text": "The memo on his screen: 'Patch delayed pending executive review.' Signed by the security office."
+    },
+    {
+      "text": "My own boss is sitting on my patch. Take a copy, {player}. If you find root, you push it. Not me.",
       "speaker": "Kalb"
     }
   ],
   "hx_a6_cert6": [
     {
-      "text": "TODO: Major Kalb awards Cert 6 (Security).",
+      "text": "You walked through my cameras, read my logs and spotted the phish. That's Security.",
+      "speaker": "Kalb"
+    },
+    {
+      "text": "Here's the Security Cert. Cert 6. Trust nothing. Verify everything. Including me.",
+      "speaker": "Kalb"
+    },
+    {
+      "text": "Ransom has encrypted half the valley, and towns are paying SkyVault to unlock it. They're getting nothing back.",
+      "speaker": "Kalb"
+    },
+    {
+      "text": "Keep moving. Every corrupted Forgeling you clean is one less lock on someone's door.",
       "speaker": "Kalb"
     }
   ]

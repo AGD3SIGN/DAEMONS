@@ -1,7 +1,16 @@
 {
   "hx_a6_cert8": [
     {
-      "text": "TODO: AI Lab (not built) awards Cert 8."
+      "text": "Our model predicted you'd lose that battle. Our model also predicted that it was a sandwich. It's improving.",
+      "speaker": "AI Lead"
+    },
+    {
+      "text": "Here's the AI Cert. Cert 8. That's all of them, {player}. Nobody's done that since the old sysadmin.",
+      "speaker": "AI Lead"
+    },
+    {
+      "text": "Ransom's people are all heading for HQ Tower. Whatever they're planning, it ends at the top floor.",
+      "speaker": "AI Lead"
     }
   ]
 }

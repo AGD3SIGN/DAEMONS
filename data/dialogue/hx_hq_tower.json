@@ -1,29 +1,98 @@
 {
   "hx_a7_csuite": [
     {
-      "text": "TODO: The C-Suite; the CISO unmasked during the climb.",
+      "text": "At the top-floor door, a smiling executive blocks the scanner. The nameplate says CHIEF INFORMATION SECURITY OFFICER."
+    },
+    {
+      "text": "Nothing to see up here. This floor is under security review. My security review. It's ongoing.",
       "speaker": "CISO"
+    },
+    {
+      "text": "The door scanner beeps as the CISO's badge brushes it, and reads the badge out loud to the whole hallway:"
+    },
+    {
+      "text": "BADGE: SKYVAULT CONTRACTOR. ACCESS: EVERYTHING.",
+      "speaker": "Door Scanner"
+    },
+    {
+      "text": "The certificate on Pyrewall. The approved contract. The delayed patch. Only one office could do all of that."
+    },
+    {
+      "text": "...That scanner has always been buggy.",
+      "speaker": "CISO"
+    },
+    {
+      "text": "Building security walks the CISO out. Three seconds later, every phone in the building buzzes. Kevin has replied-all."
     }
   ],
   "hx_a7_board": [
     {
-      "text": "TODO: The Board, then Vance Lockwood.",
+      "text": "The Board sits around a very long table. None of them have looked up from their phones."
+    },
+    {
+      "text": "Let's take this offline. Better yet, let's take it to the cloud. My cloud.",
+      "speaker": "Vance Lockwood"
+    },
+    {
+      "text": "You've cost me a whole quarter of recovery fees. That's a lot of premium tiers.",
+      "speaker": "Vance Lockwood"
+    },
+    {
+      "text": "Tell you what. Join SkyVault. Great benefits. We have a ping-pong table. It's encrypted, but it's there.",
+      "speaker": "Vance Lockwood"
+    },
+    {
+      "text": "No? Then I'll circle back. Right now. With everything I've got.",
       "speaker": "Vance Lockwood"
     }
   ],
   "hx_a7_free_sudofox": [
     {
-      "text": "TODO: Free Sudofox."
+      "text": "Behind Lockwood's desk, a red Quarantine Key glows in a glass case. Inside, a small fox with a tail of keys paces in circles."
+    },
+    {
+      "text": "You open the case. The red light fades. Sudofox steps out, shakes itself, and every lock on the floor clicks open at once."
+    },
+    {
+      "text": "It sits down next to you as if it's been waiting for someone to ask nicely."
     }
   ],
   "hx_a7_restore": [
     {
-      "text": "TODO: The trio runs the restore: 'The backups were tested. A miracle.'"
+      "text": "Restorephant, Clondor and Sudofox gather in the server room at the heart of the tower. The tape, the off-site copy and the key."
+    },
+    {
+      "text": "Three copies. Two kinds of media. One off-site. 3-2-1. The rule nobody remembered."
+    },
+    {
+      "text": "Sudofox turns its tail in the lock. A progress bar appears on every screen in the valley."
+    },
+    {
+      "text": "It sticks at 99% for a very long time. Everyone in the room holds their breath."
+    },
+    {
+      "text": "RESTORE COMPLETE."
+    },
+    {
+      "text": "The backups were tested. A miracle.",
+      "speaker": "Marge"
     }
   ],
   "hx_a7_patch_forge": [
     {
-      "text": "TODO: Patch the forge; Pyrewall cleaned first and back online at Port 443; the valley returns to normal."
+      "text": "Sudofox's root key unlocks the forge console. You load Kalb's patch."
+    },
+    {
+      "text": "First job in the queue: one corrupted guardian, still tied to Port 443. The forge pulls Pyrewall back and scrubs its build."
+    },
+    {
+      "text": "Brick-wall wings. Flames kept neatly inside where they belong. A fresh certificate that nobody else can use."
+    },
+    {
+      "text": "Then the patch rolls out: the backdoor on 443 closes, and every ERR:: build in the valley starts to clean itself."
+    },
+    {
+      "text": "Out at the harbor, the beacon over Port 443 glows steady orange again."
     },
     {
       "cmd": "set_flag",
@@ -32,8 +101,21 @@
   ],
   "hx_a7_epilogue": [
     {
-      "text": "TODO: Walt Tapper rehired as a contractor at 3x his old salary. Kevin replies-all to the announcement.",
+      "text": "One week later. All-company email. Subject: Welcome back."
+    },
+    {
+      "text": "'Please welcome Walt Tapper, who rejoins Root Valley IT as an outside contractor. At three times his old rate.'"
+    },
+    {
+      "text": "'He asks that you test your backups. On Fridays.'"
+    },
+    {
+      "text": "REPLY ALL: Welcome back Walt!!! I always knew it wasn't me. Also, does anyone know how to recall an email?",
       "speaker": "Kevin"
+    },
+    {
+      "text": "REPLY ALL: Please stop replying all.",
+      "speaker": "Marge"
     },
     {
       "cmd": "set_flag",

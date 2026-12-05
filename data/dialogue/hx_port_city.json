@@ -1,24 +1,76 @@
 {
   "hx_a2_port_443_traffic": [
     {
-      "text": "TODO: Weird traffic at Port 443: the beacon flickers. Harbor IT blames bad signal."
+      "text": "Out on the water, the beacon over Port 443 flickers: orange, white, orange, nothing."
+    },
+    {
+      "text": "Then it comes back as if nothing happened."
+    },
+    {
+      "text": "Harbor IT says it's bad signal. Harbor IT also says the fax machine is 'mission critical'.",
+      "speaker": "Dockworker"
+    },
+    {
+      "text": "All the shipping data comes through 443. When it hiccups, the cranes stop. Third time this week.",
+      "speaker": "Dockworker"
+    },
+    {
+      "if_flag": "pyrewall_seen",
+      "then": [
+        {
+          "text": "You think of the big Forgeling on the pier. Its outline was stuttering too."
+        }
+      ],
+      "else": []
     }
   ],
   "hx_a2_kevin_trouble_2": [
     {
-      "text": "TODO: Kevin turns up at the dock right after the flicker. Suspicious, but he's just annoying.",
+      "text": "Kevin is leaning on the dock gate, ten seconds after the beacon flickered."
+    },
+    {
+      "text": "Whoa, what happened to the light? I didn't touch anything. I touched one thing. A railing.",
+      "speaker": "Kevin"
+    },
+    {
+      "text": "I'm down here networking. Not like cables. Like, people. I gave my card to a seagull.",
+      "speaker": "Kevin"
+    },
+    {
+      "text": "You know what this harbor needs? A reboot. The whole harbor. I'd unplug the ocean if I could find the plug.",
       "speaker": "Kevin"
     }
   ],
   "hx_a2_cert2": [
     {
-      "text": "TODO: Ping Okoro awards Cert 2 (Network).",
+      "text": "Packets in, packets out, nothing on fire. You'd make a good network engineer, {player}.",
+      "speaker": "Ping"
+    },
+    {
+      "text": "Here's the Networking Cert. Cert 2. Don't let anyone tell you it's 'just plugging things in'.",
+      "speaker": "Ping"
+    },
+    {
+      "text": "Off the record? That flicker at 443 isn't bad signal. Bad signal doesn't keep a schedule.",
+      "speaker": "Ping"
+    },
+    {
+      "text": "Somebody's knocking on that port at the same times every night. I just can't see who.",
       "speaker": "Ping"
     }
   ],
   "hx_a2_demo_teaser": [
     {
-      "text": "TODO: Demo teaser: a glitched Forgeling appears, CMDB Status: UNKNOWN, flees before you can catch it. (Built: demo_teaser.)"
+      "text": "Every streetlight in Port City flickers at once."
+    },
+    {
+      "text": "Something drops out of the cable tray. A Cablesnake... with its colors washed out and its outline jittering like a bad video call."
+    },
+    {
+      "text": "You open the CMDB. Status: UNKNOWN. That's not even an option on the form."
+    },
+    {
+      "text": "It hisses a burst of static, slides into a drain, and is gone before you can reach for a Key."
     }
   ]
 }

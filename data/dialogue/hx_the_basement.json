@@ -1,17 +1,47 @@
 {
   "hx_a3_hexforge_manual": [
     {
-      "text": "TODO: The Hexforge manual: Forgelings were built, not born. 'Compile responsibly.'"
+      "text": "A thick binder on the archive desk: THE HEXFORGE - OPERATOR'S MANUAL. REV 14."
+    },
+    {
+      "text": "Chapter 1: 'The Hexforge compiles code into Forgelings. Every Forgeling is built for a job and runs inside the system it serves.'"
+    },
+    {
+      "text": "'Forgelings are not born. They are built, versioned and upgraded. If yours is acting strange, check the build, not the weather.'"
+    },
+    {
+      "text": "Someone has underlined the last line on the page three times: COMPILE RESPONSIBLY."
+    },
+    {
+      "text": "The margins are full of the same neat block capitals as the tape label. Initials in the corner: W.T."
     }
   ],
   "hx_a3_restorephant": [
     {
-      "text": "TODO: Restorephant guards the tape vault and recognizes Walt Tapper's handwriting; he set it up."
+      "text": "Restorephant lowers its huge head and sniffs at the tape in your hand. The one labeled TESTED FRIDAYS."
+    },
+    {
+      "text": "It goes very still. Then it rumbles, low and long, like a tape drive spinning up after years in storage."
+    },
+    {
+      "text": "It knows that handwriting. Whoever W.T. was, they built this vault and left Restorephant to guard it.",
+      "speaker": "Archivist"
+    },
+    {
+      "text": "The on-site copy. The first of three, if the old rule means anything.",
+      "speaker": "Archivist"
     }
   ],
   "hx_a3_kevin_trouble_3": [
     {
-      "text": "TODO: Kevin is in the Basement 'looking for the bathroom.'",
+      "text": "Kevin is in the restricted archive, holding a tape up to the light like it might have a movie on it."
+    },
+    {
+      "text": "I'm looking for the bathroom. This is the bathroom, right? It has a lot of shelves for a bathroom.",
+      "speaker": "Kevin"
+    },
+    {
+      "text": "Don't worry, I didn't touch anything important. I only touched the things with DO NOT TOUCH on them. Those are usually fine.",
       "speaker": "Kevin"
     }
   ]

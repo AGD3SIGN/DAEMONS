@@ -1,24 +1,78 @@
 {
   "hx_a4_first_err": [
     {
-      "text": "TODO: First real ERR:: Forgeling (halfway point). Corruption gets a name. Sets corruption_revealed."
+      "text": "Behind the turbines, a Fanbat hangs from a pipe. Its fan blades grind and catch, grind and catch."
+    },
+    {
+      "text": "Its outline is broken into blocks. Its eyes are two dead red pixels. The name over its head isn't FANBAT anymore."
+    },
+    {
+      "text": "ERR::FANBAT."
+    },
+    {
+      "text": "Your CMDB pops up a status you've never seen before: COMPROMISED."
+    },
+    {
+      "text": "This isn't bad signal. Somebody broke this Forgeling's build. It's corrupted, like a file that won't open anymore."
+    },
+    {
+      "cmd": "set_flag",
+      "flag": "corruption_revealed"
     }
   ],
   "hx_a4_cleaning_tutorial": [
     {
-      "text": "TODO: Help Desk cleaning tutorial: 'Have you tried turning it off and on again?'",
-      "speaker": "Help Desk"
+      "text": "You caught a corrupted one? Don't panic. Bring it to the Help Desk and we'll clean it.",
+      "speaker": "Help Desk Tech"
+    },
+    {
+      "text": "First step of every repair in history: have you tried turning it off and on again?",
+      "speaker": "Help Desk Tech"
+    },
+    {
+      "text": "I'm serious. We power it down, scrub the bad code out of its build, and boot it back up clean.",
+      "speaker": "Help Desk Tech"
+    },
+    {
+      "text": "It keeps everything it learned with you. It just stops glitching. Bring me any ERR:: you catch.",
+      "speaker": "Help Desk Tech"
     }
   ],
   "hx_a4_kevin_cleared": [
     {
-      "text": "TODO: Kevin cleared: he was just very annoying.",
+      "text": "The Power Plant's security footage plays on the break room TV. Everyone has gathered to watch."
+    },
+    {
+      "text": "Every blackout, every flicker: Kevin is in the break room, microwaving fish. For forty minutes. Every day."
+    },
+    {
+      "text": "See? Alibi. I was nowhere near any of the trouble. I was near the microwave.",
+      "speaker": "Kevin"
+    },
+    {
+      "text": "Okay, I MAY have been at the dock and the dead zone and the archive. But I was just there. Like a fan of the problems.",
+      "speaker": "Kevin"
+    },
+    {
+      "text": "Fine. I'm not the bad guy. I'm just very annoying. I'll reply-all an apology. It'll have a GIF.",
       "speaker": "Kevin"
     }
   ],
   "hx_a4_cert4": [
     {
-      "text": "TODO: Rolf awards Cert 4 (Power).",
+      "text": "Power budget held, breakers in the right order, nothing caught fire. That's Facilities.",
+      "speaker": "Rolf"
+    },
+    {
+      "text": "Here's the Facilities Cert. Cert 4. You're halfway through, {player}.",
+      "speaker": "Rolf"
+    },
+    {
+      "text": "Thing that bugs me: corporate called an all-hands about the outage. The whole C-Suite showed up.",
+      "speaker": "Rolf"
+    },
+    {
+      "text": "Except the CISO. Security's the one office that should care most. Their chair was empty.",
       "speaker": "Rolf"
     }
   ]
