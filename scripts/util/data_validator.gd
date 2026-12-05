@@ -156,10 +156,23 @@ func validate(raw: Dictionary) -> PackedStringArray:
 
 # --- title screen ------------------------------------------------------------
 
+func _validate_title_image(sprite: Dictionary, where: String) -> void:
+	for field in ["image", "kinds"]:
+		var path := str(sprite.get(field, ""))
+		if not path.begins_with("res://") or not ResourceLoader.exists(path):
+			_err(where, "'%s' must be a res:// image that exists (got '%s')" % [field, path])
+	var pixel: Variant = sprite.get("pixel")
+	if not (typeof(pixel) in [TYPE_INT, TYPE_FLOAT]) or float(pixel) <= 0.0:
+		_err(where, "'pixel' must be a positive number (screen px per sprite pixel)")
+	if sprite.has("lid") and not Color.html_is_valid(str(sprite["lid"])):
+		_err(where, "'lid' must be a #hex color")
+
+
 const TITLE_ANIMS := ["flicker", "core", "core_accent", "eye"]
 
 
-## The featured legendaries rotate on the title. Each sprite is the LEFT half (16 wide), mirrored in game.
+## The featured legendaries rotate on the title. A sprite is either a pixel map (the LEFT half, 16 wide,
+## mirrored in game) or an image with its animation map (tools/art_import/import_title_art.py).
 func _validate_title_screen(raw: Variant) -> void:
 	title_screen = {}
 	if typeof(raw) != TYPE_DICTIONARY:
@@ -188,7 +201,10 @@ func _validate_title_screen(raw: Variant) -> void:
 			_string(f, "number", where)
 		var sprite: Variant = f.get("sprite")
 		if typeof(sprite) != TYPE_DICTIONARY:
-			_err(where, "'sprite' must be an object with half, palette and anim")
+			_err(where, "'sprite' must be an object: half/palette/anim, or image/kinds/pixel")
+			continue
+		if sprite.has("image"):
+			_validate_title_image(sprite, where + " › sprite")
 			continue
 		var palette: Variant = sprite.get("palette", {})
 		var anim: Variant = sprite.get("anim", {})

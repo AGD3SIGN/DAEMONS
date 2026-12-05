@@ -201,8 +201,13 @@ layout/color/timing value lives in `scripts/ui/title/title_style.gd`).
     to 16 and mirrored, so the sprite is 32 wide with no seam. Drawn at 11x.
   - `palette`: character -> `#hex`, or `"accent"` to follow the theme accent color.
   - `anim`: character -> `flicker` (flame), `core` / `core_accent` (pulse), or `eye` (blink).
+  Or an image (Pyrewall since 2026-12-04, from its painted art):
+  - `image`, `kinds`: res:// PNGs from `tools/art_import/import_legendary_art.py title <art> <id>`. `kinds` is the
+    animation map (red = kind x 40: 1 flicker, 3 core pulse, 4 eye blink), same size as the image.
+  - `pixel`: screen pixels per sprite pixel (Pyrewall: 120x120 at 2.5).
+  - `lid`: `#hex` the eye turns while it blinks.
 
-`tools/art_import/pixel_map_sheet.gd -- <id>` turns a featured sprite into that Forgeling's battle sheet
+`tools/art_import/pixel_map_sheet.gd -- <id>` turns a pixel-map featured sprite into that Forgeling's battle sheet
 (`assets/sprites/daemons/<id>_sheet.png`, 2x, poses by shape so it stays under 16 colors).
 
 `data/build_info.json` (`{"build": n}`) is the build number on the title's version tag; the web deploy writes

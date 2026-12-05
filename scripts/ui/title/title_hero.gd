@@ -2,7 +2,10 @@ class_name TitleHero
 extends Node2D
 ## Title layer 6, the 400x330 hero stage: expanding rings, rising embers, the featured legendary
 ## (bobbing, flame flicker / core pulse / eye blink in a shader) and its ground shadow.
-## The sprite comes from data/title_screen.json: the LEFT half of a pixel map, mirrored.
+## The sprite comes from data/title_screen.json, in one of two forms:
+##   pixel map: "half" (the LEFT half, mirrored), "palette", "anim" (palette char -> animation)
+##   image:     "image" (a PNG), "kinds" (its animation map, see tools/art_import/import_title_art.py),
+##              "pixel" (screen px per sprite pixel) and "lid" (the eyelid color shown when it blinks)
 
 const S := preload("res://scripts/ui/title/title_style.gd")
 const SHADER := preload("res://scripts/ui/title/legendary_sprite.gdshader")
@@ -18,6 +21,7 @@ var accent := S.ACCENT_DEFAULT:
 
 var sprite: Sprite2D
 var sprite_size := Vector2i.ZERO
+var pixel_scale := S.SPRITE_PIXEL
 var _material: ShaderMaterial
 var _silhouette: Texture2D
 var _shadow_tex: GradientTexture2D
@@ -34,6 +38,8 @@ static func mirror_rows(half: Array) -> PackedStringArray:
 
 ## {"image", "kinds", "silhouette"} Images for a sprite record (see data/title_screen.json).
 static func build_images(sprite_data: Dictionary, accent_color: Color) -> Dictionary:
+	if sprite_data.has("image"):
+		return _images_from_files(sprite_data)
 	var rows := mirror_rows(sprite_data["half"])
 	var palette: Dictionary = sprite_data.get("palette", {})
 	var anim: Dictionary = sprite_data.get("anim", {})
@@ -55,15 +61,30 @@ static func build_images(sprite_data: Dictionary, accent_color: Color) -> Dictio
 	return {"image": img, "kinds": kinds, "silhouette": sil}
 
 
+static func _images_from_files(sprite_data: Dictionary) -> Dictionary:
+	var img: Image = (load(str(sprite_data["image"])) as Texture2D).get_image()
+	img.convert(Image.FORMAT_RGBA8)
+	var kinds: Image = (load(str(sprite_data["kinds"])) as Texture2D).get_image()
+	kinds.convert(Image.FORMAT_RGBA8)
+	var sil := Image.create(img.get_width(), img.get_height(), false, Image.FORMAT_RGBA8)
+	for y in img.get_height():
+		for x in img.get_width():
+			if img.get_pixel(x, y).a > 0.5:
+				sil.set_pixel(x, y, S.FLAME)
+	return {"image": img, "kinds": kinds, "silhouette": sil}
+
+
 func setup(sprite_data: Dictionary) -> void:
 	var images := build_images(sprite_data, accent)
 	var img: Image = images["image"]
 	sprite_size = img.get_size()
+	pixel_scale = float(sprite_data.get("pixel", S.SPRITE_PIXEL))
 	_material = ShaderMaterial.new()
 	_material.shader = SHADER
 	_material.set_shader_parameter("kinds", ImageTexture.create_from_image(images["kinds"]))
 	_material.set_shader_parameter("sprite_size", Vector2(sprite_size))
 	_material.set_shader_parameter("accent", accent)
+	_material.set_shader_parameter("lid", Color(str(sprite_data["lid"])) if sprite_data.has("lid") else Color(0, 0, 0, 0))
 	_silhouette = ImageTexture.create_from_image(images["silhouette"])
 	if sprite == null:
 		sprite = Sprite2D.new()
@@ -72,7 +93,7 @@ func setup(sprite_data: Dictionary) -> void:
 		add_child(sprite)
 	sprite.texture = ImageTexture.create_from_image(img)
 	sprite.material = _material
-	sprite.scale = Vector2.ONE * S.SPRITE_PIXEL
+	sprite.scale = Vector2.ONE * pixel_scale
 	_shadow_tex = GradientTexture2D.new()
 	_shadow_tex.fill = GradientTexture2D.FILL_RADIAL
 	_shadow_tex.fill_from = Vector2(0.5, 0.5)
@@ -89,7 +110,7 @@ func ring_center() -> Vector2:
 
 
 func sprite_rect() -> Rect2:
-	var size := Vector2(sprite_size) * S.SPRITE_PIXEL
+	var size := Vector2(sprite_size) * pixel_scale
 	return Rect2(ring_center() - size / 2.0 + Vector2(0, bob()), size)
 
 
@@ -160,6 +181,6 @@ func _draw_glow() -> void:
 func _draw_shadow() -> void:
 	var k := bob_amount()
 	var w := S.SHADOW_SIZE.x * lerpf(1.0, 0.78, k)
-	var top := ring_center().y + Vector2(sprite_size).y * S.SPRITE_PIXEL / 2.0 + S.SHADOW_GAP
+	var top := ring_center().y + Vector2(sprite_size).y * pixel_scale / 2.0 + S.SHADOW_GAP
 	var rect := Rect2(Vector2(ring_center().x - w / 2.0, top), Vector2(w, S.SHADOW_SIZE.y))
 	draw_texture_rect(_shadow_tex, rect, false, Color(1, 1, 1, lerpf(0.55, 0.3, k) / 0.55))

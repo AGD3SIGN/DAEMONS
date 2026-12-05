@@ -2,7 +2,10 @@
   "tagline": "CATCH · CLEAN · RESTORE",
   "tagline_note": "PENDING_APPROVAL: placeholder from the GDD (FUSE is cut). The only place the tagline lives.",
   "prompt": "PRESS START",
-  "boot_log": ["> mounting /dev/hexforge … OK", "> 179 entities indexed"],
+  "boot_log": [
+    "> mounting /dev/hexforge … OK",
+    "> 179 entities indexed"
+  ],
   "featured": [
     {
       "id": "pyrewall",
@@ -12,42 +15,10 @@
       "flavor": "Guardian of Port 443",
       "a11y": "Pyrewall, a legendary golden pheasant fused with a firewall",
       "sprite": {
-        "half": [
-          "y...............",
-          "fy..............",
-          "ofy.............",
-          "orfy..........y.",
-          "orrfy........yfy",
-          "obrrfy......offf",
-          "orrbrfy....offef",
-          "obrrbrfy...offfy",
-          "orrbrrbfy...offy",
-          ".obrrbrrbfy.offf",
-          "..obrrbrrbrffofc",
-          "...obbrrbrrffocw",
-          "....obrrbrrffocc",
-          ".....oobrrfffofc",
-          ".......oofffffoo",
-          "........offfffff",
-          ".........offyfff",
-          "..........ofyyfy",
-          "...........fyy.y",
-          "..........fy..yf",
-          ".........fy..fy.",
-          "........y...y...",
-          ".......y........"
-        ],
-        "palette": {
-          "o": "#1a0a12",
-          "r": "#c4372b",
-          "b": "#5a1414",
-          "f": "#ff7a1a",
-          "y": "#ffd23f",
-          "c": "accent",
-          "w": "#fff4d6",
-          "e": "#e8fbff"
-        },
-        "anim": {"f": "flicker", "y": "flicker", "c": "core_accent", "w": "core", "e": "eye"}
+        "image": "res://assets/sprites/title/pyrewall_title.png",
+        "kinds": "res://assets/sprites/title/pyrewall_title_kinds.png",
+        "pixel": 2.5,
+        "lid": "#f07629"
       }
     }
   ]

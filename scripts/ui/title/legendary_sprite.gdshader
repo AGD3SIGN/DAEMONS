@@ -1,12 +1,15 @@
 // Title-screen legendary: per-pixel flame flicker, core pulse and eye blink on one texture.
 // `kinds` holds each pixel's animation (red channel * 255 / 40): 0 none, 1 flicker, 2 core (accent),
-// 3 core, 4 eye. Core (accent) pixels take their color from `accent`, so the sprite follows the theme.
+// 3 core, 4 eye (blinks: squashed, or painted `lid`). Core (accent) pixels take their color from `accent`, so the sprite follows the theme.
 shader_type canvas_item;
 
 uniform sampler2D kinds : filter_nearest;
 uniform vec2 sprite_size = vec2(32.0, 23.0);
 uniform vec4 accent : source_color = vec4(0.184, 0.847, 1.0, 1.0);
 uniform float time = 0.0;
+// Eyelid color for multi-pixel eyes: the eye turns this color while it blinks. Transparent = the old
+// one-pixel squash.
+uniform vec4 lid : source_color = vec4(0.0);
 
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
@@ -45,8 +48,12 @@ void fragment() {
 		}
 	} else if (k == 4) {
 		// Blink: squash to 10% height (around the pixel's middle) for the last 5% of every 4 s.
-		if (fract(time / 4.0) >= 0.95 && abs(fract(UV.y * sprite_size.y) - 0.5) > 0.05) {
-			alpha = 0.0;
+		if (fract(time / 4.0) >= 0.95) {
+			if (lid.a > 0.0) {
+				c.rgb = lid.rgb;
+			} else if (abs(fract(UV.y * sprite_size.y) - 0.5) > 0.05) {
+				alpha = 0.0;
+			}
 		}
 	}
 	COLOR = vec4(min(c.rgb * bright, vec3(1.0)), c.a * alpha);

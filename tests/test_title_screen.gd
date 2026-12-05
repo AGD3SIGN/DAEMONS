@@ -39,23 +39,58 @@ func test_validator_rejects_a_broken_sprite() -> void:
 	assert_eq(title_errors.size(), 3, "unknown 'z', a row over 16, a bad anim: %s" % [title_errors])
 
 
-func test_pyrewall_mirrors_without_a_seam() -> void:
-	var sprite: Dictionary = DataRegistry.title_screen["featured"][0]["sprite"]
+## A pixel-map legendary (the form Pyrewall used until its painted art came in, 2026-12-04).
+func test_pixel_map_sprites_mirror_without_a_seam() -> void:
+	var sprite := {"half": ["f.", "oooo", ".oewcc"], "palette": {"o": "#1a0a12", "f": "#ff7a1a",
+		"e": "#e8fbff", "w": "#fff4d6", "c": "accent"}, "anim": {"f": "flicker", "e": "eye", "c": "core_accent"}}
 	var rows := TitleHero.mirror_rows(sprite["half"])
-	assert_eq(rows.size(), 23)
+	assert_eq(rows.size(), 3)
 	for row in rows:
 		assert_eq(row.length(), 32)
 		assert_eq(row, row.reverse(), "symmetric around the center column")
 	var images := TitleHero.build_images(sprite, S.ACCENT_DEFAULT)
 	var img: Image = images["image"]
-	assert_eq(img.get_size(), Vector2i(32, 23))
-	assert_eq(img.get_pixel(14, 6), Color("#e8fbff"), "left eye")
-	assert_eq(img.get_pixel(17, 6), Color("#e8fbff"), "right eye (mirrored)")
-	assert_eq(img.get_pixel(15, 10), S.ACCENT_DEFAULT, "core follows the accent")
+	assert_eq(img.get_size(), Vector2i(32, 3))
+	assert_eq(img.get_pixel(2, 2), Color("#e8fbff"), "left eye")
+	assert_eq(img.get_pixel(29, 2), Color("#e8fbff"), "right eye (mirrored)")
+	assert_eq(img.get_pixel(4, 2), S.ACCENT_DEFAULT, "core follows the accent")
 	var kinds: Image = images["kinds"]
-	assert_eq(roundi(kinds.get_pixel(14, 6).r8 / 40.0), TitleHero.KINDS["eye"])
-	assert_eq(roundi(kinds.get_pixel(0, 1).r8 / 40.0), TitleHero.KINDS["flicker"])
+	assert_eq(roundi(kinds.get_pixel(2, 2).r8 / 40.0), TitleHero.KINDS["eye"])
+	assert_eq(roundi(kinds.get_pixel(0, 0).r8 / 40.0), TitleHero.KINDS["flicker"])
 	assert_eq(img.get_pixel(1, 0).a, 0.0, "'.' is transparent")
+
+
+## Pyrewall's painted title art (art_src/forgelings/00-Pyrewall/pyrewall_title.png, 2026-12-04):
+## wing fire flickers, the padlock pulses, the eye blinks.
+func test_pyrewall_title_art_is_animated() -> void:
+	var sprite: Dictionary = DataRegistry.title_screen["featured"][0]["sprite"]
+	assert_true(sprite.has("image"), "the painted art, not the old pixel map")
+	var images := TitleHero.build_images(sprite, S.ACCENT_DEFAULT)
+	var img: Image = images["image"]
+	assert_eq(img.get_size(), Vector2i(120, 120))
+	var kinds: Image = images["kinds"]
+	assert_eq(kinds.get_size(), img.get_size(), "one animation entry per pixel")
+	var count := {}
+	for y in kinds.get_height():
+		for x in kinds.get_width():
+			var k := roundi(kinds.get_pixel(x, y).r8 / 40.0)
+			count[k] = count.get(k, 0) + 1
+			if k != 0:
+				assert_gt(img.get_pixel(x, y).a, 0.5, "only visible pixels animate")
+	assert_gt(count.get(TitleHero.KINDS["flicker"], 0), 50, "fire in the wing windows")
+	assert_gt(count.get(TitleHero.KINDS["core"], 0), 50, "the padlock")
+	assert_between(count.get(TitleHero.KINDS["eye"], 0), 4, 40, "one eye")
+	assert_eq(img.get_pixel(0, 0).a, 0.0, "magenta background removed")
+
+
+func test_validator_checks_an_image_sprite() -> void:
+	var v := DataValidator.new()
+	var raw := {"title_screen": {"tagline": "x", "prompt": "x", "boot_log": ["x"], "featured": [{
+		"id": "x", "label": "x", "name": "x", "fusion": "x", "number": "1", "flavor": "x", "a11y": "x",
+		"sprite": {"image": "res://nope.png", "kinds": "res://assets/sprites/title/pyrewall_title_kinds.png",
+			"pixel": 0, "lid": "orange-ish"}}]}}
+	var title_errors := Array(v.validate(raw)).filter(func(e: String) -> bool: return e.begins_with("title_screen"))
+	assert_eq(title_errors.size(), 3, "missing image, pixel 0, bad lid: %s" % [title_errors])
 
 
 func test_continue_is_greyed_out_and_skipped_without_a_save() -> void:
@@ -161,7 +196,7 @@ func test_layout_matches_the_guide() -> void:
 	assert_eq(title._hero.position, Vector2(440, 232))
 	assert_eq(title._hero.ring_center(), Vector2(200, 150), "rings centered on the sprite")
 	var sprite: Rect2 = title._hero.sprite_rect()
-	assert_eq(sprite.size, Vector2(352, 253), "32x23 at 11 px")
+	assert_eq(sprite.size, Vector2(300, 300), "120x120 at 2.5 px")
 	var rects: Array[Rect2] = title.menu_rects()
 	assert_almost_eq(rects[0].position.y, 566.0 + title.prompt_line_h() + 10.0, 0.01, "10 px under PRESS START")
 	assert_eq(rects[1].position.x - rects[0].end.x, 28.0, "items 28 px apart")
