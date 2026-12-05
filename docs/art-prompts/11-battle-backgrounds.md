@@ -3,6 +3,10 @@
 Written 2026-12-05 from Brandon's draft. One prompt per battle area, sized and laid out to match the real battle
 screen (docs/battle-scene-spec.md: a 960x640 stage, so 3:2, not 16:9).
 
+**Changed 2026-12-05 (Brandon):** the pads are drawn **separately**, in the same image and at the same pixel scale
+as the background, on the magenta to its right. The background itself has no pads. The game places the pads, so
+they always sit in the right spot and can slide in with the trainer and the Forgelings when a battle starts.
+
 ## How to use
 
 1. Paste the **STYLE block** first, then ONE scene prompt under it, in the same message. ChatGPT forgets rules, so
@@ -10,11 +14,24 @@ screen (docs/battle-scene-spec.md: a 960x640 stage, so 3:2, not 16:9).
 2. Do all the scenes of one act in the same chat so the look stays consistent; start a fresh chat per act.
 3. Save the approved image as `art_src/battle_bg/<map_id>.png` (the map id is in each heading, e.g.
    `route_1.png`). Corrupted versions: `<map_id>_err.png`.
-4. Claude crops the centered 1280x856 rectangle, scales it down 4x (nearest neighbor) to 320x214, and the game
-   draws it at 3x (960x642, 2 rows trimmed). On screens wider or taller than 3:2 the edges are extended in code.
-   Once an area has a background, the game stops drawing its own racks and pads there.
+4. Claude cuts the image into its three parts (the scene and the two pads, found by the magenta between them),
+   scales each down 3x (nearest neighbor) to art pixels, and the game draws them at 3x again. The scene becomes
+   320x214; on screens wider or taller than 3:2 its edges are extended in code. Once an area has a background, the
+   game stops drawing its own racks and pads there.
 
-## Where the battle UI sits (why the layout numbers are what they are)
+## Image layout
+
+One 1536x1024 image on flat magenta, every art pixel a crisp 3x3 block:
+
+| Part | Art pixels | On the 1536x1024 image |
+| --- | --- | --- |
+| The scene (no pads) | 320x214 | 960x642, on the left: x 24–984, y 191–833 |
+| Enemy pad | about 100x30 (top face plus a little front rim) | about 300x90, upper right: centered near (1272, 330) |
+| Player pad | about 135x38 | about 405x114, lower right: centered near (1272, 690) |
+
+The exact spots of the two pads don't matter as long as magenta separates all three parts.
+
+## Where the battle UI sits (why the scene's calm areas are where they are)
 
 In art pixels of the 320x214 scene:
 
@@ -23,9 +40,9 @@ In art pixels of the 320x214 scene:
 | Foe's status card | top-left, about 155x48 | left 48% across, top 23% down |
 | Zone label | small, top-right corner | |
 | Foe's sprite | stands on the enemy pad, up to 72x54 above it | about 65–88% across, 29–54% down |
-| Enemy pad | center (245, 117), about 100x22 | 77% across, 55% down |
+| Enemy pad spot | center (245, 117), about 100x22 | 77% across, 55% down |
 | Your status card | right side, about 140x27 | 53–97% across, 60–73% down |
-| Your trainer and pad | center (80, 156), about 135x30 | 25% across, 73% down |
+| Your trainer and pad spot | center (80, 156), about 135x30 | 25% across, 73% down |
 | Text box and command menu | the whole bottom, rows 159–214 | bottom 26% |
 | Horizon / floor line | row ~100 | 47% down |
 
@@ -34,30 +51,40 @@ In art pixels of the 320x214 scene:
 ```
 === HEXFORGED BATTLE BACKGROUND STYLE — follow every rule exactly ===
 
-WHAT TO MAKE: ONE battle background for an original retro handheld creature-collecting RPG with an IT theme (early-2000s 32-bit handheld look). Classic battle camera: a low three-quarter view looking slightly down across a floor toward a back wall or horizon. 100% original; no resemblance to any existing game's battle screens.
+WHAT TO MAKE: ONE battle background for an original retro handheld creature-collecting RPG with an IT theme (early-2000s 32-bit handheld look), PLUS its two battle pads drawn separately next to it. Classic battle camera: a low three-quarter view looking slightly down across a floor toward a back wall or horizon. 100% original; no resemblance to any existing game's battle screens.
 
-CANVAS
+CANVAS (three separate parts on one image)
 - One 1536x1024 landscape image filled with flat magenta #FF00FF.
-- Centered on it, a 1280x856 rectangle (128-pixel magenta margin left and right, 84-pixel margin top and bottom) holds the whole scene. The scene is ONE 320x214-pixel image scaled up exactly 4x, so every art pixel is a crisp 4x4 block. Nothing is drawn outside the rectangle. No magenta or pink anywhere inside the scene.
+- Every art pixel is a crisp 3x3 block, the same size in all three parts.
+- PART 1, THE SCENE: on the left, a 960x642 rectangle (x 24 to 984, y 191 to 833). It is ONE 320x214-pixel image scaled up exactly 3x. Nothing of the scene is drawn outside it.
+- PART 2, THE ENEMY PAD: on the magenta to the right of the scene, upper half, centered near (1272, 330). About 100x30 art-pixels (300x90 on the image).
+- PART 3, THE PLAYER PAD: on the magenta to the right of the scene, lower half, centered near (1272, 690). About 135x38 art-pixels (405x114 on the image).
+- At least 30 pixels of plain magenta between all three parts. No magenta or pink anywhere inside the parts.
 
-LAYOUT (the game draws creatures, trainers and menus on top later)
+THE SCENE
 - The back wall or horizon fills the top 47% of the scene; the floor fills the rest.
-- ENEMY PAD: a flat oval ground pad centered 77% of the way across and 55% of the way down, about 100x22 art-pixels.
-- PLAYER PAD: a bigger flat oval pad centered 25% across and 73% down, about 135x30 art-pixels.
-- Pads are made from the scene's own floor material (described in the scene prompt) with a lighter top face and a 2-pixel darker rim, so they read as two clear stages. Perfectly flat, no shadows on them. Make the pads a clearly different value from the floor around them.
-- Keep these areas calm (low detail, mid or dark tones, no bright lights): the top-left corner (left 48%, top 23%), the right side from 53% to 97% across and 60% to 73% down, and the wall just above the enemy pad (65–88% across, 29–54% down) where the enemy stands. The bottom 26% of the scene is covered by the text box, so keep it simple floor.
-- Put the interesting details in the middle band: the back wall between the top-left corner and the enemy, and the floor between the two pads.
+- NO PADS, platforms, rugs or circles in the scene. The floor simply continues where the pads will go.
+- Keep the two pad spots plain floor with no props: around 77% across and 55% down (about 110x30 art-pixels), and around 25% across and 73% down (about 145x38 art-pixels).
+- Keep these areas calm (low detail, mid or dark tones, no bright lights): the top-left corner (left 48%, top 23%), the right side from 53% to 97% across and 60% to 73% down, and the wall just above the enemy pad spot (65–88% across, 29–54% down) where the enemy stands. The bottom 26% of the scene is covered by the text box, so keep it simple floor.
+- Put the interesting details in the middle band and toward the far left and far right walls, not right behind the enemy.
+
+THE PADS
+- Two flat oval stages seen from the SAME camera angle as the scene's floor, so they look like they lie on it: a wide flat top face plus a thin front rim (4-6 art-pixels tall) showing their thickness.
+- Made from the material the scene prompt describes, with a top face clearly darker or lighter than the scene's floor, a 1-pixel dark outline and a darker rim.
+- Both pads use the same design (unless the scene prompt gives them different accents); the player pad is just bigger. No cast shadows (the game adds them).
+
+ALL PARTS
 - NO creatures, animals, people, silhouettes of characters, UI, HP bars, text, numbers, logos or readable words anywhere (unless the scene prompt allows one sign).
 
 PIXEL ART RULES
-- True pixel art at 320x214. One consistent pixel size. Hard edges only: NO anti-aliasing, blur, soft gradients, bloom, glow halos, lens flares, light rays or photographic texture.
+- True pixel art. One consistent pixel size. Hard edges only: NO anti-aliasing, blur, soft gradients, bloom, glow halos, lens flares, light rays or photographic texture.
 - Up to 32 colors in total. Use the scene's KEY PALETTE for the main colors; you may add a few in-between shades of those colors.
 - Thick, dark 1-pixel outlines where shapes meet; flat color blocks with 2–3 shades each.
 - Light and glow are drawn as flat bright pixels (a lit LED is 1-2 bright pixels, a lit screen is a flat bright shape). Small ordered dithering is allowed only on large walls or sky, used sparingly.
 - Depth: far objects are simpler, smaller and lower contrast; near objects are bigger with more detail. Straight lines stay straight (no fisheye, no tilt).
 - Slightly muted overall, so bright creature sprites stand out on top of it.
 
-FINAL CHECK: one 320x214 scene at exactly 4x inside a centered 1280x856 rectangle on magenta; two flat oval pads in the right places; calm status-card areas; no characters, text or UI; crisp 4x4 blocks with no smoothing or glow.
+FINAL CHECK: a 320x214 scene at exactly 3x on the left with NO pads in it and plain floor at the two pad spots; two separate oval pads on the magenta to its right, same pixel size; calm status-card areas; no characters, text or UI; crisp 3x3 blocks with no smoothing or glow.
 
 === END BATTLE BACKGROUND STYLE — the scene prompt follows ===
 ```
@@ -74,11 +101,11 @@ KEY PALETTE: #F2EEE4 ceiling white, #D8D2C4 wall beige, #A8A090 wall shadow, #8A
 
 BACKGROUND (far): A long office service hallway running away into the distance. Ceiling panels with flat white fluorescent light strips. A steel cable tray runs along the top of the left wall with colorful cables sagging out of it; one ceiling tile is lifted, with cables dangling down.
 MIDDLE GROUND: On the right wall, a small wall-mounted network box with its door open and a few cables spilling out; a cable spool lying on its side; zip-tie bundles on the floor.
-FLOOR: Beige office floor tiles with a long open floor trench (a cable channel with a steel lid pulled back) running down the hallway between the two pads, full of tangled blue, yellow, green and red cables that loop over the edge in a few places.
+FLOOR: Beige office floor tiles with a long open floor trench (a cable channel with a steel lid pulled back) running down the middle of the hallway, full of tangled blue, yellow, green and red cables that loop over the edge in a few places.
 PADS: Enemy pad and player pad are round raised floor-tile platforms with a darker steel rim, with a few colored cables curling around their edges.
 DO NOT DRAW: water; grass; outdoor sky; people; creatures; text; glow halos.
 
-CHECK: follows the BATTLE BACKGROUND STYLE layout (two flat oval pads, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 4x4 pixel blocks.
+CHECK: follows the BATTLE BACKGROUND STYLE layout (scene with no pads and plain pad spots, two separate pads on the right, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 3x3 pixel blocks.
 ```
 
 ### 2. Onboarding Town: IT closet / back office (`onboarding_town`)
@@ -95,7 +122,7 @@ FLOOR: Worn wooden floorboards with a rolled-up cable loop and a dropped screwdr
 PADS: Pads are round braided rugs (cream with a blue ring) lying on the floorboards.
 DO NOT DRAW: readable sticky notes; people; outdoor sky; creatures; text; glow halos.
 
-CHECK: follows the BATTLE BACKGROUND STYLE layout (two flat oval pads, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 4x4 pixel blocks.
+CHECK: follows the BATTLE BACKGROUND STYLE layout (scene with no pads and plain pad spots, two separate pads on the right, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 3x3 pixel blocks.
 ```
 
 ### 3. Patch Town: monitors and patch panels (`patch_town`)
@@ -112,7 +139,7 @@ FLOOR: Tan office carpet with dark seams and a few dropped short patch cables.
 PADS: Pads are round carpet-tile platforms with a charcoal edge, each with a small cable loop at one side.
 DO NOT DRAW: readable screens; text; people; creatures; glow halos.
 
-CHECK: follows the BATTLE BACKGROUND STYLE layout (two flat oval pads, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 4x4 pixel blocks.
+CHECK: follows the BATTLE BACKGROUND STYLE layout (scene with no pads and plain pad spots, two separate pads on the right, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 3x3 pixel blocks.
 ```
 
 ### 4. Desktop Support Dept. (Cert 1, Dana) (`department_1`)
@@ -129,7 +156,7 @@ FLOOR: Polished light-grey office floor with a maroon stripe running across it l
 PADS: Pads are round maroon platforms with a light-grey top face and a white ring, like department floor mats.
 DO NOT DRAW: readable words; people; glowing auras; creatures; text; glow halos.
 
-CHECK: follows the BATTLE BACKGROUND STYLE layout (two flat oval pads, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 4x4 pixel blocks.
+CHECK: follows the BATTLE BACKGROUND STYLE layout (scene with no pads and plain pad spots, two separate pads on the right, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 3x3 pixel blocks.
 ```
 
 ## Act 2: Bad Signal
@@ -143,12 +170,12 @@ MOOD AND LIGHT: Outdoor work site in clear late-morning light: dusty, busy, a li
 KEY PALETTE: #9FD0F0 sky blue, #D8E8F4 sky pale, #C8A878 dirt tan, #9A7A52 dirt shadow, #F2702A cone orange, #F4F4F0 white, #E8E04A safety yellow, #8A6E52 spool wood, #5E4632 wood shadow, #F2B33A fiber yellow, #5CE0F0 fiber cyan, #4A7A3A grass green, #2E2A26 line dark.
 
 BACKGROUND (far): A pale blue sky with a few chunky pixel clouds over low hills and a distant town skyline. A line of short orange-and-white barricades and a parked small trench digger (no driver).
-MIDDLE GROUND: Big wooden CABLE SPOOLS (giant wooden reels wound with yellow fiber cable) standing on their sides; a half-dug trench crossing the scene between the pads with yellow and cyan fiber cable laid half inside it; orange traffic cones in a row.
+MIDDLE GROUND: Big wooden CABLE SPOOLS (giant wooden reels wound with yellow fiber cable) standing on their sides; a half-dug trench crossing the middle of the scene with yellow and cyan fiber cable laid half inside it; orange traffic cones in a row.
 FLOOR: Packed dirt and gravel with tire tracks, a few patches of grass at the edges.
 PADS: Pads are flat round patches of fresh dark asphalt with a painted white ring, sitting on the dirt.
 DO NOT DRAW: people; machines with drivers; readable signs; creatures; text; glow halos.
 
-CHECK: follows the BATTLE BACKGROUND STYLE layout (two flat oval pads, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 4x4 pixel blocks.
+CHECK: follows the BATTLE BACKGROUND STYLE layout (scene with no pads and plain pad spots, two separate pads on the right, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 3x3 pixel blocks.
 ```
 
 ### 6. Wi-Fi Dead Zone (`wifi_dead_zone`)
@@ -165,7 +192,7 @@ FLOOR: Muted, patchy grass and dirt with a fallen access point lying in the weed
 PADS: Pads are flat round patches of cracked concrete with weeds growing through the rim.
 DO NOT DRAW: fog blur; glowing effects; people; ghosts; creatures; text; glow halos.
 
-CHECK: follows the BATTLE BACKGROUND STYLE layout (two flat oval pads, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 4x4 pixel blocks.
+CHECK: follows the BATTLE BACKGROUND STYLE layout (scene with no pads and plain pad spots, two separate pads on the right, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 3x3 pixel blocks.
 ```
 
 ### 7. Port City: harbor docks (`port_city`)
@@ -182,7 +209,7 @@ FLOOR: Wooden dock planks running across the scene with dark gaps between them a
 PADS: Pads are round wooden dock platforms with a rope-wrapped rim.
 DO NOT DRAW: readable container labels; people; boats with crew; creatures; text; glow halos.
 
-CHECK: follows the BATTLE BACKGROUND STYLE layout (two flat oval pads, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 4x4 pixel blocks.
+CHECK: follows the BATTLE BACKGROUND STYLE layout (scene with no pads and plain pad spots, two separate pads on the right, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 3x3 pixel blocks.
 ```
 
 ### 8. Networking Department (Cert 2, Ping): the packet floor (`department_2`)
@@ -199,7 +226,7 @@ FLOOR: A dark navy floor marked with straight BRIGHT LANES: thin cyan and blue l
 PADS: Pads are round dark platforms with a bright cyan ring outline and a small amber packet square on the rim.
 DO NOT DRAW: blurry neon glow; light halos; people; text; creatures; glow halos.
 
-CHECK: follows the BATTLE BACKGROUND STYLE layout (two flat oval pads, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 4x4 pixel blocks.
+CHECK: follows the BATTLE BACKGROUND STYLE layout (scene with no pads and plain pad spots, two separate pads on the right, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 3x3 pixel blocks.
 ```
 
 ## Act 3: Legacy
@@ -220,7 +247,7 @@ FLOOR: A dirt path through short grass with leaf litter.
 PADS: Pads are round tree stumps cut flat, with a darker bark rim.
 DO NOT DRAW: people; animals; readable signs; creatures; text; glow halos.
 
-CHECK: follows the BATTLE BACKGROUND STYLE layout (two flat oval pads, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 4x4 pixel blocks.
+CHECK: follows the BATTLE BACKGROUND STYLE layout (scene with no pads and plain pad spots, two separate pads on the right, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 3x3 pixel blocks.
 ```
 
 ### 10. The Basement: old server rooms and the tape library (`the_basement`)
@@ -237,7 +264,7 @@ FLOOR: Cracked old concrete floor with a drain grate and a few loose tape cartri
 PADS: Pads are round old raised-floor tiles (grey squares with a perforated pattern) sitting on the concrete.
 DO NOT DRAW: skulls; cobweb-heavy haunted look; monsters; people; readable labels; creatures; text; glow halos.
 
-CHECK: follows the BATTLE BACKGROUND STYLE layout (two flat oval pads, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 4x4 pixel blocks.
+CHECK: follows the BATTLE BACKGROUND STYLE layout (scene with no pads and plain pad spots, two separate pads on the right, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 3x3 pixel blocks.
 ```
 
 ### 11. DevOps Heights: pipelines and the terraced server farm (`devops_heights`)
@@ -254,7 +281,7 @@ FLOOR: A wide concrete terrace platform with painted lane lines and a drainage e
 PADS: Pads are round steel platforms with a green ring, like rooftop helipads.
 DO NOT DRAW: readable screens; people; factories with smoke; creatures; text; glow halos.
 
-CHECK: follows the BATTLE BACKGROUND STYLE layout (two flat oval pads, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 4x4 pixel blocks.
+CHECK: follows the BATTLE BACKGROUND STYLE layout (scene with no pads and plain pad spots, two separate pads on the right, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 3x3 pixel blocks.
 ```
 
 ### 12. DevOps Department (Cert 3, Devi) (`department_3`)
@@ -266,13 +293,13 @@ MOOD AND LIGHT: The third boss arena: a buzzing build room at night, lit by moni
 KEY PALETTE: #1E2230 wall dark, #2E3448 wall light, #3A3F4A charcoal, #5A606C charcoal light, #6EE06A build green, #E04848 build red, #F2B33A build amber, #5CE0F0 screen cyan, #F4F4F0 sign white, #C8CCD4 floor grey, #8A96A6 floor shadow, #12141C line dark.
 
 BACKGROUND (far): A wall of BUILD MONITORS showing rows of flat green, amber and red status blocks (no text). Above them, a row of CI status lights like traffic lights. In the middle of the wall, one printed sign: white paper with bold red letters reading DON'T DEPLOY ON FRIDAY (the only text allowed in this scene).
-MIDDLE GROUND: Standing desks with laptops, a whiteboard covered in boxes-and-arrows doodles (no words), and a big red deploy button on a pedestal under a clear cover, in the middle between the pads.
+MIDDLE GROUND: Standing desks with laptops, a whiteboard covered in boxes-and-arrows doodles (no words), and a big red deploy button on a pedestal under a clear cover, in the middle of the room, away from the pad spots.
 FLOOR: Dark grey office floor with a reflected strip of monitor colors drawn as a few flat colored pixels.
 PADS: Pads are round dark platforms ringed with a strip of tiny status lights (green on the player pad, amber on the enemy pad).
 NOTE: The ONLY readable text is the DON'T DEPLOY ON FRIDAY sign; keep it short and crisp. If the letters come out garbled, leave the paper blank and Claude adds the words.
 DO NOT DRAW: people; glow halos; creatures; any text other than that one sign.
 
-CHECK: follows the BATTLE BACKGROUND STYLE layout (two flat oval pads, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 4x4 pixel blocks.
+CHECK: follows the BATTLE BACKGROUND STYLE layout (scene with no pads and plain pad spots, two separate pads on the right, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 3x3 pixel blocks.
 ```
 
 ## Act 4: Outage
@@ -294,7 +321,7 @@ FLOOR: Short grass with a worn dirt track.
 PADS: Pads are round flat concrete footings (like the base of a pylon) in the grass.
 DO NOT DRAW: people; animals; readable signs; creatures; text; glow halos.
 
-CHECK: follows the BATTLE BACKGROUND STYLE layout (two flat oval pads, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 4x4 pixel blocks.
+CHECK: follows the BATTLE BACKGROUND STYLE layout (scene with no pads and plain pad spots, two separate pads on the right, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 3x3 pixel blocks.
 ```
 
 ### 14. Root Valley Power Plant (`power_plant`)
@@ -311,7 +338,7 @@ FLOOR: Concrete floor with hazard-striped yellow-and-black edges and floor grate
 PADS: Pads are round steel floor plates with a yellow-and-black hazard stripe rim.
 DO NOT DRAW: fire; explosions; people; readable warning signs; creatures; text; glow halos.
 
-CHECK: follows the BATTLE BACKGROUND STYLE layout (two flat oval pads, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 4x4 pixel blocks.
+CHECK: follows the BATTLE BACKGROUND STYLE layout (scene with no pads and plain pad spots, two separate pads on the right, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 3x3 pixel blocks.
 ```
 
 ### 15. Facilities Department (Cert 4, Rolf) (`department_4`)
@@ -328,7 +355,7 @@ FLOOR: Sealed concrete floor with a painted yellow walkway line and a drain.
 PADS: Pads are round steel service platforms with diamond-plate texture and a yellow rim.
 DO NOT DRAW: people; readable labels; fire; creatures; text; glow halos.
 
-CHECK: follows the BATTLE BACKGROUND STYLE layout (two flat oval pads, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 4x4 pixel blocks.
+CHECK: follows the BATTLE BACKGROUND STYLE layout (scene with no pads and plain pad spots, two separate pads on the right, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 3x3 pixel blocks.
 ```
 
 ## Act 5: Breach
@@ -348,7 +375,7 @@ PADS: Pads are round patches of intact raised-floor tiles with a dusty lighter t
 NOTE: No glitch or corruption effects in this version; the corrupted version is a separate image.
 DO NOT DRAW: skulls; ghosts; blood; people; glow halos; creatures; text.
 
-CHECK: follows the BATTLE BACKGROUND STYLE layout (two flat oval pads, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 4x4 pixel blocks.
+CHECK: follows the BATTLE BACKGROUND STYLE layout (scene with no pads and plain pad spots, two separate pads on the right, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 3x3 pixel blocks.
 ```
 
 ### 17. The Hexforge: the build plate (ERR::PYREWALL fight) (`the_hexforge`)
@@ -362,11 +389,11 @@ KEY PALETTE: #1A1210 shadow dark, #3A2A24 metal dark, #5A4232 metal, #C89A20 gol
 BACKGROUND (far): A giant FORGE COMPILER machine fills the back: a huge gold-and-iron furnace shaped like a stack of processors, its open mouth full of flat orange-and-yellow molten light, with streams of small cyan code blocks pouring down into it from pipes above. Keep the furnace mouth in the middle of the wall, not top-left.
 MIDDLE GROUND: Heavy cooling pipes and cables, presses with hexagon-shaped stamps, and hexagonal floor vents.
 FLOOR: A huge round BUILD PLATE covering the floor: a dark metal disc with a bright orange hexagon grid etched into it (flat bright pixels).
-PADS: Pads are two raised hexagonal plates on the build plate (still oval-shaped overall), gold rimmed. The enemy pad has a few error-purple glitch pixels in its etched lines.
+PADS: Pads are raised hexagonal plates in the build plate's metal (still oval-shaped overall), gold rimmed, with the orange hex grid etched in. The enemy pad has a few error-purple glitch pixels in its etched lines.
 NOTE: Keep Pyrewall itself OUT of the background (the sprite is drawn on top). The forge's heat stays INSIDE the machine.
 DO NOT DRAW: demons; skulls; horns; hellfire; flames leaving the forge; people; creatures; text; glow halos.
 
-CHECK: follows the BATTLE BACKGROUND STYLE layout (two flat oval pads, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 4x4 pixel blocks.
+CHECK: follows the BATTLE BACKGROUND STYLE layout (scene with no pads and plain pad spots, two separate pads on the right, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 3x3 pixel blocks.
 ```
 
 ### 18. Cloud Summit (`cloud_summit`)
@@ -383,7 +410,7 @@ FLOOR: A high white steel platform with panel seams and a cyan edge line, floati
 PADS: Pads are round steel platforms a shade darker than the floor, with a cyan ring, like landing pads.
 DO NOT DRAW: soft realistic clouds; birds; people; angels; rainbows; creatures; text; glow halos.
 
-CHECK: follows the BATTLE BACKGROUND STYLE layout (two flat oval pads, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 4x4 pixel blocks.
+CHECK: follows the BATTLE BACKGROUND STYLE layout (scene with no pads and plain pad spots, two separate pads on the right, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 3x3 pixel blocks.
 ```
 
 ### 19. Data/Analytics Dept. (Cert 5) (`department_data`, not built yet)
@@ -398,11 +425,11 @@ KEY PALETTE: #E8ECF0 wall white, #B8C0CC wall shadow, #3A3F4A charcoal, #5CE0F0 
 
 BACKGROUND (far): A bright analytics office with big wall screens of bar charts, pie charts and scatter plots (no text), and a glass wall looking out on a small indoor stream (the "data river") with cyan cubes floating in it.
 MIDDLE GROUND: Rows of desks with dual monitors, a whiteboard of graphs, filing towers made of stacked data cubes.
-FLOOR: Light grey floor with a narrow indoor water channel crossing between the pads, with a small bridge.
+FLOOR: Light grey floor with a narrow indoor water channel crossing the middle of the floor, with a small bridge.
 PADS: Pads are round platforms a shade darker than the floor, with a cyan chart-ring.
 DO NOT DRAW: readable text; people; creatures; glow halos.
 
-CHECK: follows the BATTLE BACKGROUND STYLE layout (two flat oval pads, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 4x4 pixel blocks.
+CHECK: follows the BATTLE BACKGROUND STYLE layout (scene with no pads and plain pad spots, two separate pads on the right, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 3x3 pixel blocks.
 ```
 
 ## Act 6: Incident Response
@@ -421,7 +448,7 @@ FLOOR: Polished grey floor with a painted red stop line in front of the gates (a
 PADS: Pads are round dark steel plates with a gold rim and a small cyan scanner ring.
 DO NOT DRAW: weapons; guards; people; readable signs; creatures; text; glow halos.
 
-CHECK: follows the BATTLE BACKGROUND STYLE layout (two flat oval pads, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 4x4 pixel blocks.
+CHECK: follows the BATTLE BACKGROUND STYLE layout (scene with no pads and plain pad spots, two separate pads on the right, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 3x3 pixel blocks.
 ```
 
 ### 21. SecOps Department (Kalb): the security operations center (`department_5`)
@@ -438,7 +465,7 @@ FLOOR: Dark carpet with a thin strip of blue floor lighting (flat pixels) along 
 PADS: Pads are round dark platforms with a ring of tiny alert-colored pixels (green on the player pad, red on the enemy pad).
 DO NOT DRAW: readable text; people; glow halos; creatures.
 
-CHECK: follows the BATTLE BACKGROUND STYLE layout (two flat oval pads, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 4x4 pixel blocks.
+CHECK: follows the BATTLE BACKGROUND STYLE layout (scene with no pads and plain pad spots, two separate pads on the right, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 3x3 pixel blocks.
 ```
 
 ### 22. Mobile Dept. (Cert 7) (`department_mobile`, not built yet)
@@ -457,7 +484,7 @@ FLOOR: Glossy white floor with colored lane stripes.
 PADS: Pads are round charcoal platforms shaped like wireless charging pads with a green ring.
 DO NOT DRAW: readable screens; people; creatures; text; glow halos.
 
-CHECK: follows the BATTLE BACKGROUND STYLE layout (two flat oval pads, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 4x4 pixel blocks.
+CHECK: follows the BATTLE BACKGROUND STYLE layout (scene with no pads and plain pad spots, two separate pads on the right, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 3x3 pixel blocks.
 ```
 
 ### 23. AI Lab (Cert 8) (`ai_lab`, not built yet)
@@ -476,7 +503,7 @@ FLOOR: White lab floor with thin purple circuit lines.
 PADS: Pads are round platforms a shade darker than the floor, with a purple circuit-line ring.
 DO NOT DRAW: robots with faces; people; readable text; creatures; glow halos.
 
-CHECK: follows the BATTLE BACKGROUND STYLE layout (two flat oval pads, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 4x4 pixel blocks.
+CHECK: follows the BATTLE BACKGROUND STYLE layout (scene with no pads and plain pad spots, two separate pads on the right, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 3x3 pixel blocks.
 ```
 
 ## Act 7: Restore
@@ -497,7 +524,7 @@ FLOOR: A wide bridge deck with lane lines.
 PADS: Pads are round manhole-cover platforms.
 DO NOT DRAW: readable signs; people; cars with drivers; creatures; text; glow halos.
 
-CHECK: follows the BATTLE BACKGROUND STYLE layout (two flat oval pads, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 4x4 pixel blocks.
+CHECK: follows the BATTLE BACKGROUND STYLE layout (scene with no pads and plain pad spots, two separate pads on the right, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 3x3 pixel blocks.
 ```
 
 ### 25. HQ Tower: the Board room (final fight, Vance Lockwood) (`hq_tower`, not built yet)
@@ -514,7 +541,7 @@ FLOOR: Dark polished wood floor with a gold inlaid border.
 PADS: Pads are round dark wood platforms with a gold ring; the enemy pad has a thin magenta inner ring.
 DO NOT DRAW: people; readable text; skulls or scary imagery; creatures; glow halos.
 
-CHECK: follows the BATTLE BACKGROUND STYLE layout (two flat oval pads, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 4x4 pixel blocks.
+CHECK: follows the BATTLE BACKGROUND STYLE layout (scene with no pads and plain pad spots, two separate pads on the right, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 3x3 pixel blocks.
 ```
 
 ## Extras
@@ -534,7 +561,7 @@ PADS: Pads are round wooden pier platforms with a brick-red rim.
 NOTE: The gate's fire stays INSIDE the bricks (no flames streaming off), matching Pyrewall's design.
 DO NOT DRAW: flames streaming off; glow halos; people; Pyrewall itself; creatures; text.
 
-CHECK: follows the BATTLE BACKGROUND STYLE layout (two flat oval pads, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 4x4 pixel blocks.
+CHECK: follows the BATTLE BACKGROUND STYLE layout (scene with no pads and plain pad spots, two separate pads on the right, calm status-card areas, simple bottom rows), only the key palette plus in-between shades, crisp 3x3 pixel blocks.
 ```
 
 ### E2. Corrupted version (any background, for ERR:: fights after the Power Plant)
@@ -542,17 +569,18 @@ CHECK: follows the BATTLE BACKGROUND STYLE layout (two flat oval pads, calm stat
 Send this in the same chat right after the normal background you want to corrupt. Save it as `<map_id>_err.png`.
 
 ```
-Make a CORRUPTED version of the battle background in the previous image, for ERR:: (corrupted Forgeling) battles. Keep the scene, layout, pads, camera, canvas, magenta margin and pixel scale EXACTLY the same; only add corruption on top:
+Make a CORRUPTED version of the battle background in the previous image, for ERR:: (corrupted Forgeling) battles. Keep the scene, the two separate pads, the layout, camera, canvas, magenta and pixel scale EXACTLY the same; only add corruption on top:
 - Glitch bands: 3-5 thin horizontal strips where a slice of the scene is shifted 2-6 art-pixels sideways.
-- Dead pixels: small clusters of black and pure-white single pixels scattered across the walls and sky (not the pads).
+- Dead pixels: small clusters of black and pure-white single pixels scattered across the walls and sky of the scene.
+- Pads: same shape and size; only 2-3 error-purple pixels on each rim.
 - Static: a few crisp patches of grey and white static pixels, mostly near the edges.
 - Color corruption: some light sources turn error-purple #7A3A8C instead of their normal color; 1-2 rectangles of the wall look like a broken screen (blocky purple and cyan squares).
 - Slightly darker and colder overall.
-It's a broken computer, not a haunted place: no skulls, horns, flames, scary shapes, blood or faces. Keep the status-card areas calm and both pads clean and readable. No magenta or pink inside the scene. Same crisp 4x4 pixel blocks, no blur or glow.
+It's a broken computer, not a haunted place: no skulls, horns, flames, scary shapes, blood or faces. Keep the status-card areas calm and both pads clean and readable. No magenta or pink inside the scene. Same crisp 3x3 pixel blocks, no blur or glow.
 ```
 
 ## Drift fix (paste when an image drifts)
 
 ```
-Redo this following the BATTLE BACKGROUND STYLE exactly: 3:2, one 320x214 scene at 4x inside the centered 1280x856 rectangle on magenta, crisp 4x4 blocks, thick dark outlines, flat shading, no blur or glow. Enemy pad as a flat oval centered 77% across and 55% down; player pad as a bigger flat oval centered 25% across and 73% down. Calm top-left corner, calm right side between 60% and 73% down, simple floor in the bottom quarter. No characters or text.
+Redo this following the BATTLE BACKGROUND STYLE exactly: one 320x214 scene at 3x on the left (x 24-984, y 191-833) with NO pads in it, and the two pads drawn separately on the magenta to its right (enemy pad upper right, bigger player pad lower right), magenta between all three. Crisp 3x3 blocks, thick dark outlines, flat shading, no blur or glow. In the scene: plain floor at the pad spots (77% across 55% down, and 25% across 73% down), calm top-left corner, calm right side between 60% and 73% down, simple floor in the bottom quarter. No characters or text.
 ```
