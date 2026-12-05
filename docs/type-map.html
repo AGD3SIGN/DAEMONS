@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEXFORGED type map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a field guide page from a handheld game's strategy booklet; plain, quick to read mid-play.
+   IDEA: the type chart drawn as a wiring diagram: each type is a port, each ×2 matchup a cable.
+   PICTURE: a ring of 12 type chips with arrows for every super-effective hit; pick one to trace it.
+   COLOUR and TYPE: handheld-shell indigo band, white panels, each type's own colour; Pixelify Sans + Atkinson.
+   LAYOUT: title band, ring with the selected type's card beside it, Department route strip, full grid. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14132a);--ink:light-dark(#1b1a33,#ecebf7);--soft:light-dark(#5d5b7a,#a9a7c6);
+--band:light-dark(#4b4a8f,#26254d);--panel:light-dark(#f4f3fa,#1d1c38);--line:light-dark(#d9d7ea,#34325c);--bad:light-dark(#c8283c,#ff6b7d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Pixelify Sans",system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:28px;margin-bottom:14px}h3{font-size:20px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--band);color:#fff}header p{margin:10px 0 0;max-width:62ch;color:#dcdbf5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{font:700 15px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:0 14px;border-radius:6px;border:2px solid transparent;
+ color:#111;cursor:pointer;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
+.chip[aria-pressed=true]{border-color:#fff;outline:3px solid #111;outline-offset:-5px}
+.chip:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.fig{position:relative;aspect-ratio:1;max-width:640px;width:100%;margin:0 auto}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--soft);margin-top:10px;justify-content:center}
+.legend i{display:inline-block;width:26px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px}
+.card h2{display:flex;align-items:center;gap:12px}.sw{width:22px;height:22px;border-radius:4px;flex:none}
+.rows{display:grid;gap:14px;margin-top:6px}.row b{display:block;font-size:14px;color:var(--soft);font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.tag{font-size:14px;font-weight:700;padding:3px 9px;border-radius:4px;color:#111}
+.none{color:var(--soft);font-size:14px}.note{font-size:14px;color:var(--soft);margin-top:16px}
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.dept{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.dept:focus-visible{outline:3px solid var(--band);outline-offset:2px}.dept .n{font:700 13px "Pixelify Sans",sans-serif;color:var(--soft)}
+.dept h3{margin:4px 0 8px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:14px;margin:0 auto}
+th,td{width:44px;height:36px;text-align:center;border:1px solid var(--line);padding:0}
+th{font-weight:700}thead th{height:auto;padding:6px 0;writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px}
+tbody th{width:auto;padding:0 10px;text-align:right;white-space:nowrap}
+td.x2{background:light-dark(#c9f2d1,#1f5b33);font-weight:700}td.half{background:light-dark(#fbd9dd,#5b2330)}td.zero{background:light-dark(#2b2a40,#000);color:#fff;font-weight:700}
+td.hl,th.hl{box-shadow:inset 0 0 0 2px var(--ink)}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.chip{font-size:14px;padding:0 10px}th,td{width:34px;height:32px}}
+@media(prefers-reduced-motion:no-preference){.arc{transition:opacity .2s,stroke-width .2s}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+ <h1>What beats what</h1>
+ <p>Every arrow is a super-effective hit (×2), from the attacking type to the defending one. Pick a type to trace what it beats and what beats it. Built from the game's own type chart.</p>
+ <div class="chips" id="chips" role="group" aria-label="Pick a type"></div>
+</div></header>
+
+<section class="band"><div class="wrap main">
+ <div>
+  <figure class="fig" style="margin:0 auto"><svg id="ring" role="img" aria-label="Ring of the 12 types with an arrow for every super-effective matchup"></svg></figure>
+  <div class="legend"><span><i style="border-color:currentColor"></i>beats (×2), in its own colour</span><span><i style="border-color:var(--bad);border-top-style:dashed"></i>is beaten by (×2)</span><span><i style="border-color:var(--soft);border-top-style:dotted"></i>can't touch (×0)</span></div>
+ </div>
+ <div class="card" id="card" aria-live="polite"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2>Department route</h2>
+ <p class="none" style="margin:-6px 0 16px">Each Department sticks to one type. Bring something from the "bring" list. Tap a Department to show its type on the ring.</p>
+ <div class="route" id="route"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2>Full chart</h2>
+ <p class="none" style="margin:-6px 0 16px">Rows attack, columns defend. Blank means normal damage (×1). A Forgeling with two types takes both multipliers, so ×2 and ×2 makes ×4, and ×2 and ×½ cancel out.</p>
+ <div class="scroll"><table id="grid"></table></div>
+</div></section>
+
+<script>
+{
+const D = {"ring":["hardware","software","network","mobile","power","peripheral","legacy","cloud","data","ai","security","malware"],"types":{"hardware":{"name":"Hardware","color":"#e0703c"},"network":{"name":"Network","color":"#3c8ee0"},"software":{"name":"Software","color":"#4cc06a"},"power":{"name":"Power","color":"#f2c63a"},"cloud":{"name":"Cloud","color":"#9fc8ec"},"data":{"name":"Data","color":"#8b6fd6"},"security":{"name":"Security","color":"#5a6f8c"},"malware":{"name":"Malware","color":"#b23a6b"},"legacy":{"name":"Legacy","color":"#a8916a"},"mobile":{"name":"Mobile","color":"#46c2b8"},"ai":{"name":"AI","color":"#e070c8"},"peripheral":{"name":"Peripheral","color":"#9a9aa6"}},"chart":{"hardware":{"hardware":0.5,"network":0.5,"software":2,"legacy":2,"peripheral":2},"network":{"hardware":2,"network":0.5,"software":0.5,"cloud":2,"mobile":2},"software":{"hardware":0.5,"network":2,"software":0.5,"data":2},"power":{"hardware":2,"power":0.5,"mobile":2,"peripheral":2},"cloud":{"cloud":0.5,"data":2,"legacy":2},"data":{"data":0.5,"ai":2},"security":{"security":0.5,"malware":2},"malware":{"software":2,"data":2,"security":0,"malware":0.5,"mobile":2},"legacy":{"hardware":2,"cloud":0.5,"legacy":0.5,"ai":0.5},"mobile":{"network":2,"power":0.5,"legacy":2,"mobile":0.5},"ai":{"software":2,"data":2,"security":0.5,"ai":0.5},"peripheral":{"power":0.5,"peripheral":0.5}},"status":{"hardware":"Overheated","power":"Throttled","malware":"Infected"},"depts":[{"order":1,"dept":"Desktop Support","type":"hardware"},{"order":2,"dept":"Networking","type":"network"},{"order":3,"dept":"DevOps","type":"software"},{"order":4,"dept":"Facilities","type":"power"},{"order":5,"dept":"Data & Analytics","type":"data"},{"order":6,"dept":"SecOps","type":"security"},{"order":7,"dept":"Mobile","type":"mobile"},{"order":8,"dept":"AI Lab","type":"ai"}]};
+const T = D.types, R = D.ring;
+const mult = (a, d) => (D.chart[a] && D.chart[a][d] !== undefined) ? D.chart[a][d] : 1;
+const name = id => T[id].name;
+const tag = id => `<span class="tag" style="background:${T[id].color}">${name(id)}</span>`;
+const tags = ids => ids.length ? `<div class="tags">${ids.map(tag).join('')}</div>` : '<span class="none">nothing</span>';
+const by = (fn) => R.filter(fn);
+let sel = 'hardware';
+
+const chips = document.getElementById('chips');
+chips.innerHTML = R.map(id => `<button class="chip" id="chip-${id}" data-t="${id}" style="background:${T[id].color}" aria-pressed="false">${name(id)}</button>`).join('');
+chips.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) pick(b.dataset.t); });
+
+const svg = document.getElementById('ring');
+const S = 600, C = S / 2, RAD = 218, NODE = 32;
+svg.setAttribute('viewBox', `0 0 ${S} ${S}`);
+const pos = {};
+R.forEach((id, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / R.length; pos[id] = [C + RAD * Math.cos(a), C + RAD * Math.sin(a), a]; });
+
+function arc(a, d, cls, color, dash) {
+  const [x1, y1] = pos[a], [x2, y2] = pos[d];
+  const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len;
+  const sx = x1 + ux * NODE, sy = y1 + uy * NODE, ex = x2 - ux * (NODE + 6), ey = y2 - uy * (NODE + 6);
+  // bend to the left of travel, so A→B and B→A take different lanes
+  const bend = 0.18 * len, cx = (sx + ex) / 2 - uy * bend, cy = (sy + ey) / 2 + ux * bend;
+  const tx = ex - cx, ty = ey - cy, tl = Math.hypot(tx, ty), hx = tx / tl, hy = ty / tl, w = 7, l = 13;
+  const head = `${ex + hx * 6},${ey + hy * 6} ${ex - hx * l + hy * w},${ey - hy * l - hx * w} ${ex - hx * l - hy * w},${ey - hy * l + hx * w}`;
+  return `<g class="arc ${cls}" data-a="${a}" data-d="${d}"><path d="M${sx},${sy} Q${cx},${cy} ${ex},${ey}" fill="none" stroke="${color}" stroke-width="2.5" ${dash ? `stroke-dasharray="${dash}"` : ''} stroke-linecap="round"/><polygon points="${head}" fill="${color}"/></g>`;
+}
+
+function draw() {
+  const out = [], inn = [], rest = [], zero = [];
+  for (const a of R) for (const d of R) {
+    const m = mult(a, d);
+    if (m === 0 && (a === sel || d === sel)) zero.push(arc(a, d, 'z', 'var(--soft)', '2 6'));
+    if (m !== 2) continue;
+    if (a === sel) out.push(arc(a, d, 'o', T[a].color));
+    else if (d === sel) inn.push(arc(a, d, 'i', 'var(--bad)', '9 6'));
+    else rest.push(arc(a, d, 'r', T[a].color));
+  }
+  const nodes = R.map(id => {
+    const [x, y, ang] = pos[id], on = id === sel;
+    const tx = x, ty = Math.sin(ang) < -0.9 ? y - NODE - 8 : y + NODE + 20, anchor = 'middle';
+    return `<g class="node" data-t="${id}" tabindex="0" role="button" aria-label="${name(id)}" style="cursor:pointer">
+      <rect x="${x - NODE + 4}" y="${y - NODE + 8}" width="${NODE * 2 - 8}" height="${NODE * 2 - 8}" rx="8" fill="rgba(0,0,0,.25)"/>
+      <rect x="${x - NODE + 2}" y="${y - NODE + 2}" width="${NODE * 2 - 4}" height="${NODE * 2 - 4}" rx="8" fill="${T[id].color}" stroke="${on ? 'currentColor' : 'none'}" stroke-width="4"/>
+      <rect x="${x - NODE + 8}" y="${y - NODE + 7}" width="${NODE * 2 - 16}" height="5" rx="2" fill="rgba(255,255,255,.45)"/>
+      <text x="${tx}" y="${ty}" text-anchor="${anchor}" font-size="17" font-weight="700" fill="currentColor" font-family="Atkinson Hyperlegible, sans-serif">${name(id)}</text></g>`;
+  }).join('');
+  svg.innerHTML = `<g opacity="${sel ? .13 : .55}">${rest.join('')}</g>${zero.join('')}${inn.join('')}${out.join('')}${nodes}`;
+  svg.style.color = 'var(--ink)';
+}
+
+svg.addEventListener('click', e => { const g = e.target.closest('.node'); if (g) pick(g.dataset.t); });
+svg.addEventListener('keydown', e => { const g = e.target.closest('.node'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(g.dataset.t); } });
+
+function card() {
+  const t = sel;
+  const beats = by(d => mult(t, d) === 2), weakOn = by(d => mult(t, d) === .5), cant = by(d => mult(t, d) === 0);
+  const weak = by(a => mult(a, t) === 2), resists = by(a => mult(a, t) === .5), immune = by(a => mult(a, t) === 0);
+  document.getElementById('card').innerHTML = `
+    <h2><span class="sw" style="background:${T[t].color}"></span>${name(t)}</h2>
+    <div class="rows">
+     <div class="row"><b>Attacking: hits hard (×2)</b>${tags(beats)}</div>
+     <div class="row"><b>Attacking: resisted by (×½)</b>${tags(weakOn)}</div>
+     ${cant.length ? `<div class="row"><b>Attacking: can't touch (×0)</b>${tags(cant)}</div>` : ''}
+     <div class="row"><b>Defending: weak to (takes ×2)</b>${tags(weak)}</div>
+     <div class="row"><b>Defending: resists (takes ×½)</b>${tags(resists)}</div>
+     ${immune.length ? `<div class="row"><b>Defending: immune to (×0)</b>${tags(immune)}</div>` : ''}
+    </div>
+    ${D.status && D.status[t] ? `<p class="note">${name(t)} Forgelings can't be ${D.status[t]}.</p>` : ''}`;
+}
+
+const route = document.getElementById('route');
+route.innerHTML = D.depts.map(d => {
+  const bring = by(a => mult(a, d.type) === 2);
+  return `<button class="dept" data-t="${d.type}"><span class="n">Cert ${d.order}</span><h3>${d.dept}</h3>${tag(d.type)}<div class="row" style="margin-top:10px"><b>Bring</b>${tags(bring)}</div></button>`;
+}).join('');
+route.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) { pick(b.dataset.t); document.getElementById('ring').scrollIntoView({behavior: 'smooth', block: 'center'}); } });
+
+const grid = document.getElementById('grid');
+function table() {
+  const head = `<thead><tr><th style="writing-mode:horizontal-tb;transform:none;font-size:12px">atk ↓ def →</th>${R.map(d => `<th class="${d === sel ? 'hl' : ''}" style="color:inherit">${name(d)}</th>`).join('')}</tr></thead>`;
+  const body = R.map(a => `<tr><th class="${a === sel ? 'hl' : ''}"><span class="sw" style="display:inline-block;width:10px;height:10px;margin-right:6px;background:${T[a].color}"></span>${name(a)}</th>${R.map(d => {
+    const m = mult(a, d), cls = m === 2 ? 'x2' : m === .5 ? 'half' : m === 0 ? 'zero' : '';
+    return `<td class="${cls} ${a === sel || d === sel ? 'hl' : ''}" title="${name(a)} vs ${name(d)}: ×${m === .5 ? '½' : m}">${m === 2 ? '2' : m === .5 ? '½' : m === 0 ? '0' : ''}</td>`;
+  }).join('')}</tr>`).join('');
+  grid.innerHTML = head + `<tbody>${body}</tbody>`;
+}
+
+function pick(t) {
+  sel = t;
+  for (const b of chips.children) b.setAttribute('aria-pressed', String(b.dataset.t === t));
+  draw(); card(); table();
+}
+pick(sel);
+}
+</script>
+</body>
+</html>
