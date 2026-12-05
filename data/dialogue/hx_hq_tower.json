@@ -30,6 +30,10 @@
     {
       "text": "TODO: [SYSADMIN_NAME] rehired as a contractor at 3x his old salary. Kevin replies-all to the announcement.",
       "speaker": "Kevin"
+    },
+    {
+      "cmd": "set_flag",
+      "flag": "postgame"
     }
   ]
 }

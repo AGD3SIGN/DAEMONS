@@ -352,5 +352,16 @@
     {
       "cmd": "demo_teaser"
     }
+  ],
+  "pyrewall_port443": [
+    {
+      "text": "PYREWALL stands at the end of the pier, rebuilt and back on watch over Port 443."
+    },
+    {
+      "text": "Its wings open: two brick firewalls, every flame kept inside where it belongs."
+    },
+    {
+      "text": "It runs a quick check on you. Your certificate is valid. It wants to test you anyway."
+    }
   ]
 }

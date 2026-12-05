@@ -118,6 +118,7 @@ legend. Spawns must be on a walkable tile. Maps load on first use and are valida
 | npc | id, x, y, facing, dialogue, wander (opt), look {shirt, hair} (opt) | solid; press A facing it (turns to you). Wanders within 2 tiles if wander is true |
 | trigger | x, y, w, h (opt), dialogue, once_flag / requires_flag / unless_flag (opt) | runs when you walk into the zone |
 | hidden_item | x, y, item, count (opt), flag | press A facing that tile to find it, once |
+| legendary | species, x, y, level, flag, dialogue / requires_flag / corrupted / sprite (opt) | a legendary waiting on the map (solid, 40x32 art standing on its tile). Idles on frames 1-2; press A and it plays the rest (wings opening), runs its dialogue, then a wild battle. Caught or beaten sets `flag` and it's gone; run or lose and it stays. Hidden until `requires_flag` is set. Art: `assets/sprites/overworld/<species>_overworld.png` (one row of frames) |
 
 Counters let you talk across them (A reaches one tile further).
 

@@ -372,6 +372,8 @@ func _after_battle() -> void:
 				await _story_loss()
 			else:
 				await _black_out()
+	if state.is_wild and state.outcome in ["player_won", "caught"]:
+		_set_done_flag()  # a legendary on the map: caught or beaten, it's gone for good
 	if state.outcome == "caught" and state.captured != null:
 		Progress.count("caught")
 		var caught := state.captured
@@ -419,6 +421,7 @@ func _trainer_rewards() -> void:
 
 ## A trainer's optional "done_flag" is set once the battle is over, won or (story battles) lost, so one
 ## scene can follow every version of a fight (Kevin's three counter-starter teams share "kevin_rival_1_done").
+## A wild battle's (a legendary's) is set when it's caught or beaten.
 func _set_done_flag() -> void:
 	var flag: String = config.get("done_flag", "")
 	if not flag.is_empty():

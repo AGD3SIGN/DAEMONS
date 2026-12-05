@@ -56,6 +56,7 @@ const EVENT_TYPES := {
 	"hidden_item": ["item", "flag"],
 	"barrier": ["open_flags"],
 	"camera": ["facing", "range"],
+	"legendary": ["species", "level", "flag"],
 }
 
 ## effect id -> required param names
@@ -421,6 +422,16 @@ func _validate_events(events: Variant, where: String, rows: Array, legend: Dicti
 					_int(e, "turn_every", ew, 1, 20)
 				if not tile.get("collision", false):
 					_err(ew, "a camera is mounted on a wall (solid tile)")
+			"legendary":
+				if not species.has(e["species"]):
+					_err(ew, "unknown species '%s'" % str(e["species"]))
+				_int(e, "level", ew, 1, 100)
+				_string(e, "flag", ew)
+				if tile.get("collision", true):
+					_err(ew, "a legendary stands on a solid tile")
+				var art := LegendaryEvent.sprite_path(str(e.get("sprite", str(e["species"]) + "_overworld")))
+				if not ResourceLoader.exists(art):
+					_err(ew, "no overworld art (expected %s)" % art)
 			"hidden_item":
 				if not items.has(e["item"]):
 					_err(ew, "unknown item '%s'" % str(e["item"]))

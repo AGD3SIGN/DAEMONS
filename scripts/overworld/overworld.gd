@@ -166,6 +166,8 @@ static func _new_event(type: String) -> MapEvent:
 			return BarrierEvent.new()
 		"camera":
 			return CameraEvent.new()
+		"legendary":
+			return LegendaryEvent.new()
 	return HiddenItemEvent.new()
 
 
@@ -303,13 +305,16 @@ func engage_trainer(npc: NpcEvent, walk_up: bool) -> void:
 		player.input_enabled = true
 
 
-func start_wild_battle(species_id: String, level: int, corrupted: bool = false) -> void:
+## extra: more battle config, e.g. a legendary's "done_flag" (set once it's caught or beaten).
+func start_wild_battle(species_id: String, level: int, corrupted: bool = false, extra: Dictionary = {}) -> void:
 	_busy = true
 	player.input_enabled = false
 	if not GameState.cmdb_found_at.has(species_id):
 		GameState.cmdb_found_at[species_id] = String(map.map_data.get("name", map.map_id))
 	await _encounter_flash()
-	start_battle({"foe": [[species_id, level, corrupted]], "wild": true})
+	var config := {"foe": [[species_id, level, corrupted]], "wild": true}
+	config.merge(extra)
+	start_battle(config)
 	if not allow_scene_change:
 		_busy = false
 		player.input_enabled = true

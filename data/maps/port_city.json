@@ -133,6 +133,16 @@
       "dialogue": "port443_sign"
     },
     {
+      "type": "legendary",
+      "species": "pyrewall",
+      "x": 27,
+      "y": 2,
+      "level": 70,
+      "dialogue": "pyrewall_port443",
+      "flag": "pyrewall_settled",
+      "requires_flag": "postgame"
+    },
+    {
       "type": "sign",
       "x": 13,
       "y": 13,
