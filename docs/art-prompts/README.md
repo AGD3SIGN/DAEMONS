@@ -32,3 +32,5 @@ Sheet layout: 1024x1024, invisible 4x4 grid of 256x256 cells, each sprite 64x64 
 - [Floppit → Ziphare → Discohare](07-hare-line.md)
 - [Single-stage Forgelings](08-singles.md)
 - [Overworld NPCs (missing + new townsfolk)](09-npcs.md)
+- [Battle backgrounds (every area, 3:2)](11-battle-backgrounds.md)
+- [Overworld tile sheets (one per area, matched to its battle background)](12-tile-sheets.md)

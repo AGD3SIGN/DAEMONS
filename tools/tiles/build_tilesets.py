@@ -13,6 +13,7 @@ Run from the repo root with any Python that has Pillow:
     python tools/tiles/build_tilesets.py town       # just one
 then `godot --headless --import`. Maps pick a theme with "tileset" in data/maps/<id>.json.
 """
+import os
 import random
 import sys
 
@@ -1151,6 +1152,12 @@ def build(name: str, painters: dict) -> None:
             continue
         fn(t)
         sheet.paste(t.im, (cx * T, cy * T))
+    painted = "art_src/tiles/%s.png" % name  # a painted sheet (docs/art-prompts/12-tile-sheets.md) wins
+    if os.path.exists(painted):
+        sys.path.insert(0, "tools/art_import")
+        import import_tile_sheet
+        n = import_tile_sheet.overlay(sheet, painted, name, LAYOUT)
+        print("  %d painted tiles from %s" % (n, painted))
     sheet.save(OUT % name)
     print("wrote", OUT % name)
 
