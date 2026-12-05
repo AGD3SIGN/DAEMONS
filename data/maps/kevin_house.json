@@ -1,6 +1,7 @@
 {
   "id": "kevin_house",
   "name": "Kevin's House",
+  "tileset": "office",
   "legend": {
     "_": "floor",
     "I": "interior_wall",

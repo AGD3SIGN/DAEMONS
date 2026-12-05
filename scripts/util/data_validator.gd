@@ -305,6 +305,17 @@ func _validate_tiles(raw: Variant) -> void:
 		if typeof(t.get("collision")) != TYPE_BOOL:
 			_err(where, "'collision' must be true or false")
 		_one_of(t, "behavior", where, TILE_BEHAVIORS)
+		# Extra looks for the same tile, scattered by MapView (2026-12-05); "edge" is its front face.
+		var looks: Array = t.get("variants", []).duplicate()
+		if t.has("edge"):
+			looks.append(t["edge"])
+		for v: Variant in looks:
+			if typeof(v) != TYPE_ARRAY or v.size() != 2 or not _is_int(v[0]) or not _is_int(v[1]):
+				_err(where, "'variants' must be a list of [column, row]")
+			elif seen_atlas.has(str(v)):
+				_err(where, "variant %s uses the same atlas cell as '%s'" % [str(v), seen_atlas[str(v)]])
+			else:
+				seen_atlas[str(v)] = t["name"]
 
 
 ## Checks one map file (data/maps/<id>.json). Needs tiles validated first.
@@ -317,6 +328,8 @@ func validate_map(m: Variant, map_id: String) -> PackedStringArray:
 	if m.get("id") != map_id:
 		_err(where, "'id' must match the file name")
 	_string(m, "name", where)
+	if m.has("tileset") and not ResourceLoader.exists(OverworldTiles.texture_path(String(m["tileset"]))):
+		_err(where, "'tileset' must name a file in assets/tiles/")
 	if m.has("tint") and (typeof(m["tint"]) != TYPE_STRING or not Color.html_is_valid(m["tint"])):
 		_err(where, "'tint' must be a hex color")
 	if m.has("escape"):  # where Ctrl+Z takes you from this dungeon

@@ -80,7 +80,7 @@ res://
                    maps/, encounters/, dialogue/ (per-town files, act1_phone, hx_* story placeholders), trainers/
   scenes/          overworld/, battle/, ui/, debug/, menus/ (empty for now)
   scripts/         battle/ (battle_scene.gd, sim/, ui/), overworld/ (+ events/), ui/ (+ title/), daemon/, util/, debug/
-  assets/          sprites/daemons/ (<id>_sheet.png), sprites/characters/, battle_bg/ (<map_id>.png + 2 pads), tiles/,
+  assets/          sprites/daemons/ (<id>_sheet.png), sprites/characters/, battle_bg/ (<map_id>.png + 2 pads), tiles/ (<theme>.png per area),
                    ui/, fonts/, audio/
   tests/           test_*.gd (GUT, flat)
   docs/            gdd.md, design.md, phase-log.md, data-format.md, build.md, story-outline.md, story-demo-draft.md,
@@ -93,7 +93,8 @@ res://
   services/        feedback-worker/ (Cloudflare Worker: in-game feedback -> private AGD3SIGN/daemons-feedback issues)
   tools/           feedback/ (feedback_report.sh, run by the SessionStart hook), art_import/ (import_sheet.gd,
                    import_character.gd, pixel_map_sheet.gd, polish_sheet.py, import_battle_bg.py), art_prompts/ (build_prompts.py),
-                   balance/ (run.gd: battle-sim probes, e.g. the no-grind road to Dana), type_map/ (build_type_map.py
+                   balance/ (run.gd: battle-sim probes, e.g. the no-grind road to Dana), tiles/ (build_tilesets.py: one overworld tileset
+                   per area, matched to its battle background), type_map/ (build_type_map.py
                    -> docs/type-map.html; re-run when data/types.json changes), export_ios.sh, run_ios_simulator.sh,
                    serve_web.sh, smoke_test_mac_build.sh, setup_input_map.gd, build_placeholder_tiles.gd
   web/             touch_deck.js (on-screen controls for the web build, copied into the export)

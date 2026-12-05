@@ -1,6 +1,7 @@
 {
   "id": "help_desk",
   "name": "Help Desk",
+  "tileset": "office",
   "legend": {
     "_": "floor",
     "I": "interior_wall",

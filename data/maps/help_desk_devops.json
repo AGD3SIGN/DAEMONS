@@ -1,6 +1,7 @@
 {
   "id": "help_desk_devops",
   "name": "DevOps Heights Help Desk",
+  "tileset": "office",
   "legend": {
     "_": "floor",
     "I": "interior_wall",

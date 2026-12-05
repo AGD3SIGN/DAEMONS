@@ -24,7 +24,7 @@ func load_map(id: String) -> bool:
 		layer.queue_free()
 	layer = TileMapLayer.new()
 	layer.name = "Ground"
-	layer.tile_set = OverworldTiles.tile_set()
+	layer.tile_set = OverworldTiles.tile_set(String(map_data.get("tileset", OverworldTiles.DEFAULT_THEME)))
 	add_child(layer)
 	var legend: Dictionary = map_data["legend"]
 	var rows: Array = map_data["rows"]
@@ -32,7 +32,9 @@ func load_map(id: String) -> bool:
 	for y in rows.size():
 		var row := String(rows[y])
 		for x in row.length():
-			layer.set_cell(Vector2i(x, y), OverworldTiles.SOURCE_ID, OverworldTiles.coords_of(legend[row[x]]))
+			var cell := Vector2i(x, y)
+			var below: String = legend[String(rows[y + 1])[x]] if y + 1 < rows.size() else ""
+			layer.set_cell(cell, OverworldTiles.SOURCE_ID, OverworldTiles.coords_at(legend[row[x]], cell, below))
 	return true
 
 

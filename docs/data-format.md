@@ -89,16 +89,24 @@ Each non-neutral up/down pair appears exactly once.
 - EXP curves: `scripts/daemon/growth_rate.gd`. Total EXP to reach level 100: fast 800,000 · medium_fast 1,000,000 · medium_slow 1,059,860 · slow 1,250,000 · erratic 600,000 · fluctuating 1,640,000.
 
 ## tiles.json (overworld tiles)
-One entry per 16x16 tile in `assets/tiles/placeholder_overworld.png` (8 per row).
+One entry per 16x16 tile. Every area has its own tileset PNG, `assets/tiles/<theme>.png` (an 8x8 atlas, all in the same
+layout), so this list is shared by every theme: a theme only changes how a tile looks (2026-12-05).
 | Field | Values |
 |---|---|
 | name | unique id used by map legends |
 | atlas | [column, row] in the PNG |
 | collision | true = can't walk onto it |
 | behavior | none, hot_zone (wild encounters, Phase 5), ledge_down (hop down only), water (blocked until surfing), door (warp, Phase 4b), counter (talk across) |
+| variants | optional [[column, row], ...]: other looks for the same tile; MapView scatters them (fixed per cell) |
+| edge | optional [column, row]: the front face (a wall's face, a tree with its trunk), drawn where the tile below is a different tile |
+
+`prop_a`-`prop_d` (solid) and `decor_a`/`decor_b` (walkable) are each area's own small props: cable spools and cones on
+Route 2, crates and containers at the harbor, turbines in the Power Plant.
 
 These become TileSet custom data ("name", "collision", "behavior"), which movement reads.
-Regenerate the placeholder PNG: `godot --headless -s res://tools/build_placeholder_tiles.gd`.
+Area tilesets are drawn by `python tools/tiles/build_tilesets.py [theme ...]` (Pillow) with colors taken from each
+area's battle background; rows 0-3 of the `default` theme come from the placeholder PNG
+(`godot --headless -s res://tools/build_placeholder_tiles.gd`). A map picks its theme with `"tileset": "cable_run"`.
 
 ## maps/<id>.json
 ```json
@@ -305,7 +313,7 @@ v2 (2026-11-08) renamed the redesigned species ids (`SaveManager.V2_SPECIES_RENA
 Options live separately in user://settings.cfg.
 
 ## Phase 7 additions
-**Maps:** optional `"music": "town"` (track id, see AudioManager) and `"tint": "#7c88bc"` (darkens the map, e.g. the Wi-Fi Dead Zone), and `"battle_zone"`: `server_floor` (default), `coolant_loop` or `overheat`, the battle arena palette for fights in that area.
+**Maps:** optional `"music": "town"` (track id, see AudioManager) and `"tint": "#7c88bc"` (darkens the whole map; areas with their own tileset don't need one), and `"battle_zone"`: `server_floor` (default), `coolant_loop` or `overheat`, the battle arena palette for fights in that area.
 **Laser doors:** `{"type": "barrier", "x": 7, "y": 9, "open_flags": ["port_1", "port_3"], "closed_flags": ["port_2"]}` blocks its tile until every open flag is set and no closed flag is. Re-checked after every dialogue.
 **Arrival triggers:** a trigger zone on a spawn point runs when you arrive there (cutscenes).
 **Trainers:** `"story": true` (rival fights: losing doesn't black out, the story continues). `"done_flag": "x"` sets flag x once the fight is over (a win, or a story loss), so one scene can follow every version of a fight. Music is picked automatically: battle_boss (has a cert), battle_rival (story), battle_trainer.

@@ -1,26 +1,30 @@
 {
   "id": "the_hexforge",
   "name": "The Hexforge",
+  "tileset": "hexforge",
   "battle_zone": "overheat",
   "music": "dead_zone",
-  "tint": "#8a6e9e",
   "legend": {
     "_": "floor",
     "I": "interior_wall",
     "M": "exit_mat",
     "c": "server_rack",
     "t": "terminal",
-    "r": "rug"
+    "r": "rug",
+    "2": "prop_b",
+    "3": "prop_c",
+    "5": "decor_a",
+    "6": "decor_b"
   },
   "rows": [
     "IIIIIIIIIIIIIII",
-    "Icc_cc___cc_ccI",
+    "Icc_cc_5_cc_ccI",
     "I_____________I",
-    "I__t_______t__I",
+    "I5_t_______t__I",
     "I_____________I",
     "I_____rrr_____I",
-    "I__t__rrr__t__I",
-    "I_____________I",
+    "I__t__rrr__t2_I",
+    "I__3__6_______I",
     "Ic___________cI",
     "I_____________I",
     "IIIIIIIMIIIIIII"

@@ -1,6 +1,7 @@
 {
   "id": "help_desk_patch",
   "name": "Patch Town Help Desk",
+  "tileset": "office",
   "legend": {
     "_": "floor",
     "I": "interior_wall",

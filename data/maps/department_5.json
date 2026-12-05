@@ -1,6 +1,7 @@
 {
   "id": "department_5",
   "name": "SecOps Department",
+  "tileset": "secops_dept",
   "battle_zone": "server_floor",
   "music": "department",
   "legend": {
@@ -9,13 +10,17 @@
     "M": "exit_mat",
     "c": "server_rack",
     "p": "plant",
-    "T": "terminal"
+    "T": "terminal",
+    "1": "prop_a",
+    "2": "prop_b",
+    "5": "decor_a",
+    "6": "decor_b"
   },
   "rows": [
     "IIIIIIIIIIIIIII",
     "IIIIIIIIIIIIIII",
-    "I_____c_c_____I",
-    "I_____________I",
+    "I____2c_c_____I",
+    "I__5__________I",
     "I_p_________p_I",
     "I_____________I",
     "I_____________I",
@@ -28,10 +33,10 @@
     "I_____________I",
     "I_cc__ccc__cc_I",
     "I_____________I",
-    "I_cc__ccc__cc_I",
+    "I_cc__ccc1_cc_I",
     "I_____________I",
     "I_____________I",
-    "I_____________I",
+    "I____6_____5__I",
     "I_____________I",
     "IIIIIIIMIIIIIII"
   ],

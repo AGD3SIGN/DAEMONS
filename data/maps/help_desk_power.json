@@ -1,6 +1,7 @@
 {
   "id": "help_desk_power",
   "name": "Power Plant Help Desk",
+  "tileset": "office",
   "legend": {
     "_": "floor",
     "I": "interior_wall",

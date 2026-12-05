@@ -1,6 +1,7 @@
 {
   "id": "department_2",
   "name": "Networking Department",
+  "tileset": "networking",
   "battle_zone": "server_floor",
   "music": "department",
   "legend": {
@@ -12,18 +13,22 @@
     "^": "lane_up",
     "v": "lane_down",
     "<": "lane_left",
-    ">": "lane_right"
+    ">": "lane_right",
+    "3": "prop_c",
+    "4": "prop_d",
+    "5": "decor_a",
+    "6": "decor_b"
   },
   "rows": [
     "IIIIIIIIIIIIIII",
     "IIIIIIIIIIIIIII",
-    "I_____c_c_____I",
+    "I____6c_c__6__I",
     "I_____________I",
     "I_p_________p_I",
     "I_____________I",
+    "I_______5_____I",
     "I_____________I",
-    "I_____________I",
-    "I_____________I",
+    "I____4________I",
     "IIIIIII_IIIIIII",
     "I^^<^_v__v__^<I",
     "Ic_>v__<vc<^_>I",
@@ -35,7 +40,7 @@
     "I<^^vv_v_^__v>I",
     "Ic_>_v__vv____I",
     "I____c__<___<cI",
-    "I_____________I",
+    "I3____________I",
     "IIIIIIIMIIIIIII"
   ],
   "spawns": {

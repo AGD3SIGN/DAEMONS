@@ -1,6 +1,7 @@
 {
   "id": "help_desk_secops",
   "name": "SecOps Help Desk",
+  "tileset": "office",
   "legend": {
     "_": "floor",
     "I": "interior_wall",

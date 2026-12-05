@@ -1,6 +1,7 @@
 {
   "id": "department_3",
   "name": "DevOps Department",
+  "tileset": "devops_dept",
   "battle_zone": "server_floor",
   "music": "department",
   "legend": {
@@ -11,7 +12,11 @@
     "c": "server_rack",
     "p": "plant",
     "r": "rug",
-    "T": "terminal"
+    "T": "terminal",
+    "1": "prop_a",
+    "2": "prop_b",
+    "5": "decor_a",
+    "6": "decor_b"
   },
   "rows": [
     "IIIIIIIIIIIIIII",
@@ -20,21 +25,21 @@
     "I_____________I",
     "I_p_________p_I",
     "I_____________I",
-    "I_____________I",
+    "I________6____I",
     "I_____________I",
     "I_____________I",
     "IIIIIII_IIIIIII",
-    "I_____________I",
+    "I________2____I",
     "I_T___ccc___T_I",
     "I_____ccc_____I",
     "I_k____T____k_I",
     "I_____________I",
-    "Icc_T_____T_ccI",
+    "Icc_T___6_T_ccI",
     "I_____________I",
-    "I_k___T_T___k_I",
+    "I_k___T_T_5_k_I",
     "I_____________I",
-    "I_____rrr_____I",
-    "I_____________I",
+    "I_____rrr____2I",
+    "I_________1___I",
     "IIIIIIIMIIIIIII"
   ],
   "spawns": {

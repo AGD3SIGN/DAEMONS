@@ -3,7 +3,8 @@ extends SceneTree
 ## res://assets/tiles/placeholder_overworld.png. Run from the repo root:
 ##   godot --headless -s res://tools/build_placeholder_tiles.gd
 ## Tile names/collision/behavior live in data/tiles.json; the order here must match its atlas coords.
-## Replace the PNG with real art any time; keep the same grid.
+## This is the source of the `default` area tileset's first four rows; tools/tiles/build_tilesets.py draws the
+## per-area tilesets (assets/tiles/<theme>.png) from it.
 
 const T := 16
 const OUT := "res://assets/tiles/placeholder_overworld.png"

@@ -1,6 +1,7 @@
 {
   "id": "player_house",
   "name": "Your House",
+  "tileset": "office",
   "legend": {
     "_": "floor",
     "I": "interior_wall",
