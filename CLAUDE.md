@@ -8,8 +8,9 @@ docs/phase-log.md before adding content. Where anything disagrees with the GDD, 
 
 ## Name and lore (2026-11-15)
 - The game was called DAEMONS; players read it as "demons". It's now **HEXFORGED**, and the creatures are
-  **Forgelings** (one Forgeling, many Forgelings; renamed from "Hexforged" 2026-11-15 because it didn't read well in sentences). Code identifiers, class names, file names, species ids and
-  `DMN-###` CMDB ids still say Daemon/DMN until Brandon decides on a code rename; player-facing text says Forgelings.
+  **Forgelings** (one Forgeling, many Forgelings; renamed from "Hexforged" 2026-11-15 because it didn't read well in sentences). Code identifiers, class names, file names and
+  species ids still say Daemon until Brandon decides on a code rename; player-facing text says Forgelings.
+  CMDB ids are `HXF-###` (were DMN-###, changed 2026-12-05).
 - Lore rules (docs/gdd.md §4), everywhere:
   1. Forgelings are **built, never born**. No breeding, eggs, nests, parents or babies. Stages are upgrades.
   2. Every Forgeling was compiled by the **Hexforge** for a job and lives in the system it runs.

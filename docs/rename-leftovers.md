@@ -1,7 +1,7 @@
 # DAEMONS → HEXFORGED: code-level references left as they are
 
 Written 2026-11-15 during the rename. Player-facing text now says HEXFORGED / Forgelings. Everything below still says
-Daemon/DMN on purpose, waiting for Brandon's decision on a code rename (open decision 6). A rename here touches
+Daemon on purpose (the CMDB ids became HXF-### on 2026-12-05), waiting for Brandon's decision on a code rename (open decision 6). A rename here touches
 tests, saves or published URLs, so each group notes what would break.
 
 ## Class names
@@ -22,7 +22,7 @@ tests, saves or published URLs, so each group notes what would break.
 - Save files store DaemonInstance dictionaries; field names don't say "daemon", so saves are fine either way
 
 ## CMDB ids
-- The CMDB record shows `ASSET DMN-###` (scripts/ui/cmdb_panel.gd). Proposed: `HXF-###` (pending).
+- Done 2026-12-05: the CMDB record shows `ASSET HXF-###` (scripts/ui/cmdb_panel.gd).
 
 ## Builds, URLs and services
 - Bundle / package id `com.agd3sign.daemons` (macOS, iOS, Android). Changing it makes a different app on phones

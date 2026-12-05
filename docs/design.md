@@ -22,7 +22,7 @@ Explore → find wild Forgelings in "hot zones" (**cable tangles**, server racks
 |---|---|
 | **Forgelings** | a living tech creature, named after Unix background processes |
 | **Quarantine Key** | a USB stick that captures a weakened wild Forgelings, chosen from the Bag in battle. Tiers: Thumb Drive → Encrypted Key → Hardware Token → Root Key (guaranteed) |
-| **CMDB** | Configuration Management Database: your record of every Forgeling seen and caught, written like asset records (DMN-### numbers) |
+| **CMDB** | Configuration Management Database: your record of every Forgeling seen and caught, written like asset records (HXF-### numbers) |
 | **Help Desk** | free healing; the tech asks "Have you tried turning it off and on again?" |
 | **Supply Closet** | the shop |
 | **Server Rack** | storage for Forgelings beyond your stack (racks = boxes of units) |
