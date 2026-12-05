@@ -1,6 +1,6 @@
 extends GutTest
 ## GDD: each Certification sets a level cap. EXP stops at the cap (overflow thrown away), the battle says so once,
-## and Overclock Chips can't push past it. Caps live in data/level_caps.json (placeholder numbers, TBD).
+## and Overclock Chips can't push past it. Caps live in data/level_caps.json (balanced 2026-12-05).
 
 
 func before_each() -> void:
@@ -65,3 +65,21 @@ func test_overclock_chip_cant_pass_the_cap() -> void:
 	assert_eq(int(GameState.bag["overclock_chip"]), 1, "not used up")
 	GameState.certifications.append("desktop_support")
 	assert_true(ItemUse.use_on("overclock_chip", d)["ok"], "works again after the next Cert")
+
+
+## Balanced 2026-12-05: holding n Certifications, the cap lets you match the next Department ace (in GDD Cert
+## order) but not out-level it by more than 3.
+func test_each_cap_fits_the_next_department_ace() -> void:
+	var checked := 0
+	for id: String in DataRegistry.trainers:
+		var t: Dictionary = DataRegistry.trainers[id]
+		if not t.has("cert"):
+			continue
+		var order := int(DataRegistry.certifications[t["cert"]]["order"])
+		var ace := 0
+		for entry: Array in t["team"]:
+			ace = maxi(ace, int(entry[1]))
+		var cap := int(DataRegistry.level_caps[order - 1])
+		assert_between(cap - ace, 0, 3, "%s (Cert %d): ace Lv%d, cap Lv%d" % [t["name"], order, ace, cap])
+		checked += 1
+	assert_gte(checked, 5, "every built Department")

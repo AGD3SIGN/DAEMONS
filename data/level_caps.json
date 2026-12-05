@@ -1,4 +1,4 @@
 {
-  "note": "TBD: placeholder numbers, flagged for balancing. caps[n] = the highest level while holding n Certifications (0-8). Picked so each Department ace is reachable at the cap.",
-  "caps": [14, 20, 28, 36, 42, 48, 54, 60, 100]
+  "note": "caps[n] = the highest level while holding n Certifications (0-8). Balanced 2026-12-05: each cap is the next Department ace + 1 to 3, so you can match the ace but not out-level the fight. Aces in GDD Cert order: Dana 13, Ping 19, Devi 26, Rolf 35, Data (planned) 40, Kalb 41-43, Mobile (planned) 49, AI Lab (planned) 55. After 8 Certs the cap lifts for the final route, HQ Tower (C-Suite 56-60, The Board 62) and the post-game.",
+  "caps": [14, 20, 28, 36, 41, 44, 50, 56, 100]
 }
