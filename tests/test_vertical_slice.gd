@@ -45,7 +45,7 @@ func test_new_game_intro_names_you() -> void:
 	await wait_until(func() -> bool: return GameState.flags.get("intro_done", false) and world.is_idle(), 10.0)
 	assert_eq(GameState.player_name, "Alex")
 	assert_true(_logged("...Alex. That's you."))
-	assert_true(_logged("Your manager is waiting at the Help Desk"))
+	assert_true(_logged("first day on the Help Desk"), "the day is set up; Marge texts the directions (2026-12-05)")
 
 
 func test_dana_awards_the_desktop_support_cert() -> void:
