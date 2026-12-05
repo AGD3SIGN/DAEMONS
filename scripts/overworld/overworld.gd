@@ -518,6 +518,8 @@ func start_battle(config: Dictionary) -> void:
 	config["return_scene"] = SCENE
 	if not config.has("zone"):  # the battle arena's palette for this area (Battle Scene spec)
 		config["zone"] = String(map.map_data.get("battle_zone", BattleStyle.DEFAULT_ZONE))
+	if not config.has("backdrop"):  # the area's painted battle background, if it has one (assets/battle_bg/)
+		config["backdrop"] = map.map_id
 	battle_requested.emit(config)
 	if allow_scene_change:
 		SceneRouter.goto(BattleScene.SCENE, {"battle": config})

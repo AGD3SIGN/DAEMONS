@@ -14,8 +14,10 @@ they always sit in the right spot and can slide in with the trainer and the Forg
 2. Do all the scenes of one act in the same chat so the look stays consistent; start a fresh chat per act.
 3. Save the approved image as `art_src/battle_bg/<map_id>.png` (the map id is in each heading, e.g.
    `route_1.png`). Corrupted versions: `<map_id>_err.png`.
-4. Claude cuts the image into its three parts (the scene and the two pads, found by the magenta between them),
-   scales each down 3x (nearest neighbor) to art pixels, and the game draws them at 3x again. The scene becomes
+4. Import it: `python tools/art_import/import_battle_bg.py art_src/battle_bg/<map_id>.png` (Python with Pillow),
+   then `godot --headless --import`. It cuts the image into its three parts (the scene and the two pads, found
+   by the magenta between them), snaps them to clean art pixels with one shared 32-color palette, and writes
+   assets/battle_bg/<map_id>.png, _pad_foe.png and _pad_player.png. The game draws them at 3x again. The scene becomes
    320x214; on screens wider or taller than 3:2 its edges are extended in code. Once an area has a background, the
    game stops drawing its own racks and pads there.
 

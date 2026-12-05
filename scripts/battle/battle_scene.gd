@@ -209,6 +209,9 @@ func _start() -> void:
 	player_panel.time_scale = time_scale
 	foe_panel.wild = state.is_wild
 	arena.zone_id = String(config.get("zone", BattleStyle.DEFAULT_ZONE))
+	var corrupted_foe := state.sides[BattleState.FOE].stack.any(func(d: DaemonInstance) -> bool: return d.is_corrupted)
+	if arena.set_backdrop(String(config.get("backdrop", "")), corrupted_foe):
+		arena.zone_label = String(DataRegistry.get_map(String(config["backdrop"])).get("name", "")).to_upper()
 	arena.host_label = host_label()
 	AudioManager.play_music(config.get("music", "battle_wild" if state.is_wild else "battle_trainer"))
 	_run()

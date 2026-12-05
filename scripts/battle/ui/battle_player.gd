@@ -355,6 +355,7 @@ func _trainer(side: int) -> TextureRect:
 
 ## Battle start: you (from behind) and, in trainer battles, the opponent slide onto their platforms.
 func _anim_trainers_in() -> void:
+	_anim_pads_in()
 	if _ts() <= 0.0 or view.player_trainer == null:
 		return
 	var frames := [BattleScene.trainer_frame(String(view.config.get("player_sprite", "player")), true),
@@ -373,6 +374,16 @@ func _anim_trainers_in() -> void:
 		await t.finished
 	else:
 		t.kill()
+
+
+## A painted background's pads slide in from the sides with the trainers (runs alongside them).
+func _anim_pads_in() -> void:
+	var arena: BattleArena = view.arena
+	if _ts() <= 0.0 or arena == null or not arena.has_backdrop():
+		return
+	arena.pad_in = 0.0
+	var t := _tween()
+	t.tween_property(arena, "pad_in", 1.0, 0.45 * _ts()).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
 ## The foe trainer's figure for a moment of the battle: their pose if they have pose art, otherwise the

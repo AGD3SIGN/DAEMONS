@@ -4,6 +4,11 @@ extends Control
 ## server racks with status LEDs, a glowing raised-floor grid, the horizon trim, the two socket pads
 ## and the zone tag. Coordinates are in the 960x640 design frame; on wider or taller screens the wall,
 ## racks and floor keep going past the frame (`view_rect`) instead of letterboxing.
+##
+## Painted backgrounds (2026-12-05): an area with art in assets/battle_bg/<map id>.png (made by
+## tools/art_import/import_battle_bg.py) shows that scene instead, drawn at 3x with its edges stretched past
+## the frame, and its own two pads (<id>_pad_foe.png, <id>_pad_player.png) placed on the layout's pad spots.
+## The pads can slide in from the sides (`pad_in`, tweened by BattlePlayer when a battle starts).
 
 const HORIZON := 300.0
 const TRIM_Y := 298.0
@@ -23,6 +28,10 @@ const WILD_INSET := Vector2(26, 10)
 const HOST_INSET := Vector2(38, 14)
 const PAD_PULSE := 2.0
 const ZONE_TAG_TEXT := Color("cfe3ff")
+const BACKDROP_DIR := "res://assets/battle_bg/"
+const BACKDROP_SCALE := 3.0
+const BACKDROP_HORIZON := 300.0   # the frame's horizon; the scene is lined up with the layout's horizon
+const PAD_SLIDE := 640.0          # how far off to the side a pad starts when it slides in
 
 ## Which layout the arena draws for (BattleScene sets it before adding the arena).
 var layout: BattleLayout = BattleLayout.wide():
@@ -54,6 +63,77 @@ var show_host_pad := true:
 		queue_redraw()
 var animate := true
 var _time := 0.0
+var _backdrop: Texture2D
+var _pad_foe: Texture2D
+var _pad_player: Texture2D
+var _top_color := Color.BLACK      # the scene's top and bottom rows, averaged: fills above and below it
+var _bottom_color := Color.BLACK
+## The zone tag's name; empty = the zone palette's name (a painted background names its area instead).
+var zone_label := "":
+	set(value):
+		zone_label = value
+		queue_redraw()
+## 0 = pads off to the sides, 1 = pads in place.
+var pad_in := 1.0:
+	set(value):
+		pad_in = value
+		queue_redraw()
+
+
+## Shows the painted background for an area if it has one (`corrupted` picks <id>_err when there is one).
+## Returns whether it did; otherwise the arena stays the drawn Server Floor.
+func set_backdrop(area_id: String, corrupted := false) -> bool:
+	_backdrop = null
+	_pad_foe = null
+	_pad_player = null
+	queue_redraw()
+	if area_id.is_empty():
+		return false
+	var id := area_id
+	if corrupted and ResourceLoader.exists(BACKDROP_DIR + area_id + "_err.png"):
+		id = area_id + "_err"
+	var paths := [BACKDROP_DIR + id + ".png", BACKDROP_DIR + id + "_pad_foe.png", BACKDROP_DIR + id + "_pad_player.png"]
+	for path: String in paths:
+		if not ResourceLoader.exists(path):
+			return false
+	_backdrop = load(paths[0])
+	_pad_foe = load(paths[1])
+	_pad_player = load(paths[2])
+	var img := _backdrop.get_image()
+	_top_color = _row_average(img, 0)
+	_bottom_color = _row_average(img, img.get_height() - 1)
+	return true
+
+
+static func _row_average(img: Image, y: int) -> Color:
+	var sum := Color(0, 0, 0, 0)
+	for x in img.get_width():
+		sum += img.get_pixel(x, y)
+	var c := sum / float(img.get_width())
+	c.a = 1.0
+	return c
+
+
+func has_backdrop() -> bool:
+	return _backdrop != null
+
+
+## Where the painted scene sits in frame coordinates: centered across, its horizon on the layout's horizon.
+func backdrop_rect() -> Rect2:
+	var size := Vector2(_backdrop.get_size()) * BACKDROP_SCALE
+	return Rect2(Vector2(roundf((layout.frame.x - size.x) / 2.0), layout.horizon - BACKDROP_HORIZON), size)
+
+
+## Where a pad is drawn: centered on its pad spot (the top face, not the rim, under the sprite's feet),
+## pushed off to the side while it slides in.
+func pad_rect(side_foe: bool) -> Rect2:
+	var tex := _pad_foe if side_foe else _pad_player
+	var spot: Rect2 = layout.wild_pad if side_foe else layout.host_pad
+	var k := BACKDROP_SCALE if not layout.tall_layout else spot.size.x * 1.1 / tex.get_width()
+	var size := Vector2(tex.get_size()) * k
+	var at := spot.get_center() - size / 2.0 + Vector2(0, 2.0 * k)
+	at.x += (1.0 - pad_in) * (PAD_SLIDE if side_foe else -PAD_SLIDE)
+	return Rect2(at.round(), size)
 
 
 func _ready() -> void:
@@ -72,18 +152,57 @@ func z(key: String) -> Color:
 
 func _draw() -> void:
 	var v := view_rect
-	draw_rect(v, z("bg"))
-	_draw_racks(v)
-	_draw_floor(v)
-	_draw_trim(v)
-	_draw_pad(layout.wild_pad, BattleStyle.WILD, WILD_INSET)
-	if show_host_pad:
-		_draw_pad(layout.host_pad, BattleStyle.HOST, HOST_INSET)
+	if _backdrop != null:
+		_draw_backdrop(v)
+		draw_texture_rect(_pad_foe, pad_rect(true), false)
+		if show_host_pad:
+			draw_texture_rect(_pad_player, pad_rect(false), false)
+	else:
+		draw_rect(v, z("bg"))
+		_draw_racks(v)
+		_draw_floor(v)
+		_draw_trim(v)
+		_draw_pad(layout.wild_pad, BattleStyle.WILD, WILD_INSET)
+		if show_host_pad:
+			_draw_pad(layout.host_pad, BattleStyle.HOST, HOST_INSET)
 	if show_unknown_host:
-		draw_string(BattleStyle.silkscreen(), Vector2(layout.wild_pad.position.x, layout.host_label_y), host_label,
-			HORIZONTAL_ALIGNMENT_CENTER, layout.wild_pad.size.x, 12, Color(BattleStyle.WILD, 0.85))
+		var at := Vector2(layout.wild_pad.position.x, layout.host_label_y)
+		if _backdrop != null:  # on a bright painted floor the label needs a dark edge to read
+			draw_string_outline(BattleStyle.silkscreen(), at, host_label, HORIZONTAL_ALIGNMENT_CENTER,
+				layout.wild_pad.size.x, 12, 6, BattleStyle.PANEL)
+		draw_string(BattleStyle.silkscreen(), at, host_label,
+			HORIZONTAL_ALIGNMENT_CENTER, layout.wild_pad.size.x, 12, Color(BattleStyle.WILD, 0.85 if _backdrop == null else 1.0))
 	if layout.show_zone_tag:
 		_draw_zone_tag()
+
+
+# --- painted background ------------------------------------------------------
+
+## The scene, plus its outermost columns stretched to the sides of the view on screens wider than the frame,
+## and the average color of its top and bottom rows above and below it on taller ones (stretching those rows
+## draws streaks).
+func _draw_backdrop(v: Rect2) -> void:
+	var r := backdrop_rect()
+	var tw := float(_backdrop.get_width())
+	var th := float(_backdrop.get_height())
+	var left := minf(v.position.x, r.position.x)
+	var right := maxf(v.end.x, r.end.x)
+	var top := minf(v.position.y, r.position.y)
+	var bottom := maxf(v.end.y, r.end.y)
+	# Columns: left strip, the scene, right strip; each also stretched up and down.
+	var cols := [[left, r.position.x, Rect2(0, 0, 1, th)], [r.position.x, r.end.x, Rect2(0, 0, tw, th)],
+		[r.end.x, right, Rect2(tw - 1, 0, 1, th)]]
+	for c: Array in cols:
+		var x0: float = c[0]
+		var x1: float = c[1]
+		if x1 - x0 <= 0.0:
+			continue
+		var src: Rect2 = c[2]
+		draw_texture_rect_region(_backdrop, Rect2(x0, r.position.y, x1 - x0, r.size.y), src)
+	if r.position.y > top:
+		draw_rect(Rect2(left, top, right - left, r.position.y - top), _top_color)
+	if bottom > r.end.y:
+		draw_rect(Rect2(left, r.end.y, right - left, bottom - r.end.y), _bottom_color)
 
 
 # --- racks -------------------------------------------------------------------
@@ -229,9 +348,13 @@ func _draw_pad(rect: Rect2, color: Color, inset: Vector2) -> void:
 
 # --- zone tag ----------------------------------------------------------------
 
+func zone_name() -> String:
+	return zone_label if not zone_label.is_empty() else String(BattleStyle.zone(zone_id)["name"])
+
+
 func zone_tag_rect() -> Rect2:
 	var font := BattleStyle.silkscreen()
-	var text := "ZONE // " + String(BattleStyle.zone(zone_id)["name"])
+	var text := "ZONE // " + zone_name()
 	var w := 12 + font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 10 + 22 + 12
 	var h := 6 + 16 + 6
 	return Rect2(layout.frame.x - 28 - w, 28, w, h)
@@ -241,7 +364,7 @@ func _draw_zone_tag() -> void:
 	var r := zone_tag_rect()
 	var trim := z("trim")
 	BattleStyle.draw_panel(self, r, BattleStyle.PANEL, trim, 2, false)
-	var text := "ZONE // " + String(BattleStyle.zone(zone_id)["name"])
+	var text := "ZONE // " + zone_name()
 	draw_string(BattleStyle.silkscreen(), r.position + Vector2(12, 6 + 13), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 12,
 		ZONE_TAG_TEXT)
 	var x := r.end.x - 12 - 22

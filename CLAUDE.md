@@ -80,17 +80,19 @@ res://
                    maps/, encounters/, dialogue/ (per-town files + hx_* story placeholders), trainers/
   scenes/          overworld/, battle/, ui/, debug/, menus/ (empty for now)
   scripts/         battle/ (battle_scene.gd, sim/, ui/), overworld/ (+ events/), ui/ (+ title/), daemon/, util/, debug/
-  assets/          sprites/daemons/ (<id>_sheet.png), sprites/characters/, tiles/, ui/, fonts/, audio/
+  assets/          sprites/daemons/ (<id>_sheet.png), sprites/characters/, battle_bg/ (<map_id>.png + 2 pads), tiles/,
+                   ui/, fonts/, audio/
   tests/           test_*.gd (GUT, flat)
   docs/            gdd.md, design.md, phase-log.md, data-format.md, build.md, story-outline.md, story-demo-draft.md,
                    battle-scene-spec.md, whats-new-spec.md, slice-audit.md, gdd-gap-report.md, rename-leftovers.md,
                    story-choices.md, side-areas.md, story-agent-prompt.md,
                    type-map.html (what beats what), art-prompts/
-  art_src/         source art (ChatGPT sheets): forgelings/<NN-Line>/<id>_gpt_v<stage>[_rN].png|webp, characters/;
+  art_src/         source art (ChatGPT sheets): forgelings/<NN-Line>/<id>_gpt_v<stage>[_rN].png|webp, characters/,
+                   battle_bg/<map_id>[_err].png;
                    gdignored and excluded from exports, but committed to git
   services/        feedback-worker/ (Cloudflare Worker: in-game feedback -> private AGD3SIGN/daemons-feedback issues)
   tools/           feedback/ (feedback_report.sh, run by the SessionStart hook), art_import/ (import_sheet.gd,
-                   import_character.gd, pixel_map_sheet.gd, polish_sheet.py), art_prompts/ (build_prompts.py),
+                   import_character.gd, pixel_map_sheet.gd, polish_sheet.py, import_battle_bg.py), art_prompts/ (build_prompts.py),
                    balance/ (run.gd: battle-sim probes, e.g. the no-grind road to Dana), type_map/ (build_type_map.py
                    -> docs/type-map.html; re-run when data/types.json changes), export_ios.sh, run_ios_simulator.sh,
                    serve_web.sh, smoke_test_mac_build.sh, setup_input_map.gd, build_placeholder_tiles.gd
