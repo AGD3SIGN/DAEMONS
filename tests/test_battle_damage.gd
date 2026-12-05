@@ -177,6 +177,7 @@ func test_stat_change_self_caps_at_six() -> void:
 
 func test_stat_change_on_foe() -> void:
 	var chipmunk := _daemon("chipmunk", 20)
+	chipmunk.learn_move("cheek_flash", 1)  # its Lv13+ default set no longer includes it (Cable Chew, 2026-12-04)
 	var pingo := _daemon("pingo", 20)
 	var state := _battle([chipmunk], [pingo])
 	var events := BattleSim.run_turn(state, _fight(chipmunk, "cheek_flash"), _fight(pingo, "bandwidth_hog"))

@@ -114,24 +114,26 @@ func test_create_fills_everything_in_range() -> void:
 	assert_true(DataRegistry.config_profiles.has(d.config_profile))
 	for stat in DaemonInstance.STATS:
 		assert_between(int(d.build_quality[stat]), 0, 15, stat)
-	# Learned by 15: bump, heatsink_slam, cheek_flash, chassis_guard, twin_fans -> keeps the last 4.
+	# Learned by 15: bump, heatsink_slam, cheek_flash, cable_chew, chassis_guard, twin_fans -> the last 4, but the
+	# oldest gives way to the newest Hardware attack so it keeps a typed hit (2026-12-04).
 	var ids := d.moves.map(func(m: Dictionary) -> String: return m["id"])
-	assert_eq(ids, ["heatsink_slam", "cheek_flash", "chassis_guard", "twin_fans"])
-	assert_eq(d.moves[1]["pp"], 20, "cheek_flash, full Cycles")
+	assert_eq(ids, ["heatsink_slam", "cable_chew", "chassis_guard", "twin_fans"])
+	assert_eq(d.moves[1]["pp"], 30, "cable_chew, full Cycles")
 
 
 # --- levelling & moves -------------------------------------------------------
 
 func test_gain_exp_levels_up_and_learns_move() -> void:
-	var d := _make("chipmunk", 8)
+	var d := _make("chipmunk", 7)  # bump, heatsink_slam, cheek_flash: room for one more
 	var hp_before := d.current_uptime
 	var events := d.gain_exp(GrowthRate.exp_for_level("medium_slow", 10) - d.total_exp)
 	var types := events.map(func(e: Dictionary) -> String: return e["type"])
-	assert_eq(types, ["level_up", "level_up", "move_learned"])
-	assert_eq(events[1]["level"], 10)
-	assert_eq(events[2]["move"], "chassis_guard")
+	assert_eq(types, ["level_up", "move_learned", "level_up", "level_up", "move_learn_pending"])
+	assert_eq(events[1]["move"], "cable_chew")
+	assert_eq(events[3]["level"], 10)
+	assert_eq(events[4]["move"], "chassis_guard", "four moves known: the player picks what to drop")
 	assert_eq(d.level, 10)
-	assert_true(d.knows_move("chassis_guard"))
+	assert_true(d.knows_move("cable_chew"))
 	assert_gt(d.current_uptime, hp_before, "Uptime grows with the level")
 	assert_eq(d.current_uptime, d.max_uptime())
 

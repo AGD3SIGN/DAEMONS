@@ -223,13 +223,31 @@ func moves_learned_at(at_level: int) -> PackedStringArray:
 	return out
 
 
-## The last 4 distinct moves learnable at or below the current level, in learn order.
+## The last 4 distinct moves learnable at or below the current level, in learn order. If that drops every
+## own-type attack (2026-12-04: a coverage move could push Chipmunk's Heatsink Slam out), the newest own-type
+## attack takes the place of the oldest move in the set, so trainer and wild Forgelings keep their typed hit.
 func default_moves() -> PackedStringArray:
 	var known := PackedStringArray()
 	for entry: Dictionary in species_data().get("learnset", []):
 		if int(entry["level"]) <= level and not entry["move"] in known:
 			known.append(entry["move"])
-	return known.slice(maxi(0, known.size() - MAX_MOVES))
+	var picked := known.slice(maxi(0, known.size() - MAX_MOVES))
+	if picked.size() < known.size() and not _has_typed_attack(picked):
+		for i in range(known.size() - picked.size() - 1, -1, -1):
+			if _has_typed_attack(PackedStringArray([known[i]])):
+				picked.remove_at(0)
+				picked.insert(0, known[i])
+				break
+	return picked
+
+
+func _has_typed_attack(ids: PackedStringArray) -> bool:
+	var my_types := types()
+	for id in ids:
+		var move := DataRegistry.get_move(id)
+		if move.get("category", "status") != "status" and move.get("type", "") in my_types:
+			return true
+	return false
 
 
 ## Teaches a move. slot -1 = add to an empty slot; 0..3 = replace that slot.

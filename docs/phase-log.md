@@ -4,6 +4,28 @@ Newest entries at the top. Each entry: what's done, decisions, what's next.
 
 ---
 
+## 2026-12-04 — First Department: no grinding needed, still a fight
+
+Brandon: "The first department is still quite hard unless you grind." `tools/balance/run.gd` plays the real road
+(starter, Kevin, a Lv4 Cablesnake, Route 1, every trainer in order, first try only, no items, a button-mashing
+player). Before: Tech Theo won 0/30 on every path, Dana 0/30 for Chipmunk and Glowbit. The old test assumed a Lv12
+starter with a Lv10 Cablesnake and Lv9 Ramster at Dana; a non-grinder really has Lv11 and a Lv5 Cablesnake. Causes and fixes:
+- Cablesnake (and Patchviper) were on the "slow" EXP curve, so Route 1's Hardware counter never caught up: now
+  medium_slow like the starters.
+- Route 1 stopped at Lv6, Patch Town starts at Lv9: Ian 4/6, Sam 5/6, Jo 6/7 (two Forgelings each) give the EXP.
+- Only Pingo could hit Hardware hard: Chipmunk learns Cable Chew (Network, special) and Glowbit learns Flicker
+  (Power, special, goes first) at Lv8. Starter lines only; the upgrades keep them, trainer Munkboards and
+  Scriptflies don't get them.
+- Dana's Servurtle stacked Shell Rack and Hot Swap at Lv13: Hot Swap moved to Lv16.
+- Tech Theo's Lv10 Dustbunny finished whoever beat his Fanbat: now Fanbat 8, Dustbunny 9. Tech Tina got a
+  Dustbunny 9 so she isn't a pushover after the new coverage moves.
+- Default movesets keep an own-type attack (a coverage move can't push Heatsink Slam out of a trainer's Chipmunk).
+After (10 wild fights): every Route 1 fight 28-30/30; Theo 8-21, Tina 14-28, Dana 21 / 27 / 14 of 30 for
+Chipmunk / Pingo / Glowbit. Glowbit stays the hardest path on purpose (a Hardware Department).
+`tests/test_early_balance.gd › test_the_road_to_dana_needs_no_grinding` pins floor 6/30 and ceiling 26/30. Suite 453/453.
+
+---
+
 ## 2026-11-27 — Eleven more Forgelings (Nos. 080–090)
 
 Source art sorted into `08-Singles` (Cryptleech, Tracktick) and `29-Cuckling` … `32-Wigglog`. Brandon kept the

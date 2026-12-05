@@ -9,12 +9,14 @@ const RIVAL := {"chipmunk": "pingo", "pingo": "glowbit", "glowbit": "chipmunk"}
 ##  max average wins out of 40 across the three paths (40 = no ceiling)]
 const FIGHTS := [
 	["kevin_rival_1_%s", 5, [], 20, 40],  # the tutorial fight
-	["intern_ian", 6, [], 20, 40],
-	["sysadmin_sam", 6, [["dustbunny", 4]], 10, 34],
-	["jogger_jo", 7, [["cablesnake", 5], ["dustbunny", 5]], 12, 40],
-	["tech_theo", 10, [["cablesnake", 7], ["ramster", 6]], 10, 32],
-	["tech_tina", 10, [["cablesnake", 7], ["ramster", 6]], 10, 32],
-	["dana", 12, [["cablesnake", 10], ["ramster", 9]], 10, 30],
+	# 2026-12-04: levels below are what a player actually has on arrival without grinding (test_the_road_to_dana
+	# measures them): the starter plus a Cablesnake caught on Route 1 that only fights when it leads.
+	["intern_ian", 6, [], 0, 40],
+	["sysadmin_sam", 7, [["cablesnake", 5]], 0, 40],
+	["jogger_jo", 8, [["cablesnake", 5]], 0, 40],
+	["tech_theo", 9, [["cablesnake", 6]], 0, 40],
+	["tech_tina", 10, [["cablesnake", 7]], 0, 40],
+	["dana", 11, [["cablesnake", 8]], 0, 40],
 	# GDD order (2026-11-15): the Wi-Fi Dead Zone comes after Route 2, so Hal and Pete are met after Cert 1.
 	["signal_hunter_hal", 14, [["cablesnake", 12], ["ramster", 11]], 10, 36],
 	["phisher_pete", 14, [["cablesnake", 12], ["ramster", 11]], 16, 40],
@@ -126,3 +128,115 @@ func test_every_starter_line_can_hit_network_hard_before_ping() -> void:
 			if move["category"] != "status":
 				best = maxf(best, DataRegistry.type_multiplier(move["type"], ["network"]))
 		assert_eq(best, 2.0, "%s at Lv17 has no super-effective move against Network" % species)
+
+
+## Dana's Department is all Hardware (2026-12-04). Every starter must learn a move that hits Hardware
+## super-effectively by Lv8, before Patch Town, so no path needs a lucky catch to get past Desktop Support.
+func test_every_starter_can_hit_hardware_hard_before_patch_town() -> void:
+	for species: String in ["chipmunk", "pingo", "glowbit"]:
+		var d := _d(species, 8, 1)
+		var best := 0.0
+		for slot: Dictionary in d.moves:
+			var move := DataRegistry.get_move(slot["id"])
+			if move["category"] != "status":
+				best = maxf(best, DataRegistry.type_multiplier(move["type"], ["hardware"]))
+		assert_eq(best, 2.0, "%s at Lv8 has no super-effective move against Hardware" % species)
+
+
+## A Department ace may raise its defenses, but only one way (2026-12-04): Dana's Servurtle used to stack Shell
+## Rack and Hot Swap, which walled every physical and special answer the player had at that level.
+func test_department_aces_have_at_most_one_defense_setup_move() -> void:
+	for trainer: String in ["dana", "ping_okoro"]:
+		var team: Array = DataRegistry.trainers[trainer]["team"]
+		var ace: Array = team[team.size() - 1]
+		var d := _d(ace[0], int(ace[1]), 1)
+		var setups := 0
+		for slot: Dictionary in d.moves:
+			var effect: Dictionary = DataRegistry.get_move(slot["id"])["effect"]
+			if effect["id"] == "stat_change" and effect["params"]["target"] == "self":
+				var changes: Dictionary = effect["params"]["changes"]
+				if changes.has("hardening") or changes.has("encryption"):
+					setups += 1
+		assert_lte(setups, 1, "%s's Lv%d %s has %d defense setup moves" % [trainer, ace[1], ace[0], setups])
+
+
+## "The first department is still quite hard unless you grind" (2026-12-04). Plays the real road: starter Lv5, the
+## Kevin fight, a Cablesnake caught at Lv4, ROAD_WILD wild Route 1 fights (the lead alternates), then every trainer
+## in order with a Help Desk heal before each, retrying a loss with the EXP kept. A button-masher with no items
+## must win each fight on the first try at least ROAD_FLOOR times in ROAD_RUNS on every starter path, and the
+## Department fights must not be pushovers on average.
+const ROAD := ["intern_ian", "sysadmin_sam", "jogger_jo", "tech_theo", "tech_tina", "dana"]
+const ROAD_WILD := 10
+const ROAD_RUNS := 30
+const ROAD_FLOOR := 6
+const ROAD_CEILING := 26  # average first-try wins for tech_theo, tech_tina and dana
+
+
+func test_the_road_to_dana_needs_no_grinding() -> void:
+	var report := PackedStringArray()
+	var totals := {}
+	for starter: String in RIVAL:
+		var first := {}
+		var levels := {}
+		for run in ROAD_RUNS:
+			var rng := RandomNumberGenerator.new()
+			rng.seed = run * 7919 + ROAD_WILD
+			var me := DaemonInstance.create(starter, 5, rng, 1)
+			var snake := DaemonInstance.create("cablesnake", 4, rng, 1)
+			_road_fight([me], [[RIVAL[starter], 4]], false, "basic", rng)
+			for i in ROAD_WILD:
+				_road_fight([snake, me] if i % 2 == 1 else [me, snake], [_road_wild(rng)], true, "basic", rng)
+			for t: String in ROAD:
+				levels[t] = levels.get(t, 0) + me.level
+				if _road_fight([me, snake], DataRegistry.trainers[t]["team"], false, DataRegistry.trainers[t]["ai"], rng) == 0:
+					first[t] = first.get(t, 0) + 1
+		var line := "%-9s" % starter
+		for t: String in ROAD:
+			var wins: int = first.get(t, 0)
+			totals[t] = totals.get(t, 0) + wins
+			line += "  %s Lv%.1f %2d/%d" % [t, levels[t] / float(ROAD_RUNS), wins, ROAD_RUNS]
+			assert_gte(wins, ROAD_FLOOR, "%s path: %s won on the first try only %d/%d" % [starter, t, wins, ROAD_RUNS])
+		report.append(line)
+	for t: String in ["tech_theo", "tech_tina", "dana"]:
+		assert_lte(totals[t] / 3.0, float(ROAD_CEILING), "%s is a pushover (average %.1f/%d)" % [t, totals[t] / 3.0, ROAD_RUNS])
+	gut.p("Road to Dana, %d wild fights, first-try wins:\n%s" % [ROAD_WILD, "\n".join(report)])
+
+
+func _road_wild(rng: RandomNumberGenerator) -> Array:
+	var table: Array = DataRegistry.encounters["route_1"]["zones"]["cable_tangle"]
+	var weights: Dictionary = DataRegistry.balance["encounter_rarity"]
+	var total := 0
+	for e: Dictionary in table:
+		total += int(weights[e["rarity"]])
+	var pick := rng.randi_range(1, total)
+	for e: Dictionary in table:
+		pick -= int(weights[e["rarity"]])
+		if pick <= 0:
+			return [e["species"], rng.randi_range(int(e["min"]), int(e["max"]))]
+	return [table[0]["species"], int(table[0]["min"])]
+
+
+## 0 if the first try wins, else how many tries were lost (up to 6, EXP kept between tries).
+func _road_fight(list: Array, foe_list: Array, wild: bool, tier: String, rng: RandomNumberGenerator) -> int:
+	var team: Array[DaemonInstance] = []
+	team.assign(list)
+	var losses := 0
+	for attempt in 6:
+		for d in team:
+			d.heal_full()
+		var foe: Array[DaemonInstance] = []
+		for entry: Array in foe_list:
+			foe.append(DaemonInstance.create(entry[0], int(entry[1]), rng, 2))
+		var state := BattleState.new(BattleSide.new("You", team), BattleSide.new("Foe", foe), rng, wild)
+		state.level_cap = int(DataRegistry.level_caps[0])
+		while not state.is_over() and state.turn < 200:
+			for side in 2:
+				if state.needs_switch[side]:
+					BattleSim.forced_switch(state, side, BattleAI.choose_replacement(state, side, "basic" if side == 0 else tier))
+			var events := BattleSim.run_turn(state, BattleAI.choose_action(state, 0, "basic"), BattleAI.choose_action(state, 1, tier))
+			if events.size() == 1 and events[0]["type"] == "invalid_action":
+				break
+		if state.outcome == "player_won":
+			return losses
+		losses += 1
+	return losses

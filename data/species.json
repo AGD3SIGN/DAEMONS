@@ -14,6 +14,7 @@
     "growth_rate": "medium_slow", "catch_rate": 45, "base_exp": 62, "log_yield": { "compute": 1 },
     "learnset": [
       { "level": 1, "move": "bump" }, { "level": 5, "move": "heatsink_slam" }, { "level": 6, "move": "cheek_flash" },
+      { "level": 8, "move": "cable_chew" },
       { "level": 10, "move": "chassis_guard" }, { "level": 13, "move": "twin_fans" }
     ],
     "evolutions": [ { "to": "munkboard", "trigger": "level", "level": 16 } ],
@@ -72,6 +73,7 @@
     "growth_rate": "medium_slow", "catch_rate": 45, "base_exp": 64, "log_yield": { "compute": 1 },
     "learnset": [
       { "level": 1, "move": "bump" }, { "level": 5, "move": "code_injection" },
+      { "level": 8, "move": "flicker" },
       { "level": 10, "move": "infinite_loop" }, { "level": 12, "move": "stack_trace" }, { "level": 13, "move": "patch_up" }
     ],
     "evolutions": [ { "to": "scriptfly", "trigger": "level", "level": 16 } ],
@@ -134,7 +136,7 @@
     "cmdb": { "category": "Pigeon / Botnet", "entry": "One pigeon, ten thousand followers. When it coos, every inbox in the valley fills at once." } },
   { "id": "cablesnake", "number": 14, "name": "Cablesnake", "demo": true, "types": ["network"], "corrupted": { "sprite_front": "assets/sprites/hexforged/corrupted/cablesnake_front.png", "name_prefix": "ERR::", "add_type": "Malware", "stat_mods": { "throughput": 1.10, "encryption": 0.90 } },
     "base_stats": { "uptime": 45, "throughput": 60, "hardening": 45, "compute": 40, "encryption": 45, "bandwidth": 65 },
-    "growth_rate": "slow", "catch_rate": 190, "base_exp": 58, "log_yield": { "bandwidth": 1 },
+    "growth_rate": "medium_slow", "catch_rate": 190, "base_exp": 58, "log_yield": { "bandwidth": 1 },
     "learnset": [
       { "level": 1, "move": "bump" }, { "level": 5, "move": "line_strike" }, { "level": 9, "move": "tracert" },
       { "level": 12, "move": "tangle" }
@@ -143,7 +145,7 @@
     "cmdb": { "category": "Snake / Ethernet Run", "entry": "Lives in cable tangles and is often mistaken for one. Bites when unplugged." } },
   { "id": "patchviper", "number": 15, "name": "Patchviper", "demo": true, "types": ["network"],
     "base_stats": { "uptime": 70, "throughput": 90, "hardening": 70, "compute": 65, "encryption": 70, "bandwidth": 95 },
-    "growth_rate": "slow", "catch_rate": 90, "base_exp": 155, "log_yield": { "throughput": 2 },
+    "growth_rate": "medium_slow", "catch_rate": 90, "base_exp": 155, "log_yield": { "throughput": 2 },
     "learnset": [
       { "level": 1, "move": "bump" }, { "level": 1, "move": "line_strike" }, { "level": 9, "move": "tracert" },
       { "level": 12, "move": "tangle" }, { "level": 24, "move": "crosstalk" }, { "level": 30, "move": "shed_jacket" }
@@ -209,7 +211,7 @@
     "growth_rate": "slow", "catch_rate": 60, "base_exp": 130, "log_yield": { "hardening": 2 },
     "learnset": [
       { "level": 1, "move": "bump" }, { "level": 1, "move": "shell_rack" }, { "level": 8, "move": "rack_ram" },
-      { "level": 12, "move": "hot_swap" }, { "level": 15, "move": "hot_aisle" }, { "level": 22, "move": "cold_boot" }
+      { "level": 15, "move": "hot_aisle" }, { "level": 16, "move": "hot_swap" }, { "level": 22, "move": "cold_boot" }
     ],
     "evolutions": [],
     "cmdb": { "category": "Turtle / Rack Server", "entry": "Carries a 2U server on its shell. Has not been rebooted since it was compiled, and nobody dares try." } },

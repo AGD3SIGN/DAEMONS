@@ -5,11 +5,11 @@
     "team": [
       [
         "fanbat",
-        9
+        8
       ],
       [
         "dustbunny",
-        10
+        9
       ]
     ],
     "ai": "basic",
@@ -23,6 +23,10 @@
     "name": "Tech Tina",
     "sprite": "tech_tina",
     "team": [
+      [
+        "dustbunny",
+        9
+      ],
       [
         "ramster",
         10
