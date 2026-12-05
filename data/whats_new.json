@@ -2,6 +2,18 @@
   "note": "WHAT'S NEW screen (docs/whats-new-spec.md). Newest update first; only the newest is shown, once, to returning players. For each player-facing release add an entry at the top with a new id. Entries: one short sentence each, tag NEW / UI / BALANCE / MOVES / AI, optional credit line. Aim for 6 or fewer; past 8 the list scrolls. Plain ASCII apostrophes and quotes.",
   "updates": [
     {
+      "id": "2026-12-05",
+      "label": "UPDATE · DEC 5",
+      "entries": [
+        { "tag": "NEW", "text": "Tickets are real jobs now: open one, then go do it." },
+        { "tag": "NEW", "text": "Something big watches Port 443. Keep an eye on the pier." },
+        { "tag": "NEW", "text": "More Forgelings to find, Servurtle in the Dead Zone." },
+        { "tag": "NEW", "text": "Ctrl+Z gets you out of dungeons. Shops sell it." },
+        { "tag": "BALANCE", "text": "Leaders field teams that match their department." },
+        { "tag": "UI", "text": "A fresh look for the title screen." }
+      ]
+    },
+    {
       "id": "2026-11-19",
       "label": "UPDATE · NOV 19",
       "entries": [

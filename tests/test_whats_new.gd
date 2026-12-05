@@ -240,7 +240,8 @@ func test_new_players_are_marked_up_to_date_quietly() -> void:
 ## Every shipped update is valid and its newest entry is the one the title screen shows.
 func test_shipped_updates_are_newest_first_and_fit() -> void:
 	var updates: Array = DataRegistry.whats_new["updates"]
-	assert_eq(updates[0]["id"], "2026-11-19", "the newest update is shown")
+	for i in range(1, updates.size()):
+		assert_gt(String(updates[i - 1]["id"]), String(updates[i]["id"]), "newest update first, so it's the one shown")
 	for u: Dictionary in updates:
 		for desktop in [true, false]:
 			var screen := _screen(Vector2(320, 180) if desktop else Vector2(180, 390), u)
