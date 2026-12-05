@@ -4,6 +4,23 @@ Newest entries at the top. Each entry: what's done, decisions, what's next.
 
 ---
 
+## 2026-12-04 — Title screen restyled to match the game
+
+Brandon: "enhance the title page to fit the style of the game now". The title still had the 2026-11-11 neon look
+(soft glows, circuit traces, floating bits, a CSS-style perspective floor), which no other screen uses. It now
+stands on the battle screen's "Server Floor":
+- Backdrop: the battle's `BattleArena`, laid out for 1280x720 (horizon 440): rack wall with blinking LEDs behind
+  the logo, horizon trim, grid floor, and one wild-orange socket pad that Pyrewall stands on (new
+  `show_host_pad` flag). The radial-gradient background shader, traces, bits, rings and soft shadow are gone.
+- Logo: white with a host-cyan border and a solid black drop shadow (the glitch stays). Tagline in a
+  zone-tag panel (Silkscreen).
+- Legendary card: a battle status card (3 px orange border, 6 px black shadow, LEGENDARY / SECURE tags).
+- Menu: battle command buttons (host-filled when selected, ">" caret). PRESS START keeps its blink, hard shadow.
+- Boot log: a terminal window like the battle console (`hexforge@title ~/boot.log`, TTY0).
+CRT overlay, bob, embers and the animated Pyrewall stay. Suite 462/462.
+
+---
+
 ## 2026-12-04 — New art: Spoofish (No. 091), Pyrewall battle / title / overworld
 
 Brandon dropped art in Cryptleech/, Pyrewall/ and Spoofish/. Renamed to the pipeline's names (approved):

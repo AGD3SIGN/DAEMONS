@@ -1,7 +1,7 @@
 class_name TitleHero
 extends Node2D
-## Title layer 6, the 400x330 hero stage: expanding rings, rising embers, the featured legendary
-## (bobbing, flame flicker / core pulse / eye blink in a shader) and its ground shadow.
+## Title layer 4, the 400x330 hero stage: rising embers and the featured legendary (bobbing, flame flicker /
+## core pulse / eye blink in a shader) with a faint flame glow. It stands on the backdrop's socket pad.
 ## The sprite comes from data/title_screen.json, in one of two forms:
 ##   pixel map: "half" (the LEFT half, mirrored), "palette", "anim" (palette char -> animation)
 ##   image:     "image" (a PNG), "kinds" (its animation map, see tools/art_import/import_title_art.py),
@@ -12,7 +12,7 @@ const SHADER := preload("res://scripts/ui/title/legendary_sprite.gdshader")
 const KINDS := {"flicker": 1, "core_accent": 2, "core": 3, "eye": 4}
 
 var time := 0.0          # always running (flicker, pulse, blink, embers)
-var motion := 0.0        # stops when reduced motion is on (bob, shadow, rings)
+var motion := 0.0        # stops when reduced motion is on (bob)
 var accent := S.ACCENT_DEFAULT:
 	set(value):
 		accent = value
@@ -24,7 +24,6 @@ var sprite_size := Vector2i.ZERO
 var pixel_scale := S.SPRITE_PIXEL
 var _material: ShaderMaterial
 var _silhouette: Texture2D
-var _shadow_tex: GradientTexture2D
 
 
 ## Full sprite rows from the stored left half: each row padded to 16 with "." and mirrored.
@@ -94,19 +93,11 @@ func setup(sprite_data: Dictionary) -> void:
 	sprite.texture = ImageTexture.create_from_image(img)
 	sprite.material = _material
 	sprite.scale = Vector2.ONE * pixel_scale
-	_shadow_tex = GradientTexture2D.new()
-	_shadow_tex.fill = GradientTexture2D.FILL_RADIAL
-	_shadow_tex.fill_from = Vector2(0.5, 0.5)
-	_shadow_tex.fill_to = Vector2(1.0, 0.5)
-	var g := Gradient.new()
-	g.set_color(0, Color(S.FLAME, 0.55))
-	g.set_color(1, Color(S.FLAME, 0.0))
-	_shadow_tex.gradient = g
 	_update()
 
 
 func ring_center() -> Vector2:
-	return S.RING_ORIGIN + Vector2.ONE * S.RING_SIZE / 2.0
+	return S.HERO_CENTER
 
 
 func sprite_rect() -> Rect2:
@@ -139,20 +130,8 @@ func _update() -> void:
 func _draw() -> void:
 	if sprite == null:
 		return
-	_draw_rings()
 	_draw_embers()
 	_draw_glow()
-	_draw_shadow()
-
-
-func _draw_rings() -> void:
-	for i in 2:
-		var p := fposmod((motion - i * S.T_RINGS / 2.0) / S.T_RINGS, 1.0)
-		var e := S.ease_out(p)
-		var scale_k := lerpf(0.6, 1.6, e)
-		var color: Color = S.FLAME if i == 0 else accent
-		draw_arc(ring_center(), S.RING_SIZE / 2.0 * scale_k, 0.0, TAU, 96,
-			Color(color, 0.8 * (1.0 - e)), S.RING_STROKE * scale_k, true)
 
 
 func _draw_embers() -> void:
@@ -168,19 +147,11 @@ func _draw_embers() -> void:
 		draw_rect(Rect2(pos - Vector2.ONE * S.EMBER_SIZE / 2.0, Vector2.ONE * S.EMBER_SIZE), Color(color, clampf(alpha, 0, 1)))
 
 
-## drop-shadow(0 0 18px flame) at 65%: the flame silhouette stamped around the sprite.
+## A faint flame glow (40%): the silhouette stamped around the sprite.
 func _draw_glow() -> void:
 	var r := sprite_rect()
 	for ring in 3:
 		var radius := S.SPRITE_GLOW * (ring + 1) / 3.0
 		for a in 8:
 			var off := Vector2.from_angle(TAU * a / 8.0 + ring * 0.4) * radius
-			draw_texture_rect(_silhouette, Rect2(r.position + off, r.size), false, Color(1, 1, 1, 0.65 * 0.09 * (1.0 - ring * 0.25)))
-
-
-func _draw_shadow() -> void:
-	var k := bob_amount()
-	var w := S.SHADOW_SIZE.x * lerpf(1.0, 0.78, k)
-	var top := ring_center().y + Vector2(sprite_size).y * pixel_scale / 2.0 + S.SHADOW_GAP
-	var rect := Rect2(Vector2(ring_center().x - w / 2.0, top), Vector2(w, S.SHADOW_SIZE.y))
-	draw_texture_rect(_shadow_tex, rect, false, Color(1, 1, 1, lerpf(0.55, 0.3, k) / 0.55))
+			draw_texture_rect(_silhouette, Rect2(r.position + off, r.size), false, Color(1, 1, 1, 0.4 * 0.09 * (1.0 - ring * 0.25)))

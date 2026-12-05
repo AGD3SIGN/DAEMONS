@@ -47,6 +47,11 @@ var host_label := "UNKNOWN HOST":
 	set(value):
 		host_label = value
 		queue_redraw()
+## The title screen reuses the arena with only the wild pad (under the featured legendary).
+var show_host_pad := true:
+	set(value):
+		show_host_pad = value
+		queue_redraw()
 var animate := true
 var _time := 0.0
 
@@ -72,7 +77,8 @@ func _draw() -> void:
 	_draw_floor(v)
 	_draw_trim(v)
 	_draw_pad(layout.wild_pad, BattleStyle.WILD, WILD_INSET)
-	_draw_pad(layout.host_pad, BattleStyle.HOST, HOST_INSET)
+	if show_host_pad:
+		_draw_pad(layout.host_pad, BattleStyle.HOST, HOST_INSET)
 	if show_unknown_host:
 		draw_string(BattleStyle.silkscreen(), Vector2(layout.wild_pad.position.x, layout.host_label_y), host_label,
 			HORIZONTAL_ALIGNMENT_CENTER, layout.wild_pad.size.x, 12, Color(BattleStyle.WILD, 0.85))

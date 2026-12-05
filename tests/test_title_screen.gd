@@ -266,3 +266,22 @@ func test_upright_phone_menu_is_bigger_and_fits() -> void:
 	for r: Rect2 in title.menu_rects():
 		assert_true(visible.encloses(r), "menu row %s is on screen" % r)
 	InputPrompts.scheme = saved
+
+
+## 2026-12-04, Brandon: "enhance the title page to fit the style of the game now". The backdrop is the battle
+## screen's Server Floor (racks, grid floor, one socket pad), and Pyrewall stands on its pad.
+func test_title_stands_on_the_battle_server_floor() -> void:
+	var title := _title()
+	await wait_process_frames(2)
+	var arena: BattleArena = title._backdrop.arena
+	assert_not_null(arena)
+	assert_false(arena.show_host_pad, "only the legendary's pad")
+	assert_false(arena.show_unknown_host)
+	assert_eq(arena.layout.horizon, S.HORIZON)
+	assert_eq(arena.layout.wild_pad, S.PAD)
+	assert_true(arena.view_rect.encloses(Rect2(Vector2.ZERO, S.FRAME)), "the floor and racks cover the whole frame")
+	assert_eq(title.get_node("Background").color, BattleStyle.zone_color(BattleStyle.DEFAULT_ZONE, "bg"))
+	title._hero.motion = 0.0
+	var feet: float = S.HERO_POS.y + title._hero.sprite_rect().end.y
+	assert_between(feet, S.PAD.position.y, S.PAD.end.y, "feet on the socket pad")
+	assert_lt(S.PAD.end.y, S.PROMPT_TOP, "the pad clears PRESS START")

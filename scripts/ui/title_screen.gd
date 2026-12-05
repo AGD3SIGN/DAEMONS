@@ -1,11 +1,13 @@
 extends Control
-## Title screen, built to "DAEMONS Start Screen — Style Guide" (2026-11-11). All values live in
-## TitleStyle; the copy and the featured legendary come from data/title_screen.json.
+## Title screen, built to "DAEMONS Start Screen — Style Guide" (2026-11-11) and restyled 2026-12-04 to match
+## the battle screen's "Server Floor": rack wall, grid floor and socket pad (BattleArena), hard-edged panels with
+## solid drop shadows (BattleStyle). All values live in TitleStyle; the copy and the featured legendary come from
+## data/title_screen.json.
 ##
 ## The scene is designed on a 1280x720 frame. `_stage` holds it, scaled to fit the screen; the
 ## background, floor and overlays extend past the frame on wider/taller screens instead of bars.
-## Layers back to front: background, traces + bits + floor (TitleBackdrop), logo + glitch copies,
-## hero (TitleHero), card / prompt / menu / boot log / version (_fg), CRT overlay.
+## Layers back to front: background, racks + floor + pad (TitleBackdrop), logo + glitch copies,
+## hero (TitleHero), tagline / card / prompt / menu / boot terminal / version (_fg), CRT overlay.
 ##
 ## Menu: NEW GAME · CONTINUE · OPTIONS (+ DEBUG in debug builds). Left/right (or up/down) move,
 ## accept/Start confirm, mouse hover selects and click confirms, a tap selects and a second tap on
@@ -16,7 +18,6 @@ const S := preload("res://scripts/ui/title/title_style.gd")
 const DEBUG_MENU_SCENE := "res://scenes/debug/debug_menu.tscn"
 const NEW_GAME_MAP := "player_house"
 const BUILD_INFO := "res://data/build_info.json"
-const BG_SHADER := preload("res://scripts/ui/title/title_background.gdshader")
 const CRT_SHADER := preload("res://scripts/ui/title/crt_overlay.gdshader")
 
 var accent := S.ACCENT_DEFAULT
@@ -37,9 +38,8 @@ var _display: Font
 var _body: Font
 var _logo_font: FontVariation
 var _tagline_font: FontVariation
-var _label_font: FontVariation
+var _sk: Font                # Silkscreen: tags, title bars, labels
 
-var _bg_mat: ShaderMaterial
 var _crt_mat: ShaderMaterial
 var _stage: Node2D
 var _backdrop: TitleBackdrop
@@ -85,8 +85,8 @@ func _load_fonts() -> void:
 	_display = load(S.DISPLAY_FONT)
 	_body = load(S.BODY_FONT)
 	_logo_font = _spaced(_display, S.LOGO_SPACING)
-	_tagline_font = _spaced(_body, S.TAGLINE_SPACING)
-	_label_font = _spaced(_display, S.CARD_LABEL_SPACING)
+	_sk = BattleStyle.silkscreen()
+	_tagline_font = _spaced(_sk, S.TAGLINE_SPACING)
 
 
 static func _spaced(base: Font, spacing: int) -> FontVariation:
@@ -115,23 +115,19 @@ static func build_number() -> int:
 
 func _build() -> void:
 	var bg: ColorRect = $Background
-	_bg_mat = ShaderMaterial.new()
-	_bg_mat.shader = BG_SHADER
-	bg.material = _bg_mat
+	bg.color = BattleStyle.zone_color(BattleStyle.DEFAULT_ZONE, "bg")
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	_stage = Node2D.new()
 	_stage.name = "Stage"
 	add_child(_stage)
 	_backdrop = TitleBackdrop.new()
-	_backdrop.body_font = _body
 	_stage.add_child(_backdrop)
 
 	_logo = _make_logo(S.TEXT_HI)
-	_logo.shadow_color = S.LOGO_SHADOW
+	_logo.shadow_color = BattleStyle.SHADOW
 	_logo.shadow_drop = S.LOGO_SHADOW_DROP
-	_logo.glow_color = accent
-	_logo.glow_radius = S.LOGO_GLOW
+	_logo.outline_color = BattleStyle.HOST
 	_glitch_magenta = _make_logo(S.MAGENTA)
 	_glitch_lime = _make_logo(S.LIME)
 	for copy: TitleLogo in [_glitch_magenta, _glitch_lime]:
@@ -212,19 +208,15 @@ func _process(delta: float) -> void:
 	_stage.scale = Vector2.ONE * s
 	_stage.position = origin
 	var view := Rect2(-origin / s, size / s)
-	for mat: ShaderMaterial in [_bg_mat, _crt_mat]:
-		mat.set_shader_parameter("rect_size", size)
-		mat.set_shader_parameter("frame_origin", origin)
-		mat.set_shader_parameter("frame_scale", s)
+	_crt_mat.set_shader_parameter("rect_size", size)
+	_crt_mat.set_shader_parameter("frame_origin", origin)
+	_crt_mat.set_shader_parameter("frame_scale", s)
 	_crt_mat.set_shader_parameter("crt", Settings.crt_effects)
 	_crt_mat.set_shader_parameter("accent", accent)
 	_crt_mat.set_shader_parameter("scan_bar_y", -S.SCAN_BAR_H + fposmod(_motion / S.T_SCAN_BAR, 1.0) * (S.FRAME.y + S.SCAN_BAR_H))
-	_backdrop.time = _time
-	_backdrop.motion = _motion
-	_backdrop.accent = accent
-	_backdrop.view = view
+	if _backdrop.view != view:
+		_backdrop.view = view
 	_view = view
-	_backdrop.queue_redraw()
 	_hero.time = _time
 	_hero.motion = _motion
 	_update_glitch()
@@ -275,25 +267,33 @@ func _draw_fg() -> void:
 	_draw_boot_log()
 
 
+func tagline_rect() -> Rect2:
+	var text: String = DataRegistry.title_screen.get("tagline", "")
+	var w := _text_w(_tagline_font, text, S.TAGLINE_SIZE) + S.TAGLINE_PAD.x * 2.0
+	var h := _line_h(_tagline_font, S.TAGLINE_SIZE) + S.TAGLINE_PAD.y * 2.0
+	return Rect2((S.FRAME.x - w) / 2.0, S.TITLE_TOP + S.LOGO_LINE + S.TAGLINE_GAP, w, h)
+
+
+## The tagline sits in a zone-tag panel (like "ZONE // SERVER FLOOR" in battle).
 func _draw_tagline() -> void:
 	var text: String = DataRegistry.title_screen.get("tagline", "")
-	var y := S.TITLE_TOP + S.LOGO_LINE + S.TAGLINE_GAP
-	var w := _text_w(_tagline_font, text, S.TAGLINE_SIZE)
-	_fg.draw_string(_tagline_font, Vector2((S.FRAME.x - w) / 2.0, y + _tagline_font.get_ascent(S.TAGLINE_SIZE)), text,
-		HORIZONTAL_ALIGNMENT_LEFT, -1, S.TAGLINE_SIZE, S.LIME)
+	var r := tagline_rect()
+	BattleStyle.draw_panel(_fg, r, BattleStyle.PANEL, BattleStyle.HOST, 2)
+	_fg.draw_string(_tagline_font, r.position + Vector2(S.TAGLINE_PAD.x, S.TAGLINE_PAD.y + _tagline_font.get_ascent(S.TAGLINE_SIZE)),
+		text, HORIZONTAL_ALIGNMENT_LEFT, -1, S.TAGLINE_SIZE, BattleStyle.TEXT_PRIMARY)
 
 
 ## The card's text lines: [font, size, color, text] (the flavor line wraps to the card width).
 func card_lines() -> Array:
 	var inner := S.CARD_WIDTH - S.CARD_PAD.x * 2.0 - S.CARD_BORDER * 2.0
 	var lines: Array = [
-		[_label_font, S.CARD_LABEL_SIZE, S.FLAME_HOT, "★ " + str(featured.get("label", "LEGENDARY"))],
-		[_display, S.CARD_NAME_SIZE, S.TEXT_HI, str(featured.get("name", ""))],
+		[_sk, S.CARD_LABEL_SIZE, BattleStyle.WILD, str(featured.get("label", "LEGENDARY"))],
+		[_display, S.CARD_NAME_SIZE, BattleStyle.TEXT_PRIMARY, str(featured.get("name", ""))],
 		[_body, S.CARD_SUB_SIZE, S.FLAME_SOFT, str(featured.get("fusion", ""))],
 	]
 	var number := "No. %s · %s" % [cmdb_number(featured), featured.get("flavor", "")]
 	for wrapped in wrap_text(_body, number, S.CARD_NUM_SIZE, inner):
-		lines.append([_body, S.CARD_NUM_SIZE, S.TEXT_DIM, wrapped])
+		lines.append([_body, S.CARD_NUM_SIZE, BattleStyle.TEXT_MUTED, wrapped])
 	return lines
 
 
@@ -323,43 +323,33 @@ func card_rect() -> Rect2:
 	var h := S.CARD_PAD.y * 2.0 + S.CARD_BORDER * 2.0
 	var lines := card_lines()
 	for i in lines.size():
-		h += _line_h(lines[i][0], lines[i][1]) + (S.CARD_LINE_GAP if i > 0 else 0.0)
+		h += _card_line_h(lines[i]) + (S.CARD_LINE_GAP if i > 0 else 0.0)
 	return Rect2(S.FRAME.x - S.CARD_RIGHT - S.CARD_WIDTH, S.CARD_TOP, S.CARD_WIDTH, h)
 
 
+## Line 0 is a tag (Silkscreen in a box, like WILD / UNVERIFIED on the battle card).
+func _card_line_h(line: Array) -> float:
+	return line[1] + 8.0 if line[0] == _sk else _line_h(line[0], line[1])
+
+
+## A battle status card: panel fill, 3 px wild-orange border, solid 6 px black drop shadow.
 func _draw_card() -> void:
 	if featured.is_empty():
 		return
 	var r := card_rect()
-	# 22 px flame glow at 35%, outside the border only (like a CSS box-shadow).
-	for i in 6:
-		var grow := S.CARD_GLOW * (i + 0.5) / 6.0
-		_fg.draw_rect(r.grow(grow), Color(S.FLAME, 0.35 * 0.22 * (1.0 - i / 6.0)), false, S.CARD_GLOW / 6.0)
-	_fg.draw_rect(r, S.CARD_BG)
-	_fg.draw_rect(r.grow(-S.CARD_BORDER / 2.0), S.FLAME, false, S.CARD_BORDER)
+	BattleStyle.draw_panel(_fg, r, BattleStyle.PANEL, BattleStyle.WILD, int(S.CARD_BORDER))
 	var y := r.position.y + S.CARD_BORDER + S.CARD_PAD.y
 	var x := r.position.x + S.CARD_BORDER + S.CARD_PAD.x
 	for line: Array in card_lines():
 		var f: Font = line[0]
 		var size_px: int = line[1]
 		var text: String = line[3]
-		var base := Vector2(x, y + f.get_ascent(size_px))
-		if text.begins_with("★") and not f.has_char("★".unicode_at(0)):
-			_draw_star(Vector2(x, y), size_px, line[2])
-			_fg.draw_string(f, base + Vector2(size_px + S.CARD_LABEL_SPACING, 0), text.substr(1), HORIZONTAL_ALIGNMENT_LEFT, -1, size_px, line[2])
+		if f == _sk:
+			var w := BattleStyle.draw_tag(_fg, Vector2(x, y), text, line[2], true, BattleStyle.ON_WILD, size_px)
+			BattleStyle.draw_tag(_fg, Vector2(x + w + 6, y), "SECURE", line[2], false, BattleStyle.ON_WILD, size_px)
 		else:
-			_fg.draw_string(f, base, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px, line[2])
-		y += _line_h(f, size_px) + S.CARD_LINE_GAP
-
-
-## Press Start 2P has no ★, so the card label draws a 5x5 pixel star in its place.
-func _draw_star(top_left: Vector2, size_px: int, c: Color) -> void:
-	const STAR := ["..#..", ".###.", "#####", ".###.", "#.#.#"]
-	var px := size_px / 5.0
-	for row in STAR.size():
-		for col in 5:
-			if STAR[row][col] == "#":
-				_fg.draw_rect(Rect2(top_left + Vector2(col, row) * px, Vector2.ONE * px), c)
+			_fg.draw_string(f, Vector2(x, y + f.get_ascent(size_px)), text, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px, line[2])
+		y += _card_line_h(line) + S.CARD_LINE_GAP
 
 
 func prompt_line_h() -> float:
@@ -396,14 +386,14 @@ func menu_rects() -> Array[Rect2]:
 		var w := 0.0
 		for item in items:
 			w = maxf(w, _text_w(_display, item, menu_size()) + S.MENU_PAD_X * 2.0)
-		w += 40.0 * menu_size() / S.MENU_SIZE  # room for the arrow inside the row
+		w += 2.0 * caret_w(menu_size())  # the caret on the left, balanced on the right
 		for i in items.size():
 			rects.append(Rect2((S.FRAME.x - w) / 2.0, top + i * row_h, w, row_h))
 		return rects
 	var widths: Array[float] = []
 	var total := 0.0
 	for item in items:
-		var w := _text_w(_display, item, S.MENU_SIZE) + S.MENU_PAD_X * 2.0
+		var w := _text_w(_display, item, S.MENU_SIZE) + S.MENU_PAD_X * 2.0 + caret_w(S.MENU_SIZE)
 		widths.append(w)
 		total += w
 	total += S.MENU_ITEM_GAP * (items.size() - 1)
@@ -414,47 +404,39 @@ func menu_rects() -> Array[Rect2]:
 	return rects
 
 
+func caret_w(size_px: int) -> float:
+	return _text_w(_display, S.MENU_CARET + " ", size_px)
+
+
 func _draw_prompt_and_menu() -> void:
 	var prompt: String = InputPrompts.start_prompt(DataRegistry.title_screen.get("prompt", "PRESS START"))
 	if attract and fposmod(_time / S.T_BLINK_PROMPT, 1.0) < 0.5:
 		var ps := prompt_size()
 		var w := _text_w(_display, prompt, ps)
 		var at := Vector2((S.FRAME.x - w) / 2.0, S.PROMPT_TOP + _display.get_ascent(ps))
-		TitleLogo.glow_text(_fg, _display, at, prompt, ps, Color(S.AMBER, 0.7), S.PROMPT_GLOW)
+		_fg.draw_string(_display, at + Vector2(0, 4), prompt, HORIZONTAL_ALIGNMENT_LEFT, -1, ps, BattleStyle.SHADOW)
 		_fg.draw_string(_display, at, prompt, HORIZONTAL_ALIGNMENT_LEFT, -1, ps, S.AMBER)
 	var rects := menu_rects()
 	var ms := menu_size()
-	var k := float(ms) / S.MENU_SIZE  # arrow scale
+	var cw := caret_w(ms)
 	for i in items.size():
 		var r := rects[i]
+		var sel := i == selected
+		# Battle command buttons: 2 px border, host-filled when selected, a solid drop shadow behind.
+		_fg.draw_rect(Rect2(r.position + Vector2.ONE * BattleStyle.SHADOW_OFFSET, r.size), BattleStyle.SHADOW)
+		_fg.draw_rect(r, BattleStyle.HOST if sel else BattleStyle.BAR_EDGE)
+		_fg.draw_rect(r.grow(-S.MENU_BORDER), BattleStyle.HOST if sel else BattleStyle.BUTTON_FILL)
 		var text := items[i]
 		var tw := _text_w(_display, text, ms)
-		var tx := r.position.x + (r.size.x - tw) / 2.0 if vertical else r.position.x + S.MENU_PAD_X
-		var asc := _display.get_ascent(ms)
-		var at := Vector2(tx, r.position.y + (r.size.y - _line_h(_display, ms)) / 2.0 + asc)
-		if i == selected:
-			TitleLogo.glow_text(_fg, _display, at, text, ms, accent, S.MENU_GLOW)
-			_fg.draw_string(_display, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, ms, S.TEXT_HI)
-			var p := fposmod(_motion / S.T_ARROW, 1.0)
-			var nudge := 6.0 * k * (S.ease_in_out(p * 2.0) if p < 0.5 else S.ease_in_out(2.0 - p * 2.0))
-			var arrow_at := Vector2(tx - (S.ARROW_GAP + 10.0) * k + nudge, r.get_center().y - 8.0 * k)
-			var pts := PackedVector2Array()
-			for v in S.ARROW:
-				pts.append(v * k + arrow_at)
-			_fg.draw_colored_polygon(pts, S.AMBER)
-			if InputPrompts.scheme == "keyboard":
-				_draw_focus_ring(r.grow(2.0))
-		else:
-			var c := S.TEXT_DIM if enabled[i] else Color(S.TEXT_DIM, 0.5)
-			_fg.draw_string(_display, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, ms, c)
-
-
-func _draw_focus_ring(r: Rect2) -> void:
-	var c := S.AMBER
-	_fg.draw_dashed_line(r.position, Vector2(r.end.x, r.position.y), c, 2.0, 6.0)
-	_fg.draw_dashed_line(Vector2(r.end.x, r.position.y), r.end, c, 2.0, 6.0)
-	_fg.draw_dashed_line(r.end, Vector2(r.position.x, r.end.y), c, 2.0, 6.0)
-	_fg.draw_dashed_line(Vector2(r.position.x, r.end.y), r.position, c, 2.0, 6.0)
+		var tx := r.position.x + (r.size.x - tw) / 2.0 if vertical else r.position.x + S.MENU_PAD_X + cw
+		var at := Vector2(tx, r.position.y + (r.size.y - _line_h(_display, ms)) / 2.0 + _display.get_ascent(ms))
+		var c := BattleStyle.TEXT_PRIMARY
+		if sel:
+			c = BattleStyle.ON_HOST
+			_fg.draw_string(_display, at - Vector2(cw, 0), S.MENU_CARET, HORIZONTAL_ALIGNMENT_LEFT, -1, ms, c)
+		elif not enabled[i]:
+			c = Color(BattleStyle.TEXT_MUTED, 0.6)
+		_fg.draw_string(_display, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, ms, c)
 
 
 ## How much of boot log line `i` has been typed after `t` seconds (28 steps over 1.6 s, then the next line).
@@ -463,15 +445,28 @@ static func typed(line: String, i: int, t: float) -> String:
 	return line.substr(0, ceili(line.length() * steps / float(S.BOOT_STEPS)))
 
 
+## The boot log types out in a terminal window like the battle console ("hexforge@title ~/boot.log ... TTY0").
 func _draw_boot_log() -> void:
+	var r := S.BOOT_RECT
+	BattleStyle.draw_panel(_fg, r, BattleStyle.CONSOLE, BattleStyle.HOST, 2)
+	var bar := Rect2(r.position + Vector2(2, 2), Vector2(r.size.x - 4, S.BOOT_TITLE_H))
+	_fg.draw_rect(bar, BattleStyle.CONSOLE_HEADER)
+	_fg.draw_rect(Rect2(bar.position.x, bar.end.y - 2, bar.size.x, 2), BattleStyle.TITLE_RULE)
+	var base := bar.position.y + (S.BOOT_TITLE_H + _sk.get_ascent(11)) / 2.0 - 1
+	_fg.draw_string(_sk, Vector2(bar.position.x + 8, base), "hexforge@title", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, BattleStyle.HOST)
+	var user_w := _text_w(_sk, "hexforge@title", 11)
+	_fg.draw_string(_sk, Vector2(bar.position.x + 8 + user_w + 8, base), "~/boot.log", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, BattleStyle.TEXT_MUTED)
+	_fg.draw_string(_sk, Vector2(bar.position.x, base), "TTY0", HORIZONTAL_ALIGNMENT_RIGHT, bar.size.x - 8, 11, BattleStyle.TEXT_MUTED)
 	var asc := _body.get_ascent(S.BOOT_SIZE)
-	var top := S.FRAME.y - S.BOOT_BOTTOM - S.BOOT_LINE * _boot_lines.size()
+	var top := bar.end.y + 3.0
 	for i in _boot_lines.size():
-		var y := top + i * S.BOOT_LINE + (S.BOOT_LINE - _line_h(_body, S.BOOT_SIZE)) / 2.0 + asc
-		_fg.draw_string(_body, Vector2(S.BOOT_LEFT, y), typed(_boot_lines[i], i, _time), HORIZONTAL_ALIGNMENT_LEFT, -1, S.BOOT_SIZE, S.TERMINAL)
-	var vw := _text_w(_body, _version_text, S.VERSION_SIZE)
-	var vy := S.FRAME.y - S.BOOT_BOTTOM - _body.get_descent(S.VERSION_SIZE)
-	_fg.draw_string(_body, Vector2(S.FRAME.x - S.VERSION_RIGHT - vw, vy), _version_text, HORIZONTAL_ALIGNMENT_LEFT, -1, S.VERSION_SIZE, S.TEXT_DIM)
+		var y := top + i * S.BOOT_LINE + asc
+		_fg.draw_string(_body, Vector2(r.position.x + 12, y), typed(_boot_lines[i], i, _time), HORIZONTAL_ALIGNMENT_LEFT, -1,
+			S.BOOT_SIZE, BattleStyle.TEXT_CONSOLE)
+	var vw := _text_w(_sk, _version_text, S.VERSION_SIZE)
+	var vy := S.FRAME.y - S.VERSION_BOTTOM
+	_fg.draw_string(_sk, Vector2(S.FRAME.x - S.VERSION_RIGHT - vw, vy), _version_text, HORIZONTAL_ALIGNMENT_LEFT, -1, S.VERSION_SIZE,
+		BattleStyle.TEXT_MUTED)
 
 
 # --- input -------------------------------------------------------------------

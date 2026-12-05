@@ -189,7 +189,8 @@ Forgelings comes out. Wild battles show only you.
 
 ## title_screen.json
 
-Copy and the featured legendary for the title screen (built to the 2026-11-11 Start Screen Style Guide; every
+Copy and the featured legendary for the title screen (built to the 2026-11-11 Start Screen Style Guide, restyled
+2026-12-04 onto the battle screen's Server Floor; every
 layout/color/timing value lives in `scripts/ui/title/title_style.gd`).
 
 - `tagline`, `prompt`: text under the logo and the blinking prompt.

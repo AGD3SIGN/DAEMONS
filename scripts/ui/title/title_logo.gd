@@ -11,6 +11,8 @@ var line_height := 16.0
 var color := Color.WHITE
 var shadow_color := Color.TRANSPARENT
 var shadow_drop := 0.0
+var outline_color := Color.TRANSPARENT  # a hard border round the letters (like a battle panel's)
+var outline_size := 12
 var glow_color := Color.TRANSPARENT
 var glow_radius := 0.0
 var band := Vector2(0, 1):
@@ -54,7 +56,12 @@ func _draw() -> void:
 	if glow_color.a > 0.0 and glow_radius > 0.0:
 		TitleLogo.glow_text(self, font, at, text, font_size, glow_color, glow_radius)
 	if shadow_color.a > 0.0:
-		draw_string(font, at + Vector2(0, shadow_drop), text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, shadow_color)
+		var drop := Vector2(shadow_drop, shadow_drop)
+		if outline_color.a > 0.0:
+			draw_string_outline(font, at + drop, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, outline_size, shadow_color)
+		draw_string(font, at + drop, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, shadow_color)
+	if outline_color.a > 0.0:
+		draw_string_outline(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, outline_size, outline_color)
 	draw_string(font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)
 
 
