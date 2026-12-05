@@ -68,7 +68,8 @@
       "dialogue": "intro_wake",
       "once_flag": "intro_done"
     },
-    {"type": "sign", "x": 4, "y": 3, "dialogue": "mom_printer"}
+    {"type": "sign", "x": 4, "y": 3, "dialogue": "mom_printer"},
+    {"type": "sign", "x": 1, "y": 2, "dialogue": "backup_copy_floppy"}
   ],
   "music": "town"
 }

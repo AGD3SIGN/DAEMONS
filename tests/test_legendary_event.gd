@@ -226,7 +226,7 @@ func test_tickets_follow_pyrewall() -> void:
 	GameState.flags["pyrewall_taken"] = true
 	Progress.collect()
 	assert_eq(GameState.tickets.get("pyrewall_missing"), "open")
-	GameState.flags["pyrewall_restored"] = true
+	GameState.flags["traced_port443"] = true  # walked to the empty pier
 	GameState.flags["postgame"] = true
 	Progress.collect()
 	assert_eq(GameState.tickets.get("pyrewall_missing"), "resolved")
@@ -234,3 +234,13 @@ func test_tickets_follow_pyrewall() -> void:
 	GameState.flags["pyrewall_settled"] = true
 	Progress.collect()
 	assert_eq(GameState.tickets.get("pyrewall_home"), "resolved")
+
+
+func test_the_empty_pier_has_a_clue_for_the_ticket() -> void:
+	GameState.flags["corruption_revealed"] = true
+	GameState.flags["pyrewall_taken"] = true
+	_open("port_city")
+	world.player.setup(world.map, Vector2i(27, 2), Vector2i.UP)
+	await world._check_arrival()
+	assert_true(GameState.flags.get("traced_port443", false))
+	assert_has(world.dialogue_log, "Whoever took Pyrewall didn't break in. They logged in.")

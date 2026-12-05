@@ -9,8 +9,11 @@ extends RefCounted
 ##   {"cmd": "give_daemon", "species": "dustbunny", "level": 5}
 ##   {"cmd": "heal_party"}
 ##   {"cmd": "start_battle", "trainer": "kevin_town"}   or  "foe": [["spigeon", 9]] (ends the dialogue)
+##        with "foe": "wild": true makes it a wild battle (Keys work), "done_flag" is set when you win or catch
 ##   {"cmd": "give_cert", "cert": "desktop_support"}
 ##   {"if_cert": "networking", "then": [steps], "else": [steps]}
+##   {"if_ticket": "tkt_printer", "then": [steps], "else": [steps]}   "then" while that ticket is open (2026-12-05):
+##        a ticket's task can only be done once you have the ticket, so it never opens already finished
 ##   {"choose": "Which fix?", "options": [{"label": "CLEAN DUST", "then": [steps]}, ...], "cancel": [steps]}
 ##        up to 8 answers in the side list (labels up to 12 characters); BACK runs "cancel"
 ##   {"if_var": "load", "op": "<=", "value": 10, "then": [steps], "else": [steps]}   ops: == != < <= > >=
@@ -74,6 +77,9 @@ func _run_step(step: Dictionary) -> void:
 	elif step.has("if_cert"):
 		var has_cert: bool = step["if_cert"] in GameState.certifications
 		await run(step.get("then" if has_cert else "else", []))
+	elif step.has("if_ticket"):
+		var is_open: bool = GameState.tickets.get(step["if_ticket"], "") == "open"
+		await run(step.get("then" if is_open else "else", []))
 	else:
 		await _command(step)
 
@@ -129,8 +135,11 @@ func _command(step: Dictionary) -> void:
 			if step.has("trainer"):
 				config = BattleScene.trainer_config(step["trainer"])
 			else:
-				config = {"foe": step["foe"], "wild": false, "trainer_name": step.get("trainer_name", ""),
-					"ai": step.get("ai", "basic")}
+				var wild: bool = step.get("wild", false)
+				config = {"foe": step["foe"], "wild": wild, "trainer_name": step.get("trainer_name", "")}
+				config["ai"] = step.get("ai", "random" if wild else "basic")
+				if step.has("done_flag"):
+					config["done_flag"] = step["done_flag"]
 			world.start_battle(config)
 		"give_cert":
 			if not step["cert"] in GameState.certifications:

@@ -299,6 +299,15 @@
       "dialogue": "demo_teaser_scene",
       "once_flag": "demo_teaser_started",
       "requires_flag": "trainer_ping_okoro"
+    },
+    {
+      "type": "trigger",
+      "x": 27,
+      "y": 2,
+      "dialogue": "port443_trace",
+      "once_flag": "traced_port443",
+      "requires_flag": "pyrewall_taken",
+      "unless_flag": "postgame"
     }
   ]
 }

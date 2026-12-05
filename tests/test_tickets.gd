@@ -217,18 +217,41 @@ func _place(cell: Vector2i, facing: Vector2i) -> void:
 	world.player.setup(world.map, cell, facing)
 
 
-func test_the_321_ticket_opens_after_kevin_leaves_and_the_sticky_note_closes_it() -> void:
-	GameState.add_daemon(_daemon("pingo", 5))
-	GameState.flags["got_starter"] = true
-	GameState.flags["kevin_left_help_desk"] = true
-	_open("help_desk")
-	await wait_until(func() -> bool: return GameState.tickets.get("tkt_321") == "open" and world.is_idle(), 5.0)
-	assert_true(_logged("New ticket #3021 from Accounting"))
-	_place(Vector2i(11, 3), Vector2i.UP)
+## 2026-12-05: every story ticket's task can only be done once the ticket is open, and it takes real work
+## (go somewhere, win a battle), so tickets never open already finished.
+func _interact_at(cell: Vector2i, facing: Vector2i) -> void:
+	_place(cell, facing)
 	await world.interact()
 	await wait_until(func() -> bool: return world.is_idle(), 5.0)
+
+
+func test_the_321_ticket_sends_you_after_three_backup_copies() -> void:
+	GameState.add_daemon(_daemon("pingo", 5))
+	GameState.flags["got_starter"] = true
+	_open("help_desk")
+	await wait_until(func() -> bool: return world.is_idle(), 5.0)
+	await _interact_at(Vector2i(1, 5), Vector2i.DOWN)
+	assert_false(GameState.flags.get("backup_copy_1", false), "no copies before the ticket")
+	GameState.flags["kevin_left_help_desk"] = true
+	await world.check_progress()
+	assert_eq(GameState.tickets.get("tkt_321"), "open")
+	assert_true(_logged("New ticket #3021 from Accounting"))
+	await _interact_at(Vector2i(11, 3), Vector2i.UP)
 	assert_true(_logged("3-2-1!!! DON'T FORGET."))
-	assert_eq(GameState.tickets["tkt_321"], "resolved")
+	assert_true(_logged("1 OFF-SITE"), "the back of the note says where to look")
+	assert_eq(GameState.tickets["tkt_321"], "open", "reading the note isn't the job")
+	await _interact_at(Vector2i(1, 5), Vector2i.DOWN)
+	assert_true(GameState.flags.get("backup_copy_1", false), "copy 1: the tape box")
+	_open("player_house")
+	await wait_until(func() -> bool: return world.is_idle(), 5.0)
+	await _interact_at(Vector2i(1, 3), Vector2i.UP)
+	assert_true(GameState.flags.get("backup_copy_2", false), "copy 2: the floppy at home")
+	assert_eq(GameState.tickets["tkt_321"], "open")
+	_open("help_desk_patch")
+	await wait_until(func() -> bool: return world.is_idle(), 5.0)
+	await _interact_at(Vector2i(1, 5), Vector2i.DOWN)
+	await wait_until(func() -> bool: return GameState.tickets["tkt_321"] == "resolved" and world.is_idle(), 5.0)
+	assert_eq(GameState.tickets["tkt_321"], "resolved", "copy 3: off-site, in Patch Town")
 	assert_eq(GameState.credits, 150)
 
 
@@ -244,24 +267,85 @@ func test_the_first_tape_label_is_on_the_help_desk_bookshelf() -> void:
 	assert_true(GameState.flags.get("found_tape_label_1", false))
 
 
-func test_moms_printer_ticket_comes_after_your_first_wild_win_and_a_reboot_fixes_it() -> void:
+func test_moms_printer_ticket_means_clearing_the_paper_feed_then_a_reboot() -> void:
 	GameState.add_daemon(_daemon("pingo", 5))
 	GameState.flags["got_starter"] = true
 	GameState.flags["kevin_left_help_desk"] = true
 	GameState.flags["got_mom_coffee"] = true
 	Progress.collect()
 	assert_false(GameState.tickets.has("tkt_printer"), "not before you've been out working")
-	Progress.count("wild_wins")
-	Progress.collect()
-	assert_eq(GameState.tickets.get("tkt_printer"), "open")
 	_open("player_house")
 	await wait_until(func() -> bool: return world.is_idle(), 5.0)
-	_place(Vector2i(4, 4), Vector2i.UP)
-	await world.interact()
-	await wait_until(func() -> bool: return world.is_idle(), 5.0)
+	await _interact_at(Vector2i(4, 4), Vector2i.UP)
+	assert_true(_logged("put in a ticket"), "before the ticket, Mom only says she'll file one")
+	assert_false(GameState.flags.get("fixed_mom_printer", false))
+	Progress.count("wild_wins")
+	await world.check_progress()
+	assert_eq(GameState.tickets.get("tkt_printer"), "open")
+	watch_signals(world)
+	await _interact_at(Vector2i(4, 4), Vector2i.UP)
+	assert_signal_emitted(world, "battle_requested", "something is living in the paper feed")
+	var config: Dictionary = get_signal_parameters(world, "battle_requested")[0]
+	assert_eq(config["foe"][0][0], "wormby")
+	assert_eq(int(config["foe"][0][1]), 4)
+	assert_true(config["wild"])
+	assert_eq(config["done_flag"], "printer_feed_cleared")
+	assert_eq(GameState.tickets["tkt_printer"], "open", "not fixed yet")
+	GameState.flags["printer_feed_cleared"] = true  # won or caught it
+	world._busy = false
+	world.player.input_enabled = true
+	await _interact_at(Vector2i(4, 4), Vector2i.UP)
+	await wait_until(func() -> bool: return GameState.tickets["tkt_printer"] == "resolved" and world.is_idle(), 5.0)
 	assert_true(_logged("6:00:00"))
 	assert_eq(GameState.tickets["tkt_printer"], "resolved")
 	assert_eq(GameState.bag.get("coffee", 0), 3)
+
+
+func test_the_patch_town_router_ticket_means_clearing_the_vent() -> void:
+	GameState.add_daemon(_daemon("pingo", 12))
+	GameState.certifications.append("desktop_support")
+	_open("help_desk_patch")
+	await wait_until(func() -> bool: return world.is_idle(), 5.0)
+	assert_eq(GameState.tickets.get("tkt_router"), "open", "opens with your first Certification")
+	watch_signals(world)
+	await _interact_at(Vector2i(11, 3), Vector2i.UP)
+	var config: Dictionary = get_signal_parameters(world, "battle_requested")[0]
+	assert_eq(config["foe"][0][0], "dustbunny")
+	assert_eq(int(config["foe"][0][1]), 10)
+	assert_eq(config["done_flag"], "router_vent_cleared")
+	GameState.flags["router_vent_cleared"] = true
+	world._busy = false
+	world.player.input_enabled = true
+	await _interact_at(Vector2i(11, 3), Vector2i.UP)
+	await wait_until(func() -> bool: return GameState.tickets["tkt_router"] == "resolved" and world.is_idle(), 5.0)
+	assert_eq(GameState.tickets["tkt_router"], "resolved")
+	assert_true(_logged("svc_backup"), "the odd login nobody recognizes")
+
+
+## A ticket's goal flags may only be set inside "if_ticket" for that same ticket, so the job can't be finished
+## before the ticket exists (that's how the printer and 3-2-1 tickets used to open and close in the same breath).
+func test_no_ticket_can_be_finished_before_it_opens() -> void:
+	for id: String in DataRegistry.tickets:
+		var goal: Dictionary = DataRegistry.tickets[id]["goal"]
+		var flags: Array = goal.get("all_flags", []) + ([goal["flag"]] if goal.has("flag") else [])
+		for dialogue_id: String in DataRegistry.dialogues:
+			for bad: String in _unguarded_sets(DataRegistry.dialogues[dialogue_id], flags, id, false):
+				fail_test("%s: '%s' sets %s outside if_ticket" % [id, dialogue_id, bad])
+	pass_test("checked")
+
+
+func _unguarded_sets(steps: Array, flags: Array, ticket: String, guarded: bool) -> Array:
+	var out := []
+	for step: Dictionary in steps:
+		if step.get("cmd", "") == "set_flag" and step["flag"] in flags and not guarded:
+			out.append(step["flag"])
+		var inside: bool = guarded or step.get("if_ticket", "") == ticket
+		for branch in ["yes", "no", "else", "cancel"]:
+			out.append_array(_unguarded_sets(step.get(branch, []), flags, ticket, guarded))
+		out.append_array(_unguarded_sets(step.get("then", []), flags, ticket, inside))
+		for option: Dictionary in step.get("options", []) if step.has("choose") else []:
+			out.append_array(_unguarded_sets(option.get("then", []), flags, ticket, guarded))
+	return out
 
 
 # --- Kudos -------------------------------------------------------------------

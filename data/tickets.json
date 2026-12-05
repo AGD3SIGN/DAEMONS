@@ -69,11 +69,15 @@
     "category": "side",
     "text": "There's a sticky note on the old server rack at the Help Desk that just says 3-2-1. Is it a password? A countdown? Should we be worried? Nobody here remembers.",
     "goal": {
-      "flag": "read_321_note"
+      "all_flags": [
+        "backup_copy_1",
+        "backup_copy_2",
+        "backup_copy_3"
+      ]
     },
-    "goal_text": "Check the sticky note on the old server at the Help Desk.",
-    "how": "The old rack is in the back corner of the Help Desk in Onboarding Town.",
-    "resolved": "Accounting: Thanks! We added '3-2-1' to office trivia night. Nobody knows the answer there either.",
+    "goal_text": "Find all three copies the 3-2-1 note is talking about.",
+    "how": "Start with the sticky note on the old server at the Onboarding Town Help Desk. Read the back.",
+    "resolved": "Accounting: 3 copies, 2 kinds of media, 1 off-site. So THAT'S what it means. It's been on a sticky note for six years.",
     "reward": {
       "credits": 150
     },
@@ -92,8 +96,8 @@
     "goal": {
       "flag": "fixed_mom_printer"
     },
-    "goal_text": "Fix Mom's printer at home.",
-    "how": "It's on the kitchen table. You know what to try first.",
+    "goal_text": "Get whatever is in Mom's printer out, then reboot it.",
+    "how": "It's on the kitchen table at home. Something is living in the paper feed, so you'll have to get it out first.",
     "resolved": "Mom: You're a lifesaver! While you're here, what's my email password again?",
     "reward": {
       "items": {
@@ -107,19 +111,43 @@
     }
   },
   {
+    "id": "tkt_router",
+    "number": 1020,
+    "title": "Router drops every 20 min",
+    "from": "Patch Town Help Desk",
+    "priority": "high",
+    "category": "side",
+    "text": "The Patch Town router reboots itself every 20 minutes. We tried rebooting it more. That did not help. Also the closet is weirdly warm.",
+    "goal": {
+      "flag": "fixed_patch_router"
+    },
+    "goal_text": "Find out why the Patch Town router keeps dropping, and fix it.",
+    "how": "The router sits on the server rack behind the counter at the Patch Town Help Desk. Check the vents.",
+    "resolved": "Patch Town Help Desk: Up for a whole hour! A personal record. Thanks!",
+    "reward": {
+      "credits": 300,
+      "items": {
+        "thumb_drive": 2
+      }
+    },
+    "opens_when": {
+      "certs": 1
+    }
+  },
+  {
     "id": "pyrewall_missing",
     "number": 443,
     "title": "Port 443 is unguarded",
     "from": "Harbor IT",
     "priority": "urgent",
     "category": "side",
-    "text": "Pyrewall was pulled off the Port 443 dock through a remote session. The beacon is dark and the dock gate is open. Please find out who has it.",
+    "text": "Pyrewall was pulled off the Port 443 dock through a remote session. The beacon is dark and the dock gate is open. Please find out how they got in.",
     "goal": {
-      "flag": "pyrewall_restored"
+      "flag": "traced_port443"
     },
-    "goal_text": "Get Pyrewall back online at Port 443.",
-    "how": "Whoever pulled it used the Hexforge. Fix the forge and Pyrewall comes home.",
-    "resolved": "Harbor IT: Beacon's back! We have a ticket open for the 'OUT OF OFFICE' tape. Low priority.",
+    "goal_text": "Check the empty Port 443 pier for clues.",
+    "how": "Port City, top right: walk to the end of the pier where Pyrewall used to stand.",
+    "resolved": "Harbor IT: An outside login, using Pyrewall's own certificate? Only the security office issues those. ...Huh.",
     "reward": {
       "credits": 2000
     },

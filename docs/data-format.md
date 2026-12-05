@@ -359,8 +359,14 @@ shown P1-P4), "category" ("onboarding", "side", ...), "text", "how" (optional ti
 condition; without it, dialogue `{"cmd": "open_ticket", "ticket": id}` opens the ticket)}`.
 `{"cmd": "skip_tickets", "category": "onboarding"}` closes a category's unresolved tickets as skipped and pays their rewards.
 An open ticket resolves (and pays) the next time the player is back in control after its goal is met.
+**Every ticket needs a real task (2026-12-05):** a goal flag may only be set inside
+`{"if_ticket": id, "then": [...], "else": [...]}` for that ticket (tests/test_tickets.gd checks), so the job can't be done
+before the ticket opens, and the job is something you do (go somewhere, win or catch in a battle), not a line of text or a
+yes/no. Before the ticket, the same sign or NPC says something else. For a fight, dialogue
+`{"cmd": "start_battle", "foe": [["wormby", 4]], "wild": true, "done_flag": "printer_feed_cleared"}` starts a wild battle
+(Keys work) and sets `done_flag` if you win or catch; talk to the thing again to finish the job.
 
-**Conditions** (tickets and Kudos; every key must hold): `{"flag": f}`, `{"any_flags": [f, ...]}`,
+**Conditions** (tickets and Kudos; every key must hold): `{"flag": f}`, `{"any_flags": [f, ...]}`, `{"all_flags": [f, ...]}`,
 `{"stat": s, "at_least": n}` (stats: battles_won, wild_wins, trainer_wins, caught, items_used, upgrades,
 tickets_resolved), `{"certs": n}`, `{"stack_size": n}`, `{"cmdb_caught": n}`.
 

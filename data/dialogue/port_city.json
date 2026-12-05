@@ -436,5 +436,16 @@
       "cmd": "set_flag",
       "flag": "pyrewall_seen"
     }
+  ],
+  "port443_trace": [
+    {
+      "text": "The end of the pier. Pyrewall's spot is empty, and the dock terminal is still on."
+    },
+    {
+      "text": "Last log line: CERTIFICATE 'PYREWALL' - SESSION FROM OUTSIDE THE VALLEY - ACCESS GRANTED."
+    },
+    {
+      "text": "Whoever took Pyrewall didn't break in. They logged in."
+    }
   ]
 }

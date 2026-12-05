@@ -509,5 +509,100 @@
         }
       ]
     }
+  ],
+  "patch_router": [
+    {
+      "if_flag": "fixed_patch_router",
+      "then": [
+        {
+          "text": "The router's lights blink a calm, steady green."
+        }
+      ],
+      "else": [
+        {
+          "if_ticket": "tkt_router",
+          "then": [
+            {
+              "if_flag": "router_vent_cleared",
+              "then": [
+                {
+                  "text": "The vent is clear and the closet is cooling down. You reboot the router once, properly."
+                },
+                {
+                  "cmd": "sfx",
+                  "id": "confirm"
+                },
+                {
+                  "text": "Uptime: 00:00:01. 00:00:02. It stays up."
+                },
+                {
+                  "text": "In the login history, between the techs' logins, one line nobody here recognizes: 'svc_backup', 3:00 AM."
+                },
+                {
+                  "cmd": "set_flag",
+                  "flag": "fixed_patch_router"
+                }
+              ],
+              "else": [
+                {
+                  "text": "The router is hot enough to keep coffee warm. Its fan is wheezing."
+                },
+                {
+                  "text": "Something fluffy is wedged in the vent. A DUSTBUNNY, and it isn't leaving quietly!"
+                },
+                {
+                  "cmd": "start_battle",
+                  "foe": [
+                    [
+                      "dustbunny",
+                      10
+                    ]
+                  ],
+                  "wild": true,
+                  "done_flag": "router_vent_cleared"
+                }
+              ]
+            }
+          ],
+          "else": [
+            {
+              "text": "A router on the rack. Its uptime counter says 00:19:48. ...00:19:49."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "backup_copy_offsite": [
+    {
+      "if_ticket": "tkt_321",
+      "then": [
+        {
+          "if_flag": "backup_copy_3",
+          "then": [
+            {
+              "text": "Networking manuals, and an empty spot where the off-site box was."
+            }
+          ],
+          "else": [
+            {
+              "text": "On the bottom shelf: a sealed box. OFF-SITE BACKUP 3 OF 3. DO NOT REUSE."
+            },
+            {
+              "text": "A different town from the other two. That's the off-site copy, and the last one."
+            },
+            {
+              "cmd": "set_flag",
+              "flag": "backup_copy_3"
+            }
+          ]
+        }
+      ],
+      "else": [
+        {
+          "text": "Networking manuals. One is just titled IT'S ALWAYS DNS."
+        }
+      ]
+    }
   ]
 }

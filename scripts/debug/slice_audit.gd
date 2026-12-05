@@ -280,6 +280,8 @@ func _scan_steps(steps: Array, where: String) -> void:
 			"give_cert":
 				_certs_given[step["cert"]] = true
 			"start_battle":
+				if step.has("done_flag"):
+					_flags_set[step["done_flag"]] = where
 				if step.has("trainer"):
 					_trainers_used[step["trainer"]] = true
 					_flags_set[BattleScene.trainer_flag(step["trainer"])] = where

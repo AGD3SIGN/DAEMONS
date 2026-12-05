@@ -7,6 +7,7 @@ extends RefCounted
 ## A condition is a dictionary; every key in it must hold:
 ##   {"flag": "read_321_note"}                         a story flag is set
 ##   {"any_flags": ["trainer_a", "trainer_b"]}         at least one of these flags is set
+##   {"all_flags": ["copy_1", "copy_2", "copy_3"]}     every one of these flags is set
 ##   {"stat": "caught", "at_least": 1}                 a play stat (STATS) has reached a number
 ##   {"certs": 1}                                       holding at least this many Certifications
 ##   {"stack_size": 6}                                  this many Forgelings in the Active Stack
@@ -18,7 +19,7 @@ extends RefCounted
 ## Play stats kept in GameState.counters as "stat_<name>" (count() adds to them).
 const STATS: PackedStringArray = ["battles_won", "wild_wins", "trainer_wins", "caught", "items_used", "upgrades",
 	"tickets_resolved"]
-const CONDITION_KEYS: PackedStringArray = ["flag", "any_flags", "stat", "at_least", "certs", "stack_size", "cmdb_caught"]
+const CONDITION_KEYS: PackedStringArray = ["flag", "any_flags", "all_flags", "stat", "at_least", "certs", "stack_size", "cmdb_caught"]
 const PRIORITIES: PackedStringArray = ["urgent", "high", "medium", "low"]  # shown as P1..P4
 
 
@@ -41,6 +42,10 @@ static func met(cond: Dictionary) -> bool:
 			any = any or bool(GameState.flags.get(flag, false))
 		if not any:
 			return false
+	if cond.has("all_flags"):
+		for flag: String in cond["all_flags"]:
+			if not GameState.flags.get(flag, false):
+				return false
 	if cond.has("stat") and stat(cond["stat"]) < int(cond.get("at_least", 1)):
 		return false
 	if cond.has("certs") and GameState.certifications.size() < int(cond["certs"]):

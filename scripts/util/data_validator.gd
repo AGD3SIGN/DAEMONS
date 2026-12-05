@@ -470,11 +470,11 @@ func _validate_steps(steps: Variant, where: String) -> void:
 			_err(sw, "each step must be an object")
 			continue
 		var kinds := 0
-		for key in ["text", "choice", "choose", "if_flag", "if_cert", "if_var", "cmd"]:
+		for key in ["text", "choice", "choose", "if_flag", "if_cert", "if_var", "if_ticket", "cmd"]:
 			if step.has(key):
 				kinds += 1
 		if kinds != 1:
-			_err(sw, "needs exactly one of text, choice, choose, if_flag, if_cert, if_var or cmd")
+			_err(sw, "needs exactly one of text, choice, choose, if_flag, if_cert, if_var, if_ticket or cmd")
 			continue
 		if step.has("text"):
 			_string(step, "text", sw)
@@ -505,9 +505,12 @@ func _validate_steps(steps: Variant, where: String) -> void:
 				_err(sw, "'value' must be a whole number")
 			_validate_steps(step.get("then", []), sw + " › then")
 			_validate_steps(step.get("else", []), sw + " › else")
-		elif step.has("if_flag") or step.has("if_cert"):
+		elif step.has("if_flag") or step.has("if_cert") or step.has("if_ticket"):
 			if step.has("if_flag"):
 				_string(step, "if_flag", sw)
+			elif step.has("if_ticket"):
+				if not tickets.has(step["if_ticket"]):
+					_err(sw, "unknown ticket '%s'" % str(step["if_ticket"]))
 			elif not certifications.has(step["if_cert"]):
 				_err(sw, "unknown certification '%s'" % str(step["if_cert"]))
 			_validate_steps(step.get("then", []), sw + " › then")
@@ -559,6 +562,10 @@ func _validate_command(step: Dictionary, where: String) -> void:
 					_err(where, "unknown trainer '%s'" % str(step["trainer"]))
 			elif step.has("foe"):
 				_validate_team(step["foe"], where + " › foe")
+				if step.has("wild") and typeof(step["wild"]) != TYPE_BOOL:
+					_err(where, "'wild' must be true or false")
+				if step.has("done_flag"):
+					_string(step, "done_flag", where)
 			else:
 				_err(where, "'start_battle' needs 'trainer' or 'foe'")
 			if step.has("ai"):
@@ -1185,8 +1192,9 @@ func _validate_condition(cond: Variant, where: String) -> void:
 			_err(where, "unknown condition '%s' (use: %s)" % [key, ", ".join(Progress.CONDITION_KEYS)])
 	if cond.has("flag"):
 		_string(cond, "flag", where)
-	if cond.has("any_flags") and (typeof(cond["any_flags"]) != TYPE_ARRAY or cond["any_flags"].is_empty()):
-		_err(where, "'any_flags' must be a list of flags")
+	for key in ["any_flags", "all_flags"]:
+		if cond.has(key) and (typeof(cond[key]) != TYPE_ARRAY or cond[key].is_empty()):
+			_err(where, "'%s' must be a list of flags" % key)
 	if cond.has("stat"):
 		_one_of(cond, "stat", where, Progress.STATS)
 		_int(cond, "at_least", where, 1, 99999)

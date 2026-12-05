@@ -639,6 +639,21 @@
           "flag": "read_321_note"
         }
       ]
+    },
+    {
+      "if_ticket": "tkt_321",
+      "then": [
+        {
+          "text": "You peel the note off. On the back, in neat block capitals: 3 COPIES. 2 KINDS OF MEDIA. 1 OFF-SITE."
+        },
+        {
+          "text": "Under that: COPY 1 - TAPE, BOOKSHELF. COPY 2 - FLOPPY, LEFT WITH A NEIGHBOR. COPY 3 - OFF-SITE, PATCH TOWN."
+        },
+        {
+          "text": "Those copies sound like your ticket."
+        }
+      ],
+      "else": []
     }
   ],
   "tape_label_1": [
@@ -664,6 +679,25 @@
           "flag": "found_tape_label_1"
         }
       ]
+    },
+    {
+      "if_ticket": "tkt_321",
+      "then": [
+        {
+          "if_flag": "backup_copy_1",
+          "then": [],
+          "else": [
+            {
+              "text": "Tucked in the box: a tape marked BACKUP 1 OF 3 - ON-SITE. That's the first copy."
+            },
+            {
+              "cmd": "set_flag",
+              "flag": "backup_copy_1"
+            }
+          ]
+        }
+      ],
+      "else": []
     }
   ],
   "mom_printer": [
@@ -676,31 +710,93 @@
       ],
       "else": [
         {
-          "text": "Mom's printer. The tray holds a neat stack of perfectly blank pages, one for every morning this month."
-        },
+          "if_ticket": "tkt_printer",
+          "then": [
+            {
+              "if_flag": "printer_feed_cleared",
+              "then": [
+                {
+                  "text": "The paper feed is clear. Time for the classic."
+                },
+                {
+                  "text": "You turn it off. You count to ten. You turn it back on."
+                },
+                {
+                  "cmd": "sfx",
+                  "id": "confirm"
+                },
+                {
+                  "text": "The print queue clears. One job was set to repeat every day at 6:00:00. Owner: SYSTEM. Weird, but it's gone now."
+                },
+                {
+                  "cmd": "set_flag",
+                  "flag": "fixed_mom_printer"
+                }
+              ],
+              "else": [
+                {
+                  "text": "Mom's printer. The tray holds a neat stack of blank pages, one for every morning this month."
+                },
+                {
+                  "text": "Something in the paper feed rattles. A WORMBY pokes its head out, chewing on page 31!"
+                },
+                {
+                  "cmd": "start_battle",
+                  "foe": [
+                    [
+                      "wormby",
+                      4
+                    ]
+                  ],
+                  "wild": true,
+                  "done_flag": "printer_feed_cleared"
+                }
+              ]
+            }
+          ],
+          "else": [
+            {
+              "text": "Mom's printer. It prints one blank page every morning at 6:00."
+            },
+            {
+              "text": "Mom says she'll put in a ticket with your Help Desk. She's very proud she knows what a ticket is."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "backup_copy_floppy": [
+    {
+      "if_ticket": "tkt_321",
+      "then": [
         {
-          "choice": "Turn it off and on again?",
-          "yes": [
+          "if_flag": "backup_copy_2",
+          "then": [
             {
-              "text": "You turn it off. You count to ten. You turn it back on."
+              "text": "Mom's bookshelf. The floppy is back on coaster duty."
+            }
+          ],
+          "else": [
+            {
+              "text": "Behind Mom's cookbooks: a floppy disk labeled BACKUP 2 OF 3 - TESTED FRIDAYS - W.T."
             },
             {
-              "cmd": "sfx",
-              "id": "confirm"
+              "text": "Mom's been using it as a coaster. The data's fine. Floppies are tougher than they look."
             },
             {
-              "text": "The print queue clears. One job was set to repeat every day at 6:00:00. Owner: SYSTEM. Weird, but it's gone now."
+              "text": "Tape is one kind of media. A floppy is the second. That's copy 2."
             },
             {
               "cmd": "set_flag",
-              "flag": "fixed_mom_printer"
-            }
-          ],
-          "no": [
-            {
-              "text": "You leave it alone. It hums at you."
+              "flag": "backup_copy_2"
             }
           ]
+        }
+      ],
+      "else": [
+        {
+          "text": "Mom's bookshelf. Cookbooks, a phone book from 2009 and a suspicious number of coasters."
         }
       ]
     }

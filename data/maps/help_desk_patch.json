@@ -80,7 +80,9 @@
         "shirt": "#80a040",
         "hair": "#c0a060"
       , "sprite": "courier"}
-    }
+    },
+    {"type": "sign", "x": 11, "y": 2, "dialogue": "patch_router"},
+    {"type": "sign", "x": 1, "y": 6, "dialogue": "backup_copy_offsite"}
   ],
   "music": "help_desk"
 }
