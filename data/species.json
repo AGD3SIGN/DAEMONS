@@ -1,5 +1,5 @@
 [
-  { "id": "pyrewall", "number": 0, "name": "Pyrewall", "demo": false, "types": ["security", "hardware"], "legendary": true, "corrupted": { "sprite_front": "assets/sprites/hexforged/corrupted/pyrewall_front.png", "name_prefix": "ERR::", "add_type": "Malware", "stat_mods": { "throughput": 1.10, "encryption": 0.90 } },
+  { "id": "pyrewall", "number": 0, "name": "Pyrewall", "demo": false, "types": ["security", "hardware"], "legendary": true, "corrupted": { "sprite_front": "assets/sprites/hexforged/corrupted/pyrewall_front.png", "name_prefix": "ERR::", "add_type": "Malware", "stat_mods": { "throughput": 1.15, "compute": 1.10, "hardening": 0.90, "encryption": 0.85 } },
     "base_stats": { "uptime": 95, "throughput": 90, "hardening": 100, "compute": 110, "encryption": 115, "bandwidth": 70 },
     "growth_rate": "slow", "catch_rate": 3, "base_exp": 270, "log_yield": { "encryption": 3 },
     "learnset": [
@@ -9,7 +9,7 @@
     ],
     "evolutions": [],
     "cmdb": { "category": "Golden Pheasant / Perimeter Firewall", "entry": "Legendary guardian of Port 443. Its wings are brick firewalls with the flames kept inside. Burns any packet without a valid certificate, and reboots with a fresh ruleset when its rules go stale." } },
-  { "id": "chipmunk", "number": 1, "name": "Chipmunk", "demo": true, "types": ["hardware"], "art": { "flip_back": true },
+  { "id": "chipmunk", "number": 1, "name": "Chipmunk", "demo": true, "types": ["hardware"], "corrupted": { "name_prefix": "ERR::", "add_type": "Malware", "stat_mods": { "throughput": 1.15, "compute": 1.10, "hardening": 0.90, "encryption": 0.85 } }, "art": { "flip_back": true },
     "base_stats": { "uptime": 44, "throughput": 58, "hardening": 48, "compute": 60, "encryption": 48, "bandwidth": 52 },
     "growth_rate": "medium_slow", "catch_rate": 45, "base_exp": 62, "log_yield": { "compute": 1 },
     "learnset": [
@@ -19,7 +19,7 @@
     ],
     "evolutions": [ { "to": "munkboard", "trigger": "level", "level": 16 } ],
     "cmdb": { "category": "Rodent / Thermal Unit", "entry": "Stores waste heat in its heatsink cheeks. Keeps a lap warm all winter. Do not pet after heavy use." } },
-  { "id": "munkboard", "number": 2, "name": "Munkboard", "demo": true, "types": ["hardware"], "art": { "flip_back": true },
+  { "id": "munkboard", "number": 2, "name": "Munkboard", "demo": true, "types": ["hardware"], "corrupted": { "name_prefix": "ERR::", "add_type": "Malware", "stat_mods": { "throughput": 1.15, "compute": 1.10, "hardening": 0.90, "encryption": 0.85 } }, "art": { "flip_back": true },
     "base_stats": { "uptime": 60, "throughput": 75, "hardening": 66, "compute": 78, "encryption": 60, "bandwidth": 66 },
     "growth_rate": "medium_slow", "catch_rate": 45, "base_exp": 142, "log_yield": { "compute": 1, "throughput": 1 },
     "learnset": [
@@ -29,7 +29,7 @@
     ],
     "evolutions": [ { "to": "mainmunk", "trigger": "level", "level": 34 } ],
     "cmdb": { "category": "Chipmunk / Logic Board", "entry": "Copper traces run down its back like stripes. Stuffs spare RAM in its cheeks for later." } },
-  { "id": "mainmunk", "number": 3, "name": "Mainmunk", "demo": true, "types": ["hardware"], "art": { "flip_back": true },
+  { "id": "mainmunk", "number": 3, "name": "Mainmunk", "demo": true, "types": ["hardware"], "corrupted": { "name_prefix": "ERR::", "add_type": "Malware", "stat_mods": { "throughput": 1.15, "compute": 1.10, "hardening": 0.90, "encryption": 0.85 } }, "art": { "flip_back": true },
     "base_stats": { "uptime": 80, "throughput": 98, "hardening": 90, "compute": 100, "encryption": 78, "bandwidth": 84 },
     "growth_rate": "medium_slow", "catch_rate": 45, "base_exp": 236, "log_yield": { "compute": 3 },
     "learnset": [
@@ -39,7 +39,7 @@
     ],
     "evolutions": [],
     "cmdb": { "category": "Chipmunk / Enterprise System", "entry": "The enterprise build of the Chipmunk line, the size of a server room. Has run payroll without a reboot since before anyone can remember." } },
-  { "id": "pingo", "number": 4, "name": "Pingo", "demo": true, "types": ["network"],
+  { "id": "pingo", "number": 4, "name": "Pingo", "demo": true, "types": ["network"], "corrupted": { "name_prefix": "ERR::", "add_type": "Malware", "stat_mods": { "throughput": 1.15, "compute": 1.10, "hardening": 0.90, "encryption": 0.85 } },
     "base_stats": { "uptime": 48, "throughput": 50, "hardening": 58, "compute": 52, "encryption": 56, "bandwidth": 46 },
     "growth_rate": "medium_slow", "catch_rate": 45, "base_exp": 63, "log_yield": { "hardening": 1 },
     "learnset": [
@@ -48,7 +48,7 @@
     ],
     "evolutions": [ { "to": "pengwan", "trigger": "level", "level": 16 } ],
     "cmdb": { "category": "Penguin / Echo Unit", "entry": "Calls out \"ping\" and waits for a reply. Gets anxious if nobody answers within 4 ms." } },
-  { "id": "pengwan", "number": 5, "name": "Pengwan", "demo": true, "types": ["network"],
+  { "id": "pengwan", "number": 5, "name": "Pengwan", "demo": true, "types": ["network"], "corrupted": { "name_prefix": "ERR::", "add_type": "Malware", "stat_mods": { "throughput": 1.15, "compute": 1.10, "hardening": 0.90, "encryption": 0.85 } },
     "base_stats": { "uptime": 62, "throughput": 66, "hardening": 76, "compute": 68, "encryption": 72, "bandwidth": 61 },
     "growth_rate": "medium_slow", "catch_rate": 45, "base_exp": 142, "log_yield": { "hardening": 1, "encryption": 1 },
     "learnset": [
@@ -58,7 +58,7 @@
     ],
     "evolutions": [ { "to": "emperoute", "trigger": "level", "level": 34 } ],
     "cmdb": { "category": "Penguin / Network Switch", "entry": "Waddles the halls keeping every port in line. Knows exactly which desk each cable goes to." } },
-  { "id": "emperoute", "number": 6, "name": "Gatewaddle", "demo": true, "types": ["network"],
+  { "id": "emperoute", "number": 6, "name": "Gatewaddle", "demo": true, "types": ["network"], "corrupted": { "name_prefix": "ERR::", "add_type": "Malware", "stat_mods": { "throughput": 1.15, "compute": 1.10, "hardening": 0.90, "encryption": 0.85 } },
     "base_stats": { "uptime": 82, "throughput": 86, "hardening": 100, "compute": 88, "encryption": 96, "bandwidth": 78 },
     "growth_rate": "medium_slow", "catch_rate": 45, "base_exp": 239, "log_yield": { "hardening": 3 },
     "learnset": [
@@ -68,7 +68,7 @@
     ],
     "evolutions": [],
     "cmdb": { "category": "Penguin / Internet Backbone", "entry": "Stands at the edge of the valley and carries everyone's traffic. A dropped packet is a personal insult." } },
-  { "id": "glowbit", "number": 7, "name": "Glowbit", "demo": true, "types": ["software"], "art": { "flip_back": true },
+  { "id": "glowbit", "number": 7, "name": "Glowbit", "demo": true, "types": ["software"], "corrupted": { "name_prefix": "ERR::", "add_type": "Malware", "stat_mods": { "throughput": 1.15, "compute": 1.10, "hardening": 0.90, "encryption": 0.85 } }, "art": { "flip_back": true },
     "base_stats": { "uptime": 45, "throughput": 48, "hardening": 46, "compute": 62, "encryption": 55, "bandwidth": 54 },
     "growth_rate": "medium_slow", "catch_rate": 45, "base_exp": 64, "log_yield": { "compute": 1 },
     "learnset": [
@@ -78,7 +78,7 @@
     ],
     "evolutions": [ { "to": "scriptfly", "trigger": "level", "level": 16 } ],
     "cmdb": { "category": "Firefly / Cursor", "entry": "Its tail blinks like a cursor waiting for input. Follows whoever types the fastest." } },
-  { "id": "scriptfly", "number": 8, "name": "Scriptfly", "demo": true, "types": ["software"], "art": { "flip_back": true },
+  { "id": "scriptfly", "number": 8, "name": "Scriptfly", "demo": true, "types": ["software"], "corrupted": { "name_prefix": "ERR::", "add_type": "Malware", "stat_mods": { "throughput": 1.15, "compute": 1.10, "hardening": 0.90, "encryption": 0.85 } }, "art": { "flip_back": true },
     "base_stats": { "uptime": 58, "throughput": 62, "hardening": 60, "compute": 82, "encryption": 72, "bandwidth": 71 },
     "growth_rate": "medium_slow", "catch_rate": 45, "base_exp": 142, "log_yield": { "compute": 2 },
     "learnset": [
@@ -88,7 +88,7 @@
     ],
     "evolutions": [ { "to": "compilume", "trigger": "level", "level": 34 } ],
     "cmdb": { "category": "Firefly / Script Runner", "entry": "Writes glowing code in the air as it flies. Mutters comments nobody will ever read." } },
-  { "id": "compilume", "number": 9, "name": "Compilume", "demo": true, "types": ["software"], "art": { "flip_back": true },
+  { "id": "compilume", "number": 9, "name": "Compilume", "demo": true, "types": ["software"], "corrupted": { "name_prefix": "ERR::", "add_type": "Malware", "stat_mods": { "throughput": 1.15, "compute": 1.10, "hardening": 0.90, "encryption": 0.85 } }, "art": { "flip_back": true },
     "base_stats": { "uptime": 78, "throughput": 82, "hardening": 80, "compute": 106, "encryption": 94, "bandwidth": 90 },
     "growth_rate": "medium_slow", "catch_rate": 45, "base_exp": 240, "log_yield": { "compute": 3 },
     "learnset": [
@@ -134,7 +134,7 @@
     ],
     "evolutions": [],
     "cmdb": { "category": "Pigeon / Botnet", "entry": "One pigeon, ten thousand followers. When it coos, every inbox in the valley fills at once." } },
-  { "id": "cablesnake", "number": 14, "name": "Cablesnake", "demo": true, "types": ["network"], "corrupted": { "sprite_front": "assets/sprites/hexforged/corrupted/cablesnake_front.png", "name_prefix": "ERR::", "add_type": "Malware", "stat_mods": { "throughput": 1.10, "encryption": 0.90 } },
+  { "id": "cablesnake", "number": 14, "name": "Cablesnake", "demo": true, "types": ["network"], "corrupted": { "sprite_front": "assets/sprites/hexforged/corrupted/cablesnake_front.png", "name_prefix": "ERR::", "add_type": "Malware", "stat_mods": { "throughput": 1.15, "compute": 1.10, "hardening": 0.90, "encryption": 0.85 } },
     "base_stats": { "uptime": 45, "throughput": 60, "hardening": 45, "compute": 40, "encryption": 45, "bandwidth": 65 },
     "growth_rate": "medium_slow", "catch_rate": 190, "base_exp": 58, "log_yield": { "bandwidth": 1 },
     "learnset": [
@@ -152,7 +152,7 @@
     ],
     "evolutions": [],
     "cmdb": { "category": "Viper / Patch Panel", "entry": "Coils around patch panels and decides which ports get to talk. Strikes at unlabeled cables." } },
-  { "id": "floppit", "number": 16, "name": "Floppit", "demo": true, "types": ["legacy"], "corrupted": { "sprite_front": "assets/sprites/hexforged/corrupted/floppit_front.png", "name_prefix": "ERR::", "add_type": "Malware", "stat_mods": { "throughput": 1.10, "encryption": 0.90 } },
+  { "id": "floppit", "number": 16, "name": "Floppit", "demo": true, "types": ["legacy"], "corrupted": { "sprite_front": "assets/sprites/hexforged/corrupted/floppit_front.png", "name_prefix": "ERR::", "add_type": "Malware", "stat_mods": { "throughput": 1.15, "compute": 1.10, "hardening": 0.90, "encryption": 0.85 } },
     "base_stats": { "uptime": 45, "throughput": 40, "hardening": 55, "compute": 45, "encryption": 55, "bandwidth": 60 },
     "growth_rate": "fluctuating", "catch_rate": 190, "base_exp": 60, "log_yield": { "encryption": 1 },
     "learnset": [
@@ -179,7 +179,7 @@
     ],
     "evolutions": [],
     "cmdb": { "category": "Hare / Optical Disc", "entry": "Its disc ears shimmer like a rainbow. Scratch them and it skips mid-sentence. Collectors pay a fortune." } },
-  { "id": "dustbunny", "number": 19, "name": "Dustbunny", "demo": true, "types": ["peripheral"], "corrupted": { "sprite_front": "assets/sprites/hexforged/corrupted/dustbunny_front.png", "name_prefix": "ERR::", "add_type": "Malware", "stat_mods": { "throughput": 1.10, "encryption": 0.90 } },
+  { "id": "dustbunny", "number": 19, "name": "Dustbunny", "demo": true, "types": ["peripheral"], "corrupted": { "sprite_front": "assets/sprites/hexforged/corrupted/dustbunny_front.png", "name_prefix": "ERR::", "add_type": "Malware", "stat_mods": { "throughput": 1.15, "compute": 1.10, "hardening": 0.90, "encryption": 0.85 } },
     "base_stats": { "uptime": 40, "throughput": 45, "hardening": 35, "compute": 30, "encryption": 35, "bandwidth": 70 },
     "growth_rate": "medium_fast", "catch_rate": 255, "base_exp": 50, "log_yield": { "bandwidth": 1 },
     "learnset": [
@@ -188,7 +188,7 @@
     ],
     "evolutions": [],
     "cmdb": { "category": "Rabbit / Lint Trap", "entry": "Collects behind desktop towers. Scrappy, sneezy, and impossible to get rid of." } },
-  { "id": "fanbat", "number": 20, "name": "Fanbat", "demo": true, "types": ["hardware", "power"], "corrupted": { "sprite_front": "assets/sprites/hexforged/corrupted/fanbat_front.png", "name_prefix": "ERR::", "add_type": "Malware", "stat_mods": { "throughput": 1.10, "encryption": 0.90 } },
+  { "id": "fanbat", "number": 20, "name": "Fanbat", "demo": true, "types": ["hardware", "power"], "corrupted": { "sprite_front": "assets/sprites/hexforged/corrupted/fanbat_front.png", "name_prefix": "ERR::", "add_type": "Malware", "stat_mods": { "throughput": 1.15, "compute": 1.10, "hardening": 0.90, "encryption": 0.85 } },
     "base_stats": { "uptime": 55, "throughput": 65, "hardening": 50, "compute": 60, "encryption": 50, "bandwidth": 95 },
     "growth_rate": "medium_fast", "catch_rate": 120, "base_exp": 110, "log_yield": { "bandwidth": 2 },
     "learnset": [
@@ -197,7 +197,7 @@
     ],
     "evolutions": [],
     "cmdb": { "category": "Bat / Case Fan", "entry": "Its wings are 120 mm case fans. Swarms hang from server room ceilings, humming at night." } },
-  { "id": "ramster", "number": 21, "name": "Ramster", "demo": true, "types": ["hardware"], "corrupted": { "sprite_front": "assets/sprites/hexforged/corrupted/ramster_front.png", "name_prefix": "ERR::", "add_type": "Malware", "stat_mods": { "throughput": 1.10, "encryption": 0.90 } },
+  { "id": "ramster", "number": 21, "name": "Ramster", "demo": true, "types": ["hardware"], "corrupted": { "sprite_front": "assets/sprites/hexforged/corrupted/ramster_front.png", "name_prefix": "ERR::", "add_type": "Malware", "stat_mods": { "throughput": 1.15, "compute": 1.10, "hardening": 0.90, "encryption": 0.85 } },
     "base_stats": { "uptime": 50, "throughput": 70, "hardening": 55, "compute": 40, "encryption": 45, "bandwidth": 75 },
     "growth_rate": "medium_fast", "catch_rate": 120, "base_exp": 92, "log_yield": { "bandwidth": 1 },
     "learnset": [
@@ -206,7 +206,7 @@
     ],
     "evolutions": [],
     "cmdb": { "category": "Hamster / Memory Module", "entry": "Runs on its wheel to keep its memory refreshed. Unplug it and it forgets everything, including you." } },
-  { "id": "servurtle", "number": 22, "name": "Servurtle", "demo": true, "types": ["hardware"], "corrupted": { "sprite_front": "assets/sprites/hexforged/corrupted/servurtle_front.png", "name_prefix": "ERR::", "add_type": "Malware", "stat_mods": { "throughput": 1.10, "encryption": 0.90 } },
+  { "id": "servurtle", "number": 22, "name": "Servurtle", "demo": true, "types": ["hardware"], "corrupted": { "sprite_front": "assets/sprites/hexforged/corrupted/servurtle_front.png", "name_prefix": "ERR::", "add_type": "Malware", "stat_mods": { "throughput": 1.15, "compute": 1.10, "hardening": 0.90, "encryption": 0.85 } },
     "base_stats": { "uptime": 72, "throughput": 60, "hardening": 92, "compute": 50, "encryption": 70, "bandwidth": 28 },
     "growth_rate": "slow", "catch_rate": 60, "base_exp": 130, "log_yield": { "hardening": 2 },
     "learnset": [
@@ -215,9 +215,9 @@
     ],
     "evolutions": [],
     "cmdb": { "category": "Turtle / Rack Server", "entry": "Carries a 2U server on its shell. Has not been rebooted since it was compiled, and nobody dares try." } },
-  {"id": "captchat", "art_pending": true, "number": 23, "name": "Captchat", "demo": true, "types": ["security"], "corrupted": {"name_prefix": "ERR::", "add_type": "Malware", "stat_mods": {"throughput": 1.1, "encryption": 0.9}}, "base_stats": {"uptime": 55, "throughput": 50, "hardening": 60, "compute": 55, "encryption": 70, "bandwidth": 75}, "growth_rate": "medium_fast", "catch_rate": 90, "base_exp": 110, "log_yield": {"encryption": 1}, "learnset": [{"level": 1, "move": "bump"}, {"level": 5, "move": "checkbox_swipe"}, {"level": 11, "move": "distorted_text"}, {"level": 17, "move": "prove_youre_human"}, {"level": 24, "move": "image_grid"}], "evolutions": [], "cmdb": {"category": "Cat / CAPTCHA Gate", "entry": "Sits on login pages and makes everyone prove they're human. It has failed its own test three times. It doesn't talk about it."}},
+  {"id": "captchat", "art_pending": true, "number": 23, "name": "Captchat", "demo": true, "types": ["security"], "corrupted": {"name_prefix": "ERR::", "add_type": "Malware", "stat_mods": {"throughput": 1.15, "compute": 1.10, "hardening": 0.90, "encryption": 0.85}}, "base_stats": {"uptime": 55, "throughput": 50, "hardening": 60, "compute": 55, "encryption": 70, "bandwidth": 75}, "growth_rate": "medium_fast", "catch_rate": 90, "base_exp": 110, "log_yield": {"encryption": 1}, "learnset": [{"level": 1, "move": "bump"}, {"level": 5, "move": "checkbox_swipe"}, {"level": 11, "move": "distorted_text"}, {"level": 17, "move": "prove_youre_human"}, {"level": 24, "move": "image_grid"}], "evolutions": [], "cmdb": {"category": "Cat / CAPTCHA Gate", "entry": "Sits on login pages and makes everyone prove they're human. It has failed its own test three times. It doesn't talk about it."}},
   {"id": "phishgill", "art_pending": true, "number": 24, "name": "Phishgill", "demo": true, "types": ["malware", "data"], "base_stats": {"uptime": 60, "throughput": 55, "hardening": 45, "compute": 70, "encryption": 50, "bandwidth": 60}, "growth_rate": "medium_fast", "catch_rate": 120, "base_exp": 105, "log_yield": {"compute": 1}, "learnset": [{"level": 1, "move": "bump"}, {"level": 4, "move": "lure_link"}, {"level": 9, "move": "fake_login"}, {"level": 15, "move": "credential_harvest"}, {"level": 22, "move": "spoofed_sender"}], "evolutions": [], "cmdb": {"category": "Anglerfish / Phishing Lure", "entry": "Dangles a glowing \"Your account has been locked!\" link in front of passing Forgelings. IT staff spot it a mile off. Everyone else clicks."}},
-  {"id": "cumulonimbyte", "art_pending": true, "number": 25, "name": "Cumulonimbyte", "demo": true, "types": ["cloud"], "corrupted": {"name_prefix": "ERR::", "add_type": "Malware", "stat_mods": {"throughput": 1.1, "encryption": 0.9}}, "base_stats": {"uptime": 75, "throughput": 40, "hardening": 55, "compute": 70, "encryption": 65, "bandwidth": 45}, "growth_rate": "medium_slow", "catch_rate": 75, "base_exp": 125, "log_yield": {"uptime": 1}, "learnset": [{"level": 1, "move": "bump"}, {"level": 5, "move": "data_drizzle"}, {"level": 10, "move": "fleece_fog"}, {"level": 16, "move": "static_wool"}, {"level": 23, "move": "downpour_sync"}], "evolutions": [], "cmdb": {"category": "Sheep / Storm Cloud", "entry": "A fluffy storm of wool that rains packets on anything below it. Its fleece holds petabytes of files. Nobody knows exactly where."}},
+  {"id": "cumulonimbyte", "art_pending": true, "number": 25, "name": "Cumulonimbyte", "demo": true, "types": ["cloud"], "corrupted": {"name_prefix": "ERR::", "add_type": "Malware", "stat_mods": {"throughput": 1.15, "compute": 1.10, "hardening": 0.90, "encryption": 0.85}}, "base_stats": {"uptime": 75, "throughput": 40, "hardening": 55, "compute": 70, "encryption": 65, "bandwidth": 45}, "growth_rate": "medium_slow", "catch_rate": 75, "base_exp": 125, "log_yield": {"uptime": 1}, "learnset": [{"level": 1, "move": "bump"}, {"level": 5, "move": "data_drizzle"}, {"level": 10, "move": "fleece_fog"}, {"level": 16, "move": "static_wool"}, {"level": 23, "move": "downpour_sync"}], "evolutions": [], "cmdb": {"category": "Sheep / Storm Cloud", "entry": "A fluffy storm of wool that rains packets on anything below it. Its fleece holds petabytes of files. Nobody knows exactly where."}},
   { "id": "clawptop", "number": 28, "name": "Clawptop", "demo": false, "types": ["hardware"],
     "base_stats": { "uptime": 50, "throughput": 60, "hardening": 65, "compute": 35, "encryption": 45, "bandwidth": 35 },
     "growth_rate": "medium_slow", "catch_rate": 120, "base_exp": 60, "log_yield": { "hardening": 1 },

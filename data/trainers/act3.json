@@ -7,13 +7,14 @@
         27
       ],
       [
-        "wormhole",
-        27
+        "munkboard",
+        27,
+        true
       ]
     ],
     "ai": "basic",
     "prize": 1080,
-    "intro": "Don't touch the rig! It's almost mined a whole coin! ...A tenth of a coin!",
+    "intro": "Don't touch the rig! It's almost mined a whole coin! ...A tenth of a coin! Also, meet my Munkboard. We found it in an e-waste bin and \"improved\" it.",
     "defeat": "My hashrate...",
     "after": "Fine. Unplug it. It cost us more than it made anyway.",
     "sprite": "phisher_pete",
@@ -27,13 +28,14 @@
         26
       ],
       [
-        "wormhole",
-        27
+        "scriptfly",
+        27,
+        true
       ]
     ],
     "ai": "basic",
     "prize": 1080,
-    "intro": "Hi! I'm from the power company. Please read me your account number.",
+    "intro": "Hi! I'm from the power company. Please read me your account number. My Scriptfly will take notes. It used to be a starter. Now it's an ERR::starter.",
     "defeat": "That's... not my power company.",
     "after": "Ransom pays in crypto. Mined right here. Ironic.",
     "sprite": "phisher_pete",
@@ -155,8 +157,9 @@
         31
       ],
       [
-        "wormhole",
-        31
+        "pengwan",
+        31,
+        true
       ],
       [
         "patchviper",
@@ -165,7 +168,7 @@
     ],
     "ai": "basic",
     "prize": 1300,
-    "intro": "Off-site backup? More like off-site... gone. Nobody gets past me.",
+    "intro": "Off-site backup? More like off-site... gone. Nobody gets past me. Not with a Pengwan running our build.",
     "defeat": "Somebody got past me.",
     "after": "Cron's up there. He never looks happy.",
     "sprite": "phisher_pete",

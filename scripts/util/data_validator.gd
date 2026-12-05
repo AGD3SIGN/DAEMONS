@@ -615,8 +615,10 @@ func _validate_team(team: Variant, where: String) -> void:
 		_err(where, "must be a list of 1 to 6 [species, level] pairs")
 		return
 	for entry: Variant in team:
-		if typeof(entry) != TYPE_ARRAY or entry.size() != 2 or not species.has(entry[0]) or not _is_int(entry[1]) or entry[1] < 1 or entry[1] > 100:
-			_err(where, "bad entry %s (want [species_id, level 1-100])" % JSON.stringify(entry))
+		if typeof(entry) != TYPE_ARRAY or not entry.size() in [2, 3] or not species.has(entry[0]) or not _is_int(entry[1]) or entry[1] < 1 or entry[1] > 100:
+			_err(where, "bad entry %s (want [species_id, level 1-100] or [species_id, level, true] for corrupted)" % JSON.stringify(entry))
+		elif entry.size() == 3 and (typeof(entry[2]) != TYPE_BOOL or (entry[2] and not species[entry[0]].has("corrupted"))):
+			_err(where, "%s: the third value is corrupted (true/false), and only species with a corrupted block can be" % JSON.stringify(entry))
 
 
 # --- certifications and trainers ---------------------------------------------
