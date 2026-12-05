@@ -4,6 +4,26 @@ Newest entries at the top. Each entry: what's done, decisions, what's next.
 
 ---
 
+## 2026-12-04 — New art: Spoofish (No. 091), Pyrewall battle / title / overworld
+
+Brandon dropped art in Cryptleech/, Pyrewall/ and Spoofish/. Renamed to the pipeline's names (approved):
+- Cryptleech's file was byte-identical to `cryptleech_gpt_v1.png` already in 05-Cryptleech: removed, sheet unchanged.
+- `00-Pyrewall/pyrewall_gpt_v1.png` (6x2) replaces the old pixel-map battle sheet (15 colors, back views face the foe).
+- `08-Singles/spoofish_gpt_v1.png`: **Spoofish**, No. 091, Malware/Mobile (Brandon's pick), cuttlefish spoofer.
+  Five new moves (Fake Badge, Caller ID, Lookalike, Color Shift, Zero-Day). Rare in the Abandoned Data Center
+  (21-23) and SecOps Fortress (31-33); replaces Spigeon on Zed's Data Center team, as the story outline says.
+- Pyrewall's two extra images, "used for what they're made for" (Brandon):
+  - `pyrewall_title.png` → the title hero, animated: `tools/art_import/import_legendary_art.py title` makes a
+    120x120 sprite (drawn at 2.5x) plus an animation map. Wing-window fires flicker, the padlock and tail keyholes
+    pulse, the eye blinks (painted with the lid color). Title sprites can be an image or the old pixel map.
+  - `pyrewall_overworld.png` (idle, idle, wings opening) → `import_legendary_art.py overworld`, 4 frames of 40x32.
+    New `legendary` map event: idles, spreads its wings when you press A, then a wild battle; caught or beaten
+    sets its flag and it's gone. Pyrewall waits at the end of the Port 443 pier, Lv70, once `postgame` is set
+    (the Act 7 epilogue placeholder sets it). Story outline: "Post-game, rebuilt at Port 443".
+Not done: ERR::PYREWALL at the forge (Act 5) needs the story written first. Suite 461/461.
+
+---
+
 ## 2026-12-04 — First Department: no grinding needed, still a fight
 
 Brandon: "The first department is still quite hard unless you grind." `tools/balance/run.gd` plays the real road
