@@ -139,10 +139,10 @@ Early hook: a Help Desk ticket mentions "the 3-2-1 rule" as an office in-joke no
 | Act | Areas | What the player learns |
 | --- | --- | --- |
 | 1. Onboarding | Onboarding Town → Route 1 → Patch Town **(Cert 1, Hardware)** | Plain IT problems and humor. Starter from the e-waste bin (Chipmunk, Pingo or Glowbit). First old tape label. The 3-2-1 in-joke. Phishers are petty scammers |
-| 2. Bad Signal | Route 2 → Wi-Fi Dead Zone → Port City **(Cert 2, Network)** | Creatures oddly aggressive ("it's just bad signal"). Weird Port 443 traffic. Kevin keeps showing up. **Demo ends here** with a glitched creature that flees |
+| 2. Bad Signal | Route 2 → Wi-Fi Dead Zone → Port City **(Cert 2, Network)** | Creatures oddly aggressive ("it's just bad signal"). Weird Port 443 traffic; Pyrewall seen on the pier (watch-only). Kevin keeps showing up. **Demo ends here** with a glitched creature that flees |
 | 3. Legacy | Route 3 → The Basement → DevOps Heights **(Cert 3, Software)** | Hexforge manual: creatures were built. Meet Restorephant. First fresh note. Commit history: `temp fix, will clean up later`, then an unknown account. A creature glitches mid-battle and flees |
 | 4. Outage | Route 4 → Power Plant **(Cert 4, Power)** | Rolling blackouts. **First real ERR:: Forgeling (halfway point).** Corruption gets a name. Kevin cleared |
-| 5. Breach | Abandoned Data Center → Cloud Summit → Data Dept **(Cert 5)** | The forge and corrupted ERR::PYREWALL. Sudofox's root key stolen. The vendor revealed as Ransom. Clondor's off-site copy |
+| 5. Breach | Abandoned Data Center → Cloud Summit → Data Dept **(Cert 5)** | The forge and corrupted ERR::PYREWALL (a story fight you can't catch; then a remote session pulls it through Port 443 with its own certificate). Sudofox's root key stolen. The vendor revealed as Ransom. Clondor's off-site copy |
 | 6. Incident Response | SecOps Fortress **(Cert 6)** → Mobile Dept **(Cert 7)** → AI Lab **(Cert 8)** | Corruption everywhere, towns encrypted. Fight back town by town; recovery-service quest chains open. SecOps gives the patch, but you need root |
 | 7. Restore | Final route → HQ Tower | C-Suite, insider unmasked, The Board, `[RANSOM_LEADER]`. Free Sudofox; the trio runs the restore ("The backups were tested. A miracle."); patch the forge; Pyrewall cleaned first; the valley returns to normal |
 
@@ -150,7 +150,7 @@ Ransom's malware lines stay in the world as normal species after the ending; the
 
 ### Post-game hook
 
-Someone is still sending code to the forge from outside the valley. Hallucinaut and Uptimus are the post-game legendaries; clean Pyrewall becomes catchable (timing TBD). This hook also leads into future regions.
+Someone is still sending code to the forge from outside the valley. Hallucinaut and Uptimus are the post-game legendaries. Clean Pyrewall becomes catchable right after the ending, back on the Port 443 pier (Lv 70); a Harbor IT ticket (#4430) points the way (decided 2026-12-05). This hook also leads into future regions.
 
 ## 5. World: Root Valley
 
@@ -246,8 +246,8 @@ Goal: fully playable for players with visual, hearing, motor and cognitive impai
 
 Commercial premium game; pricing waits on player feedback and an IP check.
 
-- **Model:** premium. Free demo first.
-- **Price:** `[TBD]` after demo feedback. The old plan's reference point was $15–20 on Steam, with mobile free-to-try plus a one-time unlock.
+- **Model:** premium. **The demo is free** (decided 2026-12-05).
+- **Price:** `[TBD]` for the full game, decided after demo feedback and more enhancements. The old plan's reference point was $15–20 on Steam, with mobile free-to-try plus a one-time unlock.
 - **Expansions:** a mix of free and paid (details later). New regions arrive as expansions.
 - **Launch blockers:** trademark search on "HEXFORGED" and an IP lawyer review before any paid release (not legal advice).
 
@@ -293,17 +293,17 @@ Trading / Sync, online features, Hard mode, secret upgrades, new regions, Steam 
 
 ## 13. Open Decisions
 
-- [ ] Final tagline (suggested: CATCH · CLEAN · RESTORE)
-- [ ] `[SYSADMIN_NAME]`
-- [ ] `[RANSOM_LEADER]` and `[VENDOR_NAME]`
-- [ ] Which C-Suite member is `[INSIDER]`
-- [ ] When clean Pyrewall becomes catchable
-- [ ] Whether Ransom trainers use corrupted starters
-- [ ] Level cap number per Cert
-- [ ] Optional side areas: names and contents per act
+- [ ] Final tagline (suggested: CATCH · CLEAN · RESTORE; kept for now, 2026-12-05)
+- [ ] `[SYSADMIN_NAME]` (proposals in docs/story-choices.md)
+- [ ] `[RANSOM_LEADER]` and `[VENDOR_NAME]` (proposals in docs/story-choices.md)
+- [ ] Which C-Suite member is `[INSIDER]` (options and a recommendation in docs/story-choices.md)
+- [x] When clean Pyrewall becomes catchable (2026-12-05: right after the ending at Port 443; ticket #4430 points there)
+- [x] Whether Ransom trainers use corrupted starters (2026-12-05: yes, after the Power Plant reveal; data/trainers/act3.json)
+- [x] Level cap number per Cert (2026-12-05: each cap is the next Department ace + 1 to 3; data/level_caps.json)
+- [ ] Optional side areas: names and contents per act (options to pick from in docs/side-areas.md)
 - [x] Which expansion creatures join the demo roster (2026-12-05: Pixelsier, Tieweaver, Spinode, Calfiber, Proxkit; demo = 30 Forgelings, see data/demo_roster.json)
-- [ ] Code/ID rename (`DMN-###` → `HXF-###`, class and file names)
-- [ ] Balancing: corrupted stat mods, encounter `corrupted_chance` per area
-- [ ] Price and free vs. paid expansion split
+- [ ] Code/ID rename: CMDB ids are `HXF-###` (done 2026-12-05); class and file names still say Daemon
+- [x] Balancing: corrupted stat mods, encounter `corrupted_chance` per area (2026-12-05: a trade, not a buff; chance follows the story)
+- [ ] Price and free vs. paid expansion split (the demo is free; the rest after feedback)
 - [ ] Trademark check on "HEXFORGED" (and "Forgeling") + IP review
-- [ ] **Update the story agent prompt** (`hexforged-master-prompt.md`): its Act 1 still has corrupted creatures in your first tickets and the old sysadmin-villain framing. It needs the new 7-act pacing, Option B villain and halfway reveal before Claude Code builds story content.
+- [x] **Update the story agent prompt**: rewritten as docs/story-agent-prompt.md (2026-12-05) with the 7-act pacing, Option B villain, halfway reveal and the Pyrewall arc.

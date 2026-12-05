@@ -83,6 +83,7 @@ res://
   tests/           test_*.gd (GUT, flat)
   docs/            gdd.md, design.md, phase-log.md, data-format.md, build.md, story-outline.md, story-demo-draft.md,
                    battle-scene-spec.md, whats-new-spec.md, slice-audit.md, gdd-gap-report.md, rename-leftovers.md,
+                   story-choices.md, side-areas.md, story-agent-prompt.md,
                    type-map.html (what beats what), art-prompts/
   art_src/         source art (ChatGPT sheets): forgelings/<NN-Line>/<id>_gpt_v<stage>[_rN].png|webp, characters/;
                    gdignored and excluded from exports, but committed to git
