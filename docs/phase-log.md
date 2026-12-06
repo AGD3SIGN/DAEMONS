@@ -4,6 +4,19 @@ Newest entries at the top. Each entry: what's done, decisions, what's next.
 
 ---
 
+## 2026-12-05 — Seamless grass and water for Port City and DevOps Heights
+
+Brandon painted fix sheets from the seamless prompts (`art_src/tiles/harbor_seamless.png`,
+`terraces_seamless.png`). `tools/tiles/build_tilesets.py` applies them after the main sheet:
+- `import_tile_sheet.make_seamless`: the generator's "seamless" squares still drift in shade (right columns came out
+  bluer), so each kind (grass + grass#1-3, water + water#1) gets one shared 14-color palette and its outer pixel ring
+  is evened to the base color where it's only shading.
+- `import_tile_sheet.reground`: props, signs, flowers and pipe tangles stood on the old painted grass. Green pixels
+  reachable from a tile's edge now take the new grass at the same spot (greys and outlines are left alone).
+- `nature.ground_beside_trunk`: tree cut-outs kept the ground beside the trunk, which showed as a paler square on
+  the new grass. That ground is dropped (also tidies the town and construction trees).
+- Test: where any two variants meet, the step across the join is no sharper than the texture inside them.
+
 ## 2026-12-05 — Separate trees, cables you sink into, detailed characters, battle fills wide screens
 
 Brandon, after the painted tiles went in: tile edges showed, forests should "look like the trees that are actually

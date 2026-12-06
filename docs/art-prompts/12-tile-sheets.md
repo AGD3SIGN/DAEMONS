@@ -17,6 +17,11 @@ only the look: no map, collision or encounter changes.
    16-pixel grid at half scale. Indoor wall TOPS stay script-drawn: the generator paints them like wall fronts.)
 4. If a tile has visible seams in game, ask for "the same tile, but seamless: its left edge must continue into its
    right edge and its top into its bottom", and re-import.
+5. Ground that still shows a grid (2026-12-05: Port City and DevOps Heights): paint a small fix sheet of just those
+   tiles, one row, and save it as `art_src/tiles/<theme>_seamless.png`. List its squares under `"seamless"` in
+   `tools/tiles/sheet_slots.json`. The build applies it after the main sheet, gives each kind of tile (grass,
+   water) one shared palette, evens out the outer pixel so copies join cleanly, and moves props, signs and flowers
+   from the old painted grass onto the new one.
 
 Image generators find exact grids hard. If the squares drift, ask: "Same sheet, but each tile exactly in its
 144x144 square at the listed positions, 16px magenta gaps." A slightly off grid still imports, since the

@@ -7,7 +7,9 @@ paints finer than 16x16, and squeezing to 16 smeared it; the game draws 32x32 ti
 
 Run from the repo root with any Python that has Pillow:
     python tools/art_import/import_tile_sheet.py art_src/tiles/cable_run.png [more.png ...]
-then `godot --headless --import`. tools/tiles/build_tilesets.py also applies every art_src/tiles/<theme>.png
+then `godot --headless --import`. A fix sheet, art_src/tiles/<theme>_seamless.png, repaints just the slots listed
+under "seamless" in sheet_slots.json (2026-12-05: seamless grass and water for harbor and terraces) and is applied
+after the theme's main sheet. tools/tiles/build_tilesets.py also applies every art_src/tiles/<theme>.png
 when it redraws a theme, so re-running it never loses painted tiles.
 """
 import json
@@ -84,9 +86,10 @@ def snap(im: Image.Image, box: tuple) -> Image.Image:
     return out
 
 
-def overlay(sheet: Image.Image, src_path: str, theme: str, layout: dict) -> int:
-    """Paste the painted tiles from src_path into `sheet` (the theme's 8x8 atlas). Returns how many were placed."""
-    slots = json.load(open(SLOTS))[theme]
+def overlay(sheet: Image.Image, src_path: str, theme: str, layout: dict, slots: list = None) -> int:
+    """Paste the painted tiles from src_path into `sheet` (the theme's 8x8 atlas). Returns how many were placed.
+    `slots` defaults to the theme's full sheet list; fix sheets (art_src/tiles/<theme>_seamless.png) pass their own."""
+    slots = slots or json.load(open(SLOTS))[theme]
     im = Image.open(src_path).convert("RGBA")
     grid = find_tiles(im)
     flat = [box for row in grid for box in row]
@@ -106,12 +109,85 @@ def overlay(sheet: Image.Image, src_path: str, theme: str, layout: dict) -> int:
     return placed
 
 
+def make_seamless(sheet: Image.Image, layout: dict, slots: list, colors: int = 14, ring: int = 1, tol: int = 30) -> None:
+    """The generator paints each square with its own slight shading drift, so its "seamless" tiles still show faint
+    lines where copies meet (2026-12-05: right columns came out bluer than left ones). For each kind of tile in
+    `slots` (grass with grass#1-3, water with water#1): reduce them to one shared palette, so the flat base is the
+    exact same color in every variant, then set the outer `ring` pixels to that base wherever they're only
+    base-like shading. Details (blades, ripples) are left alone."""
+    groups = {}
+    for slot in slots:
+        groups.setdefault(slot.split("#")[0], []).append(slot)
+    for group in groups.values():
+        strip = Image.new("RGB", (T * len(group), T))
+        for i, slot in enumerate(group):
+            cx, cy = layout[slot]
+            strip.paste(sheet.crop((cx * T, cy * T, cx * T + T, cy * T + T)).convert("RGB"), (T * i, 0))
+        q = strip.quantize(colors, method=Image.Quantize.MEDIANCUT).convert("RGB")
+        base = Counter(q.getdata()).most_common(1)[0][0]
+        px = q.load()
+        for i in range(len(group)):
+            for y in range(T):
+                for x in range(T):
+                    edge = x < ring or x >= T - ring or y < ring or y >= T - ring
+                    if edge and sum(abs(px[T * i + x, y][c] - base[c]) for c in range(3)) < tol:
+                        px[T * i + x, y] = base
+        for i, slot in enumerate(group):
+            cx, cy = layout[slot]
+            sheet.paste(q.crop((T * i, 0, T * i + T, T)).convert("RGBA"), (cx * T, cy * T))
+
+
+GROUND = ("grass", "water", "tree")  # slots that are ground themselves (trees are cut later by nature.py)
+
+
+def ground_colors(sheet: Image.Image, layout: dict) -> list:
+    """Every color in the theme's grass tiles (to the nearest 4)."""
+    cols = set()
+    for slot in ("grass", "grass#1", "grass#2", "grass#3"):
+        cx, cy = layout[slot]
+        for p in sheet.crop((cx * T, cy * T, cx * T + T, cy * T + T)).convert("RGB").getdata():
+            cols.add((p[0] // 4 * 4, p[1] // 4 * 4, p[2] // 4 * 4))
+    return list(cols)
+
+
+def reground(sheet: Image.Image, layout: dict, old: list, tol: int = 36) -> int:
+    """After the grass is repainted, props, signs and flowers still stand on the old painted grass. In every other
+    slot, the old grass reachable from the tile's edge (green, so not an outline, a pebble or metal) becomes the new grass
+    at the same spot. Returns how many tiles changed."""
+    green = lambda p: p[1] > p[0] + 12 and p[1] > p[2] + 12 and sum(p) > 150  # not pebbles, outlines or metal
+    old = [g for g in old if green(g)]
+    like = lambda p: green(p) and any(abs(p[0] - g[0]) + abs(p[1] - g[1]) + abs(p[2] - g[2]) < tol for g in old)
+    gx, gy = layout["grass"]
+    grass = sheet.crop((gx * T, gy * T, gx * T + T, gy * T + T)).load()
+    changed = 0
+    for slot, (cx, cy) in layout.items():
+        if slot.split("#")[0].split("@")[0] in GROUND:
+            continue
+        tile = sheet.crop((cx * T, cy * T, cx * T + T, cy * T + T))
+        px = tile.load()
+        seen = set()
+        stack = [(x, y) for x in range(T) for y in (0, T - 1)] + [(x, y) for y in range(T) for x in (0, T - 1)]
+        while stack:
+            x, y = stack.pop()
+            if (x, y) in seen or not (0 <= x < T and 0 <= y < T) or not like(px[x, y][:3]):
+                continue
+            seen.add((x, y))
+            stack += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
+        if len(seen) < T:  # a few stray pixels: not standing on grass
+            continue
+        for q in seen:
+            px[q] = grass[q]
+        sheet.paste(tile, (cx * T, cy * T))
+        changed += 1
+    return changed
+
+
 def main() -> None:
     sys.path.insert(0, "tools/tiles")
     import build_tilesets  # the atlas layout and the script-drawn tiles under the painted ones
 
     for path in sys.argv[1:]:
-        theme = os.path.splitext(os.path.basename(path))[0]
+        theme = os.path.splitext(os.path.basename(path))[0].removesuffix("_seamless")
         if theme not in json.load(open(SLOTS)):
             sys.exit(f"{path}: '{theme}' isn't a theme in {SLOTS}")
         build_tilesets.build(theme, build_tilesets.themes().get(theme, {}))  # applies art_src/tiles/<theme>.png

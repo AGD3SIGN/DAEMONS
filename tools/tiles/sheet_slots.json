@@ -416,5 +416,21 @@
   "prop_d",
   "decor_a",
   "decor_b"
- ]
+ ],
+ "seamless": {
+  "harbor": [
+   "grass",
+   "grass#1",
+   "grass#2",
+   "grass#3",
+   "water",
+   "water#1"
+  ],
+  "terraces": [
+   "grass",
+   "grass#1",
+   "grass#2",
+   "grass#3"
+  ]
+ }
 }

@@ -120,3 +120,27 @@ func test_standing_in_cables_hides_your_legs() -> void:
 	assert_lt(over.z_index, CharacterSprites.depth(3), "below someone in the row in front")
 	assert_ne(over.get_cell_source_id(Vector2i(3, 2)), -1, "the tangle has an over cell")
 	assert_eq(over.get_cell_source_id(Vector2i(10, 2)), -1, "grass doesn't")
+
+
+## 2026-12-05 (Brandon: "give me the seamless prompts for the grass and water tiles"): Port City and DevOps Heights
+## have repainted ground (art_src/tiles/<theme>_seamless.png). Where any two variants meet, the color step across
+## the join is no bigger than the steps inside the tiles, so no grid shows.
+func test_repainted_ground_has_no_visible_joins() -> void:
+	for spec: Array in [["harbor", "grass"], ["harbor", "water"], ["terraces", "grass"]]:
+		var img: Image = load(OverworldTiles.texture_path(spec[0])).get_image()
+		var t: Dictionary = DataRegistry.tiles[spec[1]]
+		var cells: Array = [t["atlas"]] + t.get("variants", [])
+		var a := OverworldTiles.ART_SIZE
+		var steps := {}
+		for c1: Array in cells:
+			for c2: Array in cells:
+				for y in a:
+					for x in a:  # x = a - 1 is the join between c1's right edge and c2's left edge
+						var p := img.get_pixel(int(c1[0]) * a + x, int(c1[1]) * a + y)
+						var q := img.get_pixel(int(c1[0]) * a + x + 1, int(c1[1]) * a + y) if x < a - 1 \
+								else img.get_pixel(int(c2[0]) * a, int(c2[1]) * a + y)
+						steps[x] = float(steps.get(x, 0.0)) + absf(p.r - q.r) + absf(p.g - q.g) + absf(p.b - q.b)
+		var inside := 0.0
+		for x in a - 1:
+			inside = maxf(inside, steps[x])
+		assert_lte(steps[a - 1], inside, "%s %s: the join is no sharper than the texture" % spec)

@@ -13,6 +13,7 @@ Run from the repo root with any Python that has Pillow:
     python tools/tiles/build_tilesets.py town       # just one
 then `godot --headless --import`. Maps pick a theme with "tileset" in data/maps/<id>.json.
 """
+import json
 import os
 import random
 import sys
@@ -1160,6 +1161,16 @@ def build(name: str, painters: dict) -> None:
         import import_tile_sheet
         n = import_tile_sheet.overlay(sheet, painted, name, LAYOUT)
         print("  %d painted tiles from %s" % (n, painted))
+    fix = "art_src/tiles/%s_seamless.png" % name  # repainted ground that tiles without seams
+    if os.path.exists(fix):
+        sys.path.insert(0, "tools/art_import")
+        import import_tile_sheet
+        slots = json.load(open(import_tile_sheet.SLOTS))["seamless"][name]
+        old = import_tile_sheet.ground_colors(sheet, LAYOUT)
+        n = import_tile_sheet.overlay(sheet, fix, name, LAYOUT, slots)
+        import_tile_sheet.make_seamless(sheet, LAYOUT, slots)
+        print("  %d tiles moved onto the new grass" % import_tile_sheet.reground(sheet, LAYOUT, old))
+        print("  %d seamless tiles from %s" % (n, fix))
     import nature  # separate trees for forests, seamless cable tangles and their "over" cells (row 7)
     nature.forest(sheet, name, LAYOUT)
     nature.cables(sheet, name, LAYOUT)

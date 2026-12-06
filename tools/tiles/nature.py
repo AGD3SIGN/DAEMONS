@@ -93,10 +93,36 @@ def cut_tree(edge: Image.Image, pal: list) -> Image.Image:
         outside.add(q)
         stack += [(q[0] + 1, q[1]), (q[0] - 1, q[1]), (q[0], q[1] + 1), (q[0], q[1] - 1)]
     best = {(x, y) for x in range(A) for y in range(A)} - outside
+    best -= ground_beside_trunk(px, best, dark)
     out = Image.new("RGBA", (A, A), (0, 0, 0, 0))
     for x, y in best:
         out.putpixel((x, y), px[x, y][:3] + (255,))
     return out
+
+
+def ground_beside_trunk(px, tree: set, dark) -> set:
+    """The row fill also catches the ground on either side of the trunk. Below the crown's widest row, flood in
+    from the tile's sides and bottom through pixels colored like the tile's own ground (its lower border), so the
+    tree sits on whatever grass is drawn under it (2026-12-05: on the repainted seamless grass the old ground showed
+    as a paler square)."""
+    if not tree:
+        return set()
+    rows = {}
+    for x, y in tree:
+        rows.setdefault(y, []).append(x)
+    y_w = max(rows, key=lambda y: (max(rows[y]) - min(rows[y]), -y))
+    border = [(0, y) for y in range(A // 2, A)] + [(A - 1, y) for y in range(A // 2, A)] + [(x, A - 1) for x in range(A)]
+    ground = [px[q][:3] for q in border if not dark(px[q])]
+    near = lambda p: not dark(p) and any(dist(p, g) < 30 for g in ground)
+    seen, stack = set(), [q for q in border if q[1] > y_w]
+    while stack:
+        q = stack.pop()
+        x, y = q
+        if q in seen or not (0 <= x < A and y_w < y < A) or not near(px[q]):
+            continue
+        seen.add(q)
+        stack += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
+    return seen
 
 
 def crown_hull(solid: set) -> set:
