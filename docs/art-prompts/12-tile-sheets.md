@@ -524,7 +524,7 @@ ROW 3:
 ROW 4:
   1. DECOR (walkable): a coil of blue cable on the floor.
   2. DECOR (walkable): a dropped screwdriver.
-  3. TERMINAL: the Swag Store kiosk, a small standing computer seen from the front-top, screen lit.
+  3. TERMINAL: the Swag Store kiosk, a small standing computer seen from the front-top, screen lit. (Hand-painted 2026-12-06 by tools/tiles/paint_kiosk.py; a new sheet can replace it.)
   4. EMPTY
   5. EMPTY
   6. EMPTY
