@@ -489,7 +489,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				activate(hit)
 			else:
 				select(hit)
-		get_viewport().set_input_as_handled()
+		_handled()
 		return
 	if event is InputEventMouseMotion:
 		var hover := item_at(event.position)
@@ -501,7 +501,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if hit >= 0:
 			select(hit)
 			activate(hit)
-		get_viewport().set_input_as_handled()
+		_handled()
 		return
 	if event is InputEventJoypadMotion and (event.axis == JOY_AXIS_LEFT_X or event.axis == JOY_AXIS_LEFT_Y):
 		if absf(event.axis_value) < 0.3:
@@ -520,7 +520,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		activate(selected)
 	else:
 		return
-	get_viewport().set_input_as_handled()
+	_handled()
+
+
+## Marks the input used. Activating an item can leave the title (New Game, Continue), and then there's no viewport.
+func _handled() -> void:
+	if is_inside_tree():
+		get_viewport().set_input_as_handled()
 
 
 static func _is_press(event: InputEvent) -> bool:
