@@ -1,8 +1,10 @@
 extends SceneTree
 ## Turns an AI-generated overworld character sheet into the game's walking sheet:
 ## assets/sprites/characters/<id>.png, 3 frames (stand, step A, step B) x 4 rows (down, up, left, right)
-## of 24x28, standing on the bottom of each frame (centered on its 16x16 tile, 4 px wider each side and 12 px taller).
-## Characters are sized to fit 20x28 (FIT); the 2 spare px each side hold props like fishing rods, since each
+## of 48x56, standing on the bottom of each frame. 2026-12-05: twice the old 24x28, drawn at half scale on the 16-pixel
+## tile (like the 32x32 overworld tiles), so characters keep the detail of the painted maps. On the map a frame is
+## 24x28: centered on its 16x16 tile, 4 px wider each side and 12 px taller.
+## Characters are sized to fit 40x56 (FIT); the 4 spare px each side hold props like fishing rods, since each
 ## frame is centered on the body rather than the drawing (see _body_x).
 ##
 ##   godot --headless -s tools/art_import/import_character.gd -- <source image> <id>
@@ -26,9 +28,9 @@ extends SceneTree
 const ImportSheet := preload("res://tools/art_import/import_sheet.gd")
 const OUT_DIR := "res://assets/sprites/characters/"
 const SRC_DIR := "res://art_src/characters/"
-const FRAME := Vector2i(24, 28)
+const FRAME := Vector2i(48, 56)
 ## The size a character is scaled to fit (its biggest pose); FRAME adds room around it for props.
-const FIT := Vector2i(20, 28)
+const FIT := Vector2i(40, 56)
 ## Battle intro figure (<id>_battle.png): front + back, side by side.
 const BATTLE_FRAME := Vector2i(48, 72)
 const COLS := 3
