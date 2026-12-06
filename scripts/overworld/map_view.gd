@@ -14,6 +14,8 @@ var layer: TileMapLayer
 var overs: Array = []
 ## Separate trees for themes whose "tree" is a real tree (OverworldTiles.tree_texture).
 var forest: Node2D
+## Shading for depth: roofs, eaves, building shadows, shores, the edges of cable tangles (DepthView).
+var depth: DepthView
 ## Cells taken by NPCs and other solid events (Phase 4b fills this in).
 var occupied: Dictionary = {}
 
@@ -24,7 +26,7 @@ func load_map(id: String) -> bool:
 	map_data = DataRegistry.get_map(id)
 	if map_data.is_empty():
 		return false
-	for old in [layer, forest] + overs:
+	for old in [layer, forest, depth] + overs:
 		if old != null:
 			old.queue_free()
 	overs = []
@@ -39,6 +41,17 @@ func load_map(id: String) -> bool:
 	size_cells = Vector2i(String(rows[0]).length(), rows.size())
 	var tree_tex := OverworldTiles.tree_texture(theme)
 	var over_rows := {}   # row -> {cell: atlas coords}
+	var names: Array = []
+	for y in rows.size():
+		var name_row: Array = []
+		for ch in String(rows[y]):
+			name_row.append(String(legend[ch]))
+		names.append(name_row)
+	var atlas: Texture2D = (layer.tile_set.get_source(OverworldTiles.SOURCE_ID) as TileSetAtlasSource).texture
+	depth = DepthView.new()
+	depth.name = "Depth"
+	depth.scale = layer.scale
+	depth.setup(names, atlas, OverworldTiles.coords_at("grass", Vector2i(0, 0)))
 	for y in rows.size():
 		var row := String(rows[y])
 		for x in row.length():
@@ -64,6 +77,14 @@ func load_map(id: String) -> bool:
 			o.set_cell(cell, OverworldTiles.SOURCE_ID, over_rows[y][cell])
 		add_child(o)
 		overs.append(o)
+		var edges := DepthView.new()  # the grass over the pile's edges stays in front of the cables
+		edges.name = "Edges%d" % y
+		edges.scale = layer.scale
+		edges.z_index = o.z_index
+		edges.set_rects(depth.edges_for_row(y), atlas)
+		add_child(edges)
+		overs.append(edges)
+	add_child(depth)
 	forest = null
 	if tree_tex != null:
 		forest = ForestView.new()

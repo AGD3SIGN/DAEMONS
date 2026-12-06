@@ -4,6 +4,25 @@ Newest entries at the top. Each entry: what's done, decisions, what's next.
 
 ---
 
+## 2026-12-05 — Depth: houses, water, docks and cable piles
+
+Brandon: "Everything needs to have depth and looks blended in with the environment", and "the 'tall cables' tiles
+still look messy".
+- `scripts/overworld/depth_view.gd` (DepthView, made by MapView): shading from tile names, light from the top left.
+  Roofs get a ridge, an outline, slope shading and an eave that shades the wall below; walls get shaded ends; the
+  ground gets the building's shadow to the right and below. Water gets a bank face and shadow on its top shore,
+  outlines and a foam line elsewhere, and rounded grass corners (square against docks and paths). Cable tangles get
+  ragged grass over their edges, copied from the grass tile, plus a pile shadow; the lower part of those edges is
+  repeated above characters (`Edges<row>`, same z as `Over<row>`).
+- Forest trees cast an oval shadow (ForestView).
+- `nature.draw_tangle`: 12 thick cables that meander in four directions over a shadowed floor; cables lower in the
+  pile are darker.
+- `nature.docks`: Port City's plank variants are the base tile and its mirror, so boards line up.
+- `nature.roofs`: painted outline/eave rows at a roof tile's top and bottom are replaced, so tall roofs don't band.
+- Every painted sheet's grass and water get the seamless cleanup (shared palette, evened outer pixel), and props,
+  decor, signs, flowers, fences and tangles move onto the evened grass (allow-listed: plants and ledges reach the
+  tile edge).
+
 ## 2026-12-05 — Seamless grass and water for Port City and DevOps Heights
 
 Brandon painted fix sheets from the seamless prompts (`art_src/tiles/harbor_seamless.png`,

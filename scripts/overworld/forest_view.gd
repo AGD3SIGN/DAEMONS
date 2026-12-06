@@ -21,5 +21,10 @@ func tree_count() -> int:
 func _draw() -> void:
 	var art := float(OverworldTiles.ART_SIZE)
 	var size := Vector2.ONE * OverworldTiles.TILE_SIZE
+	var shadow := Color(0.03, 0.05, 0.12, 0.22)
+	for s in _spots:  # each tree's shadow on the ground, an oval a little right of the trunk (light from the top left)
+		for row: Vector3 in [Vector3(5.5, 13.5, 7.0), Vector3(4.0, 14.0, 10.0), Vector3(3.5, 14.5, 11.5), \
+				Vector3(4.0, 15.0, 10.5), Vector3(5.5, 15.5, 7.5)]:
+			draw_rect(Rect2(s.x + row.x, s.y + row.y, row.z, 0.5), shadow)
 	for s in _spots:
 		draw_texture_rect_region(_tex, Rect2(Vector2(s.x, s.y), size), Rect2(s.z * art, 0, art, art))

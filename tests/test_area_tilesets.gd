@@ -144,3 +144,39 @@ func test_repainted_ground_has_no_visible_joins() -> void:
 		for x in a - 1:
 			inside = maxf(inside, steps[x])
 		assert_lte(steps[a - 1], inside, "%s %s: the join is no sharper than the texture" % spec)
+
+
+## 2026-12-05 (Brandon: "Everything needs to have depth and looks blended in with the environment"): DepthView
+## shades houses, shores and cable tangles from tile names alone.
+func test_houses_shores_and_tangles_have_depth() -> void:
+	var view := MapView.new()
+	add_child_autofree(view)
+	view.load_map("onboarding_town")
+	var d := view.depth
+	assert_not_null(d)
+	assert_gt(d.shading_at(Vector2i(5, 5)), 0, "the roof's corner has a ridge and outline")
+	assert_gt(d.shading_at(Vector2i(6, 7)), 0, "the wall under the eave is shaded")
+	assert_gt(d.shading_at(Vector2i(10, 7)), 0, "the building throws a shadow to its right")
+	assert_gt(d.shading_at(Vector2i(6, 8)), 0, "and below it")
+	assert_gt(d.shading_at(Vector2i(5, 16)), 0, "the pond's top shore has a bank and its shadow")
+	assert_eq(d.shading_at(Vector2i(10, 12)), 0, "open path is left alone")
+	assert_gt(d.shading_at(Vector2i(2, 2)), 0, "grass grows over the tangle's corner")
+	assert_true(view.has_node("Edges2"), "and stays in front of the cables when someone stands in them")
+
+
+## The painted rows at a roof tile's top and bottom (outline, eave) are gone, so tall roofs don't show bands.
+func test_roofs_stack_without_bands() -> void:
+	for theme in ["harbor", "terraces", "town"]:
+		var img: Image = load(OverworldTiles.texture_path(theme)).get_image()
+		var at: Array = DataRegistry.tiles["roof_blue"]["atlas"]
+		var a := OverworldTiles.ART_SIZE
+		var lum := func(y: int) -> float:
+			var s := 0.0
+			for x in a:
+				s += img.get_pixel(int(at[0]) * a + x, int(at[1]) * a + y).get_luminance()
+			return s / a
+		var mid := 0.0
+		for y in range(8, 24):
+			mid += lum.call(y) / 16.0
+		assert_gt(lum.call(a - 1), mid * 0.8, "%s: no dark eave painted into the bottom row" % theme)
+		assert_gt(lum.call(0), mid * 0.8, "%s: no dark outline painted into the top row" % theme)

@@ -397,3 +397,7 @@ Starting a goal sets flag `goal_<id>`, finishing it `goal_<id>_done`.
 
 ## kudos.json (achievements, GDD §6)
 A list of `{"id", "name", "text", "goal" (condition)}`. Unlocked Kudos show on the phone's KUDOS app.
+
+Depth (2026-12-05): MapView adds a DepthView that shades roofs (roof_red, roof_blue), walls (wall, window, door),
+water shores and cable_tangle edges, and the ground around them, using only tile names. A new tile that should get
+this needs its name added to DepthView's lists.
