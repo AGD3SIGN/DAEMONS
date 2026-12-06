@@ -4,40 +4,56 @@ extends Node2D
 ## (2026-12-05, Brandon: "Everything needs to have depth and looks blended in with the environment").
 ## Light comes from the top left. Works in art pixels (a cell is OverworldTiles.ART_SIZE across; MapView scales this
 ## node like the tile layer) and only from tile names, so every theme gets it:
-## - houses: a ridge and outline on the roof, slope shading, an eave that shades the top of the wall, shaded wall
-##   ends and a shadow on the ground to the right of and below the building.
+## - houses, closer to the handheld games' (2026-12-05, Brandon: "take a look at the houses"): the wall carries on
+##   up through the lower half of the roof's bottom row (copied from the wall tile), so walls are 1.5 tiles tall
+##   with no map changes; the roof overhangs the walls by 3 pixels with a fascia along its eave, a ridge, an outline
+##   and slope shading; walls get shaded ends and a stone foundation; doors a step; the ground the building's
+##   shadow to the right and below. Buildings draw in a second pass so overhangs sit over the ground shading.
+## - paths: grass grows a little ragged over their edges (not docks).
 ## - water: a bank face and its shadow along the top shore, outlines and a foam line on the other shores, and
 ##   rounded corners so ponds aren't hard rectangles.
-## - cable tangles: grass growing ragged over the pile's edges (copied from the grass tile, so it matches) and the
+## - cable tangles (indoor themes; outdoors the hot zone is tall grass, tools/tiles/nature.py): grass growing ragged
+##   over the pile's edges (copied from the grass tile, so it matches) and the
 ##   pile's shadow on the grass below it. The tangle's "over" cells are drawn above characters, so MapView also
 ##   adds a copy of each row's lower edges (`edges_for_row`) above them.
 
 const ROOFS := ["roof_red", "roof_blue"]
 const WALLS := ["wall", "window", "door"]
 const HARD := ["path", "wall", "window", "door", "floor"]   # square shores (docks, quays): no rounded grass corner
+## Themes drawn outdoors, where the hot zone is tall grass (keep in step with OUTDOOR in tools/tiles/nature.py).
+const OUTDOOR := ["town", "harbor", "terraces", "construction", "cloud", "security", "turbine_hall", "dead_zone"]
+const PLANK_PATHS := ["harbor"]   # paths that are docks: no grass over their edges
+const SOFT := ["grass", "flowers", "decor_a", "decor_b", "prop_a", "prop_b", "prop_c", "prop_d", "sign"]
+const STONE := Color(0.76, 0.73, 0.66)
 const A := OverworldTiles.ART_SIZE
 const SHADE := Color(0.03, 0.05, 0.12)
 const LINE := Color(0.06, 0.06, 0.1, 0.6)
 const BANK := Color(0.33, 0.24, 0.15)
 const BANK_TOP := Color(0.45, 0.34, 0.2)
 
-## In draw order: [Rect2 (art pixels), Color] for shading, [Rect2, Rect2 (atlas region)] for grass from the tile set.
+## In draw order: [Rect2 (art pixels), Color] for shading, [Rect2, Rect2 (atlas region)] for art from the tile set
+## ([Rect2, Rect2, "tangle"] for grass over a cable tangle's edge).
 var rects: Array = []
 var _names: Array = []   # rows of tile names
 var _size := Vector2i.ZERO
 var _grass := Color(0.4, 0.62, 0.28)
 var _tex: Texture2D
 var _grass_cell := Vector2i.ZERO
+var _cells: Dictionary = {}   # tile name -> its atlas cell
+var _theme := ""
 
 
-## names: rows of tile names. tex: the tile set's atlas; grass_cell: the grass tile's atlas cell.
-func setup(names: Array, tex: Texture2D, grass_cell: Vector2i) -> void:
+## names: rows of tile names. tex: the tile set's atlas; cells: atlas cell per tile name (grass, wall and the roofs
+## at least). theme: the tile set's theme.
+func setup(names: Array, tex: Texture2D, cells: Dictionary, theme: String = "") -> void:
 	_names = names
 	_size = Vector2i(names[0].size(), names.size()) if names.size() > 0 else Vector2i.ZERO
 	_tex = tex
-	_grass_cell = grass_cell
+	_cells = cells
+	_theme = theme
+	_grass_cell = cells.get("grass", Vector2i.ZERO)
 	if tex != null:
-		_grass = _main_color(tex.get_image(), grass_cell)
+		_grass = _main_color(tex.get_image(), _grass_cell)
 	rects = []
 	for y in _size.y:
 		for x in _size.x:
@@ -45,14 +61,20 @@ func setup(names: Array, tex: Texture2D, grass_cell: Vector2i) -> void:
 			var n := _name(c)
 			if n == "water":
 				_water(c)
-			elif n in ROOFS:
-				_roof(c)
-			elif n in WALLS:
-				_wall(c)
 			elif n == "cable_tangle":
-				_tangle(c)
-			else:
+				if not theme in OUTDOOR:
+					_tangle(c)
+			elif n == "path":
+				_path(c)
+			if not _is_building(c):
 				_ground(c)
+	for y in _size.y:  # buildings last, so their overhangs cover the ground's shading
+		for x in _size.x:
+			var c := Vector2i(x, y)
+			if _name(c) in ROOFS:
+				_roof(c)
+			elif _name(c) in WALLS:
+				_wall(c)
 	queue_redraw()
 
 
@@ -197,57 +219,122 @@ func _lip(c: Vector2i, i: int) -> int:
 	return 2 + int(round(3.5 * (0.5 + 0.5 * sin(t * 0.21)) + 2.0 * (0.5 + 0.5 * sin(t * 0.57 + 1.7))))
 
 
-func _grass_strip(c: Vector2i, x: int, y: int, w: int, h: int, g: Vector2) -> void:
-	rects.append([Rect2(c.x * A + x, c.y * A + y, w, h), Rect2(g.x + x, g.y + y, w, h)])
+func _grass_strip(c: Vector2i, x: int, y: int, w: int, h: int, g: Vector2, tag := "tangle") -> void:
+	var r := [Rect2(c.x * A + x, c.y * A + y, w, h), Rect2(g.x + x, g.y + y, w, h)]
+	if tag != "":
+		r.append(tag)
+	rects.append(r)
+
+
+## Grass a little ragged over a path's edges (1-4 pixels), with a soft shadow line where it meets the path.
+func _path(c: Vector2i) -> void:
+	if _theme in PLANK_PATHS:
+		return
+	var g := Vector2(_grass_cell * A)
+	var soft := func(d: Vector2i) -> bool:
+		return _name(c + d) in SOFT
+	for i in A:
+		var h := 1 + (_lip(c, i) - 2) / 2
+		if soft.call(Vector2i.UP):
+			_grass_strip(c, i, 0, 1, h, g, "")
+			_add(c, i, h, 1, 1, _shade(0.2))
+		if soft.call(Vector2i.DOWN):
+			_add(c, i, A - h - 1, 1, 1, _shade(0.2))
+			_grass_strip(c, i, A - h, 1, h, g, "")
+		if soft.call(Vector2i.LEFT):
+			_grass_strip(c, 0, i, h, 1, g, "")
+			_add(c, h, i, 1, 1, _shade(0.2))
+		if soft.call(Vector2i.RIGHT):
+			_add(c, A - h - 1, i, 1, 1, _shade(0.2))
+			_grass_strip(c, A - h, i, h, 1, g, "")
+
+
+func _art(c: Vector2i, dest: Rect2, tile_name: String, src: Rect2) -> void:
+	var at: Vector2i = _cells.get(tile_name, Vector2i(-1, -1))
+	if at.x < 0:
+		return
+	rects.append([Rect2(Vector2(c * A) + dest.position, dest.size), Rect2(Vector2(at * A) + src.position, src.size)])
 
 
 func _roof(c: Vector2i) -> void:
+	var n := _name(c)
 	var top := c.y
 	while _name(Vector2i(c.x, top - 1)) in ROOFS:
 		top -= 1
 	var bottom := c.y
 	while _name(Vector2i(c.x, bottom + 1)) in ROOFS:
 		bottom += 1
-	var height := float((bottom - top + 1) * A)
-	for band in range(0, A, 4):  # lit near the ridge, darker toward the eave, in 4-pixel steps
+	var over_wall := _name(Vector2i(c.x, bottom + 1)) in WALLS
+	var eave := A / 2 if c.y == bottom and over_wall else A   # where this cell's roof ends
+	var height := float((bottom - top) * A + (A / 2 if over_wall else A))
+	var open_l := not _is_building(c + Vector2i.LEFT)
+	var open_r := not _is_building(c + Vector2i.RIGHT)
+	for band in range(0, eave, 4):  # lit near the ridge, darker toward the eave, in 4-pixel steps
 		var t := ((c.y - top) * A + band + 2) / height
-		var col := Color(1, 1, 1, 0.14 * (1.0 - t * 2.0)) if t < 0.5 else _shade(0.22 * (t * 2.0 - 1.0))
+		var col := Color(1, 1, 1, 0.14 * (1.0 - t * 2.0)) if t < 0.5 else _shade(0.24 * (t * 2.0 - 1.0))
 		_add(c, 0, band, A, 4, col)
+	if eave < A:  # the wall carries on up under the eave
+		_art(c, Rect2(0, eave, A, A - eave), "wall", Rect2(0, eave, A, A - eave))
+		_add(c, 0, eave, A, 4, _shade(0.4))
+		_add(c, 0, eave + 4, A, 3, _shade(0.16))
+		if open_l:
+			_add(c, 0, eave, 2, A - eave, LINE)
+			_add(c, 2, eave, 2, A - eave, _shade(0.1))
+		if open_r:
+			_add(c, A - 6, eave, 4, A - eave, _shade(0.22))
+			_add(c, A - 2, eave, 2, A - eave, LINE)
+	# The roof overhangs the walls by 3 pixels each side.
+	var ov := 3
+	if open_l:
+		_art(c, Rect2(-ov, 0, ov, eave), n, Rect2(0, 0, ov, eave))
+		_add(c, -ov, 0, ov, eave, Color(1, 1, 1, 0.1))
+		_add(c, -ov - 1, 0, 1, eave, LINE)
+	if open_r:
+		_art(c, Rect2(A, 0, ov, eave), n, Rect2(A - ov, 0, ov, eave))
+		_add(c, A, 0, ov, eave, _shade(0.2))
+		_add(c, A + ov, 0, 1, eave, LINE)
+	var x0 := -ov - 1 if open_l else 0
+	var x1 := A + ov + 1 if open_r else A
 	if not _name(c + Vector2i.UP) in ROOFS:  # ridge cap
-		_add(c, 0, 0, A, 2, LINE)
-		_add(c, 0, 2, A, 2, Color(1, 1, 1, 0.25))
-	if not _name(c + Vector2i.LEFT) in ROOFS:
-		_add(c, 0, 0, 2, A, LINE)
-		_add(c, 2, 0, 2, A, Color(1, 1, 1, 0.12))
-	if not _name(c + Vector2i.RIGHT) in ROOFS:
-		_add(c, A - 6, 0, 4, A, _shade(0.18))
-		_add(c, A - 2, 0, 2, A, LINE)
-	if not _name(c + Vector2i.DOWN) in ROOFS:  # the eave: a fascia board with a lit lower edge
-		_add(c, 0, A - 5, A, 4, LINE)
-		_add(c, 0, A - 1, A, 1, Color(1, 1, 1, 0.2))
+		_add(c, x0, 0, x1 - x0, 2, LINE)
+		_add(c, x0 + 1, 2, x1 - x0 - 2, 2, Color(1, 1, 1, 0.25))
+	if eave < A or not _name(c + Vector2i.DOWN) in ROOFS:  # the eave: a fascia board with a lit lower edge
+		_add(c, x0, eave - 4, x1 - x0, 3, LINE)
+		_add(c, x0, eave - 1, x1 - x0, 1, Color(1, 1, 1, 0.22))
 
 
 func _wall(c: Vector2i) -> void:
-	if _name(c + Vector2i.UP) in ROOFS:  # under the eave
-		_add(c, 0, 0, A, 5, _shade(0.38))
-		_add(c, 0, 5, A, 3, _shade(0.16))
+	if _name(c + Vector2i.UP) in ROOFS:  # the wall carries on from above: cover the tile's painted top edge
+		_art(c, Rect2(0, 0, A, 4), "wall", Rect2(0, 20, A, 4))
+		if not _is_building(c + Vector2i.LEFT):
+			_add(c, 2, 0, 2, 4, _shade(0.1))
+		if not _is_building(c + Vector2i.RIGHT):
+			_add(c, A - 6, 0, 4, 4, _shade(0.22))
 	if not _is_building(c + Vector2i.LEFT):
 		_add(c, 0, 0, 2, A, LINE)
 		_add(c, 2, 0, 2, A, _shade(0.1))
 	if not _is_building(c + Vector2i.RIGHT):
 		_add(c, A - 6, 0, 4, A, _shade(0.22))
 		_add(c, A - 2, 0, 2, A, LINE)
-	if not _is_building(c + Vector2i.DOWN) and _name(c) != "door":
-		_add(c, 0, A - 3, A, 3, _shade(0.22))
+	if not _is_building(c + Vector2i.DOWN) and _name(c) != "door":  # stone foundation
+		_add(c, 0, A - 5, A, 1, Color(1, 1, 1, 0.18))
+		_add(c, 0, A - 4, A, 4, Color(STONE.darkened(0.25), 0.9))
+		for x in range(0, A, 8):
+			_add(c, x + (4 if c.x % 2 else 0), A - 4, 1, 4, _shade(0.35))
+		_add(c, 0, A - 1, A, 1, LINE)
 
 
 func _ground(c: Vector2i) -> void:
 	var n := _name(c)
 	if n == "" or n == "tree":
 		return
-	if _name(c + Vector2i.UP) == "cable_tangle":  # the pile stands a little proud of the grass
+	if _name(c + Vector2i.UP) == "cable_tangle" and not _theme in OUTDOOR:  # the pile stands proud of the grass
 		_add(c, 0, 0, A, 3, _shade(0.28))
 		_add(c, 0, 3, A, 3, _shade(0.12))
+	if _name(c + Vector2i.UP) == "door":  # a stone step
+		_add(c, 5, 0, 22, 3, STONE)
+		_add(c, 5, 0, 22, 1, Color(1, 1, 1, 0.3))
+		_add(c, 5, 3, 22, 1, _shade(0.4))
 	var above := _is_building(c + Vector2i.UP)
 	var left := _is_building(c + Vector2i.LEFT)
 	if above:  # shadow below the building, starting a little right of its left wall

@@ -51,7 +51,10 @@ func load_map(id: String) -> bool:
 	depth = DepthView.new()
 	depth.name = "Depth"
 	depth.scale = layer.scale
-	depth.setup(names, atlas, OverworldTiles.coords_at("grass", Vector2i(0, 0)))
+	var cells := {}
+	for tile_name in ["grass", "wall", "roof_red", "roof_blue"]:
+		cells[tile_name] = OverworldTiles.coords_at(tile_name, Vector2i(0, 0))
+	depth.setup(names, atlas, cells, theme)
 	for y in rows.size():
 		var row := String(rows[y])
 		for x in row.length():

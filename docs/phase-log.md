@@ -4,6 +4,22 @@ Newest entries at the top. Each entry: what's done, decisions, what's next.
 
 ---
 
+## 2026-12-05 — Handheld proportions: smaller characters, tall grass outside, GBA-style houses
+
+Brandon compared the game with the handheld games: "My character looks like a giant", "keep the IT related equipment
+inside the buildings and then on the outside, have like the 'tall grass'", "take a look at the houses".
+- Characters: 32x40 walking frames (were 48x56) drawn at half scale, 16x20 on the map: one tile wide, 4 px taller.
+  `import_character.gd` FRAME/FIT changed, all 33 sheets re-imported and polished to 16 colors.
+- Outdoors (`nature.outdoors`, themes town, harbor, terraces, construction, cloud, security, turbine_hall,
+  dead_zone): the hot zone (still tile `cable_tangle`, behavior hot_zone) is tall grass, tufts in staggered rows
+  with dark gaps, tinted from each area's grass, with blades drawn in front of someone standing in it. Props are a
+  bush, a boulder, a stump and a flowering bush; walkable decor is pebbles and mushrooms. Route 1 (an indoor
+  service corridor) and indoor themes keep cables and IT gear. GDD hot-zone lines updated; outdoor dialogue says
+  tall grass.
+- Houses (DepthView): the wall carries on up through the lower half of the roof's bottom row, so walls are 1.5
+  tiles tall without map changes; the roof overhangs 3 px with a full-width fascia; walls have a stone foundation;
+  doors a step. Paths get a ragged grass edge (not docks).
+
 ## 2026-12-05 — Depth: houses, water, docks and cable piles
 
 Brandon: "Everything needs to have depth and looks blended in with the environment", and "the 'tall cables' tiles

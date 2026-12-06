@@ -159,9 +159,37 @@ func test_houses_shores_and_tangles_have_depth() -> void:
 	assert_gt(d.shading_at(Vector2i(10, 7)), 0, "the building throws a shadow to its right")
 	assert_gt(d.shading_at(Vector2i(6, 8)), 0, "and below it")
 	assert_gt(d.shading_at(Vector2i(5, 16)), 0, "the pond's top shore has a bank and its shadow")
-	assert_eq(d.shading_at(Vector2i(10, 12)), 0, "open path is left alone")
-	assert_gt(d.shading_at(Vector2i(2, 2)), 0, "grass grows over the tangle's corner")
-	assert_true(view.has_node("Edges2"), "and stays in front of the cables when someone stands in them")
+	assert_eq(d.shading_at(Vector2i(14, 12)), 0, "path with path all around is left alone")
+	var route := MapView.new()
+	add_child_autofree(route)
+	route.load_map("route_1")  # indoors (a service corridor): its hot zones are still cable tangles
+	var tangle := Vector2i(-1, -1)
+	for y in route.size_cells.y:
+		for x in route.size_cells.x:
+			if tangle.x < 0 and route.tile_info(Vector2i(x, y))["name"] == "cable_tangle" \
+					and route.tile_info(Vector2i(x, y - 1))["name"] != "cable_tangle":
+				tangle = Vector2i(x, y)
+	assert_gt(route.depth.shading_at(tangle), 0, "grass grows over the top of a tangle")
+	assert_true(route.has_node("Edges%d" % tangle.y), "and stays in front of the cables when someone stands in them")
+
+
+## 2026-12-05 (Brandon: "keep the IT related equipment inside the buildings and then on the outside, have like the
+## 'tall grass'"): outdoor hot zones are tall grass, and outdoor props are nature, drawn by tools/tiles/nature.py.
+func test_outdoors_is_tall_grass_and_nature() -> void:
+	var view := MapView.new()
+	add_child_autofree(view)
+	view.load_map("onboarding_town")
+	assert_eq(view.tile_info(Vector2i(3, 2))["behavior"], "hot_zone", "still where wild Forgelings are")
+	assert_eq(view.depth.shading_at(Vector2i(2, 2)), 0, "tall grass keeps its own edge")
+	var over: TileMapLayer = view.get_node("Over2")
+	assert_ne(over.get_cell_source_id(Vector2i(3, 2)), -1, "blades in front of someone standing in it")
+	var nature_src := FileAccess.get_file_as_string("res://tools/tiles/nature.py")
+	for theme: String in DepthView.OUTDOOR:
+		assert_true(nature_src.contains('"%s"' % theme), "%s is outdoors in nature.py too" % theme)
+	var img: Image = load(OverworldTiles.texture_path("town")).get_image()
+	var at: Array = DataRegistry.tiles["prop_a"]["atlas"]
+	var c := img.get_pixel(int(at[0]) * 32 + 16, int(at[1]) * 32 + 16)
+	assert_gt(c.g, maxf(c.r, c.b), "the town's first prop is a green bush, not IT gear")
 
 
 ## The painted rows at a roof tile's top and bottom (outline, eave) are gone, so tall roofs don't show bands.
