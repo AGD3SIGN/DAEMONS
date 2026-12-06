@@ -147,6 +147,19 @@
         "hair": "#e0c060",
         "sprite": "jogger_jo"
       }
+    },
+    {
+      "type": "npc",
+      "id": "phisher_rhett",
+      "x": 12,
+      "y": 4,
+      "facing": "left",
+      "dialogue": "route_1_phisher",
+      "look": {
+        "shirt": "#505860",
+        "hair": "#202020",
+        "sprite": "phisher_pete"
+      }
     }
   ],
   "music": "route"

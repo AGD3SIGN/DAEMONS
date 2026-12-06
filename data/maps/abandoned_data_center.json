@@ -158,21 +158,21 @@
       "type": "trigger",
       "x": 2,
       "y": 4,
-      "dialogue": "cron_takes_sudofox",
+      "dialogue": "ransom_takes_sudofox",
       "once_flag": "sudofox_taken",
       "requires_flag": "trainer_zed_dc"
     },
     {
       "type": "npc",
-      "id": "cron",
+      "id": "vance",
       "x": 14,
       "y": 2,
       "facing": "down",
       "hidden": true,
-      "dialogue": "cron_gone",
+      "dialogue": "vance_gone",
       "look": {
-        "shirt": "#2a3a58",
-        "hair": "#d0d0d0"
+        "shirt": "#1c2030",
+        "hair": "#5a4028"
       }
     },
     {

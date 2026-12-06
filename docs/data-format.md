@@ -166,6 +166,8 @@ upgraded forms are very_rare and at or above their upgrade level. Level is rando
 | open_shop | `{"cmd": "open_shop", "stock": ["coffee", "thumb_drive"]}` (items need a price) |
 | open_rack | `{"cmd": "open_rack"}` (Server Rack storage) |
 | phone | `{"cmd": "phone", "kind": "text", "from": "Marge", "lines": ["Hi {player}."]}` or `"kind": "email"` with a `"subject"`. Buzzes, shows each line, and keeps it on the phone's MESSAGES list (GameState.messages) |
+| include | `{"cmd": "include", "dialogue": "hx_a1_cert1"}` plays another dialogue's steps in place. The hx_ story scenes are written once and included by the built scene that plays them (tests/test_story_wiring.gd lists the ones still waiting) |
+| start_battle extras | `"uncatchable": true` (no Keys) and `"foe_flees_after": 2` (the foe leaves after that many turns) for scripted wild fights |
 
 ## trainers/<file>.json
 Object of `trainer id → trainer`. Ids are unique across files.

@@ -245,6 +245,15 @@
       "y": 26,
       "item": "overclock_chip",
       "flag": "hidden_devops_chip"
+    },
+    {
+      "type": "trigger",
+      "x": 3,
+      "y": 17,
+      "w": 7,
+      "h": 1,
+      "dialogue": "devops_glitch",
+      "once_flag": "glitch_flee_seen"
     }
   ]
 }

@@ -222,6 +222,29 @@
       "y": 26,
       "item": "hardware_token",
       "flag": "hidden_plant_token"
+    },
+    {
+      "type": "trigger",
+      "x": 3,
+      "y": 19,
+      "w": 8,
+      "h": 1,
+      "dialogue": "power_plant_first_err",
+      "once_flag": "first_err_seen",
+      "requires_flag": "corruption_revealed"
+    },
+    {
+      "type": "npc",
+      "id": "kevin_plant",
+      "x": 14,
+      "y": 12,
+      "facing": "down",
+      "dialogue": "hx_a4_kevin_cleared",
+      "look": {
+        "shirt": "#40a0e0",
+        "hair": "#e0b040",
+        "sprite": "kevin"
+      }
     }
   ]
 }

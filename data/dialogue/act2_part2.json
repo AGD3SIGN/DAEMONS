@@ -20,6 +20,10 @@
     {
       "speaker": "Archivist",
       "text": "The on-site backup. It never forgets. It's guarded this library since before the cloud was a thing."
+    },
+    {
+      "cmd": "include",
+      "dialogue": "hx_a3_restorephant"
     }
   ],
   "archivist": [
@@ -249,8 +253,27 @@
       "if_cert": "software",
       "then": [
         {
-          "speaker": "Devi",
-          "text": "Ship it, {player}. After the data center, head east: the Power Plant needs you. Facilities will let you through."
+          "if_flag": "cert_talk_devi",
+          "then": [
+            {
+              "speaker": "Devi",
+              "text": "Ship it, {player}. After the data center, head east: the Power Plant needs you. Facilities will let you through."
+            }
+          ],
+          "else": [
+            {
+              "cmd": "include",
+              "dialogue": "hx_a3_cert3"
+            },
+            {
+              "cmd": "set_flag",
+              "flag": "cert_talk_devi"
+            },
+            {
+              "speaker": "Devi",
+              "text": "Ship it, {player}. After the data center, head east: the Power Plant needs you. Facilities will let you through."
+            }
+          ]
         }
       ],
       "else": [
@@ -269,67 +292,29 @@
       "text": "Cold air pours from the vents. Somewhere above, a fan screams, then stops."
     }
   ],
-  "cron_takes_sudofox": [
+  "ransom_takes_sudofox": [
+    {
+      "cmd": "include",
+      "dialogue": "hx_a5_sudofox_stolen"
+    },
     {
       "cmd": "show_npc",
-      "npc": "cron",
+      "npc": "vance",
       "facing": "down"
     },
     {
-      "text": "Among the dead racks stands a tired-looking man in an old Root Valley IT lanyard. He's holding a Quarantine Key that glows an angry red."
-    },
-    {
-      "speaker": "???",
-      "text": "You must be the new hire. Marge always did like the stubborn ones."
-    },
-    {
-      "speaker": "Cron",
-      "text": "Call me Cron. I ran this whole building. Every job, every backup, every night at 2 AM, on schedule."
-    },
-    {
-      "speaker": "Cron",
-      "text": "Then the Board \"moved everything to the cloud\" and called me redundant. Nobody tested that migration. Nobody tests anything."
-    },
-    {
-      "speaker": "Cron",
-      "text": "So I'm going to prove it. Without the root key, nobody can restore a single file. And the root key is right... here."
-    },
-    {
-      "text": "Inside the red key, a small fox with keys for a tail paces in circles. SUDOFOX."
-    },
-    {
-      "speaker": "Cron",
-      "text": "When it's all gone, they'll find out what \"no backups\" means. Then they can buy the key back from me."
+      "cmd": "include",
+      "dialogue": "hx_a5_vendor_reveal"
     },
     {
       "cmd": "hide_npc",
-      "npc": "cron"
+      "npc": "vance"
     },
     {
-      "text": "Cron is gone. A second later, every screen in the data center flashes red."
+      "text": "Every screen in the data center flashes red at once."
     },
     {
-      "text": "BZZT. Your phone. \"-R: ALL HELP DESKS IN ROOT VALLEY HAVE BEEN QUARANTINED.\""
-    },
-    {
-      "text": "BZZT. A call. It's Marge."
-    },
-    {
-      "speaker": "Marge",
-      "text": "{player}, I saw the email. I know who it is. I know Cron."
-    },
-    {
-      "speaker": "Marge",
-      "text": "Keep going. Get your certs. I've got an idea, but it needs Friday."
-    },
-    {
-      "cmd": "set_flag",
-      "flag": "sudofox_taken"
-    }
-  ],
-  "cron_gone": [
-    {
-      "text": "Nothing but a warm spot on the floor and the smell of burnt thermal paste."
+      "text": "BZZT. Your phone. '-R: ALL HELP DESKS IN ROOT VALLEY HAVE BEEN QUARANTINED. RECOVERY AVAILABLE: SKYVAULT PREMIUM.'"
     }
   ],
   "crac_a": [
@@ -957,6 +942,56 @@
           ]
         }
       ]
+    }
+  ],
+  "devops_staging_server": [
+    {
+      "if_flag": "read_fresh_note",
+      "then": [
+        {
+          "text": "The staging server. The last commit from W.Tapper still reads 'temp fix, will clean up later.' Everything after it: svc_backup."
+        }
+      ],
+      "else": [
+        {
+          "cmd": "include",
+          "dialogue": "hx_a3_commit_history"
+        },
+        {
+          "cmd": "include",
+          "dialogue": "hx_a3_first_fresh_note"
+        },
+        {
+          "cmd": "set_flag",
+          "flag": "read_fresh_note"
+        },
+        {
+          "text": "The staging server. The last commit from W.Tapper still reads 'temp fix, will clean up later.' Everything after it: svc_backup."
+        }
+      ]
+    }
+  ],
+  "devops_glitch": [
+    {
+      "cmd": "include",
+      "dialogue": "hx_a3_glitch_flees"
+    },
+    {
+      "cmd": "start_battle",
+      "foe": [
+        [
+          "hashling",
+          19
+        ]
+      ],
+      "wild": true,
+      "uncatchable": true,
+      "foe_flees_after": 2
+    }
+  ],
+  "vance_gone": [
+    {
+      "text": "Nothing here but the smell of expensive cologne and a SkyVault brochure. 'Relax. It's handled.'"
     }
   ]
 }

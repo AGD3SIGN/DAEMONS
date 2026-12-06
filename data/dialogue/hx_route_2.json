@@ -1,15 +1,15 @@
 {
   "hx_a2_aggressive": [
     {
-      "text": "A wild Forgeling lunges at you before you've even stepped into the cable tangle."
+      "text": "Something in the cable tangle hisses at you before you've even stepped off the path."
     },
     {
       "text": "Did it charge you too? They've been like that all week. Snappy. Twitchy.",
-      "speaker": "Route 2 Worker"
+      "speaker": "Lineworker"
     },
     {
       "text": "It's just bad signal, I reckon. Bad signal makes anyone grumpy. Look at me after a dropped call.",
-      "speaker": "Route 2 Worker"
+      "speaker": "Lineworker"
     }
   ]
 }

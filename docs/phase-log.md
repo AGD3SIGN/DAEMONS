@@ -4,6 +4,20 @@ Newest entries at the top. Each entry: what's done, decisions, what's next.
 
 ---
 
+## 2026-12-05 — hx_ story scenes wired into the built maps
+
+New dialogue command `include` (runner, validator, slice audit). 27 hx_ scenes now play: the e-waste starter and
+Kevin's reply-all (manager_starter), Marge on 3-2-1, the W.T. tape label, a Route 1 Phisher (new trainer
+phisher_rhett), the Route 2 and Dead Zone "bad signal" triggers, Kevin at the trouble spots (Dead Zone, Basement,
+Power Plant), the Hexforge manual, Restorephant knowing W.T.'s handwriting, the staging server (commit history +
+first fresh note), a Forgeling that glitches and flees (uncatchable, flees after 2 turns), the first ERR::FANBAT
+fight, the cleaning tutorial, Kevin cleared, cert talks (Dana, Ping, Devi, Rolf, Kalb + the patch memo). **Cron is
+gone**: Ransom takes Sudofox and Vance Lockwood of SkyVault shows up with the CISO-approved contract; Clondor checks you
+and shows the off-site copy. 18 scenes wait (tests/test_story_wiring.gd): 12 for unbuilt areas, 6 duplicate built
+scenes. Known: test_act2's Patch Town email test fails when run alone (also before this change); passes in the suite.
+
+---
+
 ## 2026-12-05 — hx_ story dialogue written (7 acts)
 
 All 45 `data/dialogue/hx_*.json` placeholders now have finished scenes, following docs/story-agent-prompt.md: same ids,

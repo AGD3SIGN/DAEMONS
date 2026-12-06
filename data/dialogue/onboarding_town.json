@@ -300,12 +300,8 @@
       "text": "Now the good part. Every new hire gets a Forgeling to help with tickets."
     },
     {
-      "speaker": "Marge",
-      "text": "These three came out of the e-waste bin behind the building. Somebody taped a note to it years ago: STILL WORKS. DON'T THROW OUT."
-    },
-    {
-      "speaker": "Marge",
-      "text": "Nobody knows who. But they were right. Pick one."
+      "cmd": "include",
+      "dialogue": "hx_a1_ewaste_starter"
     },
     {
       "cmd": "choose_starter",
@@ -340,6 +336,10 @@
     {
       "speaker": "Kevin",
       "text": "WAIT! I'm a new hire too! I replied-all to the onboarding email, so technically I'm MORE onboarded!"
+    },
+    {
+      "cmd": "include",
+      "dialogue": "hx_a1_kevin_counter"
     },
     {
       "if_flag": "starter_chipmunk",
@@ -406,6 +406,26 @@
           ]
         }
       ]
+    },
+    {
+      "if_flag": "read_321_note",
+      "then": [
+        {
+          "if_flag": "asked_marge_321",
+          "then": [],
+          "else": [
+            {
+              "cmd": "include",
+              "dialogue": "hx_a1_ticket_321"
+            },
+            {
+              "cmd": "set_flag",
+              "flag": "asked_marge_321"
+            }
+          ]
+        }
+      ],
+      "else": []
     },
     {
       "if_flag": "got_manager_keys",
@@ -608,13 +628,8 @@
       ],
       "else": [
         {
-          "text": "Behind the binders there's a dusty box of old backup tapes."
-        },
-        {
-          "text": "One has a label in neat block capitals: BACKUP - DO NOT REUSE. TESTED FRIDAYS."
-        },
-        {
-          "text": "Whoever wrote it pressed hard enough to dent the plastic. Nobody's touched these in years."
+          "cmd": "include",
+          "dialogue": "hx_a1_first_tape_label"
         },
         {
           "cmd": "set_flag",
@@ -739,6 +754,27 @@
       "else": [
         {
           "text": "Mom's bookshelf. Cookbooks, a phone book from 2009 and a suspicious number of coasters."
+        }
+      ]
+    }
+  ],
+  "route_1_phisher": [
+    {
+      "if_flag": "trainer_phisher_rhett",
+      "then": [
+        {
+          "text": "I'm not a scammer. I'm a 'growth hacker'. There's a difference. I'm still working out what it is.",
+          "speaker": "Phisher"
+        }
+      ],
+      "else": [
+        {
+          "cmd": "include",
+          "dialogue": "hx_a1_route_1_phisher"
+        },
+        {
+          "cmd": "start_battle",
+          "trainer": "phisher_rhett"
         }
       ]
     }

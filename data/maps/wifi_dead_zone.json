@@ -146,6 +146,28 @@
       "item": "encrypted_key",
       "count": 2,
       "flag": "hidden_dead_zone_keys"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 22,
+      "w": 2,
+      "h": 1,
+      "dialogue": "hx_a2_dead_zone_signal",
+      "once_flag": "dead_zone_signal_seen"
+    },
+    {
+      "type": "npc",
+      "id": "kevin_dead_zone",
+      "x": 13,
+      "y": 21,
+      "facing": "left",
+      "dialogue": "hx_a2_kevin_trouble_1",
+      "look": {
+        "shirt": "#40a0e0",
+        "hair": "#e0b040",
+        "sprite": "kevin"
+      }
     }
   ]
 }

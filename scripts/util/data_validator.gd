@@ -48,6 +48,7 @@ const DIALOGUE_COMMANDS := {
 	"open_ticket": ["ticket"],
 	"skip_tickets": ["category"],
 	"phone": ["from", "kind", "lines"],
+	"include": ["dialogue"],
 }
 const EVENT_TYPES := {
 	"warp": ["to_map", "to_spawn"],
@@ -477,6 +478,28 @@ func _validate_dialogue_files(raw: Variant) -> void:
 				continue
 			dialogues[id] = content[id]
 			_validate_steps(content[id], "dialogue › %s › %s" % [file, id])
+	for id: String in dialogues:  # after every file is in, so an include can point at any of them
+		_check_includes(dialogues[id], id, "dialogue › " + id)
+
+
+## {"cmd": "include"} must name a dialogue that exists, and a dialogue can't include itself.
+func _check_includes(steps: Variant, self_id: String, where: String) -> void:
+	if typeof(steps) != TYPE_ARRAY:
+		return
+	for step: Variant in steps:
+		if typeof(step) != TYPE_DICTIONARY:
+			continue
+		if step.get("cmd", "") == "include":
+			var target := String(step.get("dialogue", ""))
+			if not dialogues.has(target):
+				_err(where, "include: unknown dialogue '%s'" % target)
+			elif target == self_id:
+				_err(where, "a dialogue can't include itself")
+		for branch in ["yes", "no", "then", "else", "cancel"]:
+			_check_includes(step.get(branch, []), self_id, where)
+		for option: Variant in step.get("options", []):
+			if typeof(option) == TYPE_DICTIONARY:
+				_check_includes(option.get("then", []), self_id, where)
 
 
 func _validate_steps(steps: Variant, where: String) -> void:
@@ -586,6 +609,10 @@ func _validate_command(step: Dictionary, where: String) -> void:
 					_err(where, "'wild' must be true or false")
 				if step.has("done_flag"):
 					_string(step, "done_flag", where)
+				if step.has("uncatchable") and typeof(step["uncatchable"]) != TYPE_BOOL:
+					_err(where, "'uncatchable' must be true or false")
+				if step.has("foe_flees_after"):
+					_int(step, "foe_flees_after", where, 1, 20)
 			else:
 				_err(where, "'start_battle' needs 'trainer' or 'foe'")
 			if step.has("ai"):

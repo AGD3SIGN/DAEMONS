@@ -85,6 +85,26 @@
   ],
   "help_desk_offline": [
     {
+      "if_flag": "corruption_revealed",
+      "then": [
+        {
+          "if_flag": "cleaning_tutorial_heard",
+          "then": [],
+          "else": [
+            {
+              "cmd": "include",
+              "dialogue": "hx_a4_cleaning_tutorial"
+            },
+            {
+              "cmd": "set_flag",
+              "flag": "cleaning_tutorial_heard"
+            }
+          ]
+        }
+      ],
+      "else": []
+    },
+    {
       "speaker": "Help Desk",
       "text": "Welcome to the Help Desk! Our real system is quarantined, so I'm running everything from a laptop."
     },
@@ -172,8 +192,27 @@
       "if_cert": "facilities",
       "then": [
         {
-          "speaker": "Rolf",
-          "text": "Forty extension cords and every one is labeled. That's how you keep a valley running, kid. Head up the mountain. Cloud Summit."
+          "if_flag": "cert_talk_rolf",
+          "then": [
+            {
+              "speaker": "Rolf",
+              "text": "Forty extension cords and every one is labeled. That's how you keep a valley running, kid. Head up the mountain. Cloud Summit."
+            }
+          ],
+          "else": [
+            {
+              "cmd": "include",
+              "dialogue": "hx_a4_cert4"
+            },
+            {
+              "cmd": "set_flag",
+              "flag": "cert_talk_rolf"
+            },
+            {
+              "speaker": "Rolf",
+              "text": "Forty extension cords and every one is labeled. That's how you keep a valley running, kid. Head up the mountain. Cloud Summit."
+            }
+          ]
         }
       ],
       "else": [
@@ -242,48 +281,8 @@
   ],
   "clondor_flees": [
     {
-      "text": "The fog on the summit swirls. Something enormous is perched on the marker stone."
-    },
-    {
-      "text": "An Andean condor, its wings spread like a storage array, each feather a tiny blinking drive. CLONDOR. The valley's off-site copy."
-    },
-    {
-      "cmd": "show_npc",
-      "npc": "cron_summit",
-      "facing": "down"
-    },
-    {
-      "speaker": "Cron",
-      "text": "There it is. Every backup the Board paid to \"move to the cloud\". All in one bird."
-    },
-    {
-      "text": "Cron raises a red Quarantine Key. Clondor screams, beats its huge wings once... and climbs straight up into the clouds, out of reach."
-    },
-    {
-      "speaker": "Cron",
-      "text": "...Fine. It'll come down eventually. They always do."
-    },
-    {
-      "speaker": "Cron",
-      "text": "You want to know why, kid? Here."
-    },
-    {
-      "text": "Cron holds out a crumpled letter: \"Dear Cron: as part of our Cloud Migration, your role has been deemed redundant. Thank you for 22 years. -The Board\""
-    },
-    {
-      "speaker": "Cron",
-      "text": "Twenty-two years of 2 AM backups. Nobody ever checked if the new ones work. I did. They don't."
-    },
-    {
-      "speaker": "Cron",
-      "text": "Ask Marge. ...Ask her what she does on Fridays."
-    },
-    {
-      "cmd": "hide_npc",
-      "npc": "cron_summit"
-    },
-    {
-      "text": "Cron walks into the fog and is gone."
+      "cmd": "include",
+      "dialogue": "hx_a5_clondor"
     },
     {
       "cmd": "set_flag",
@@ -430,24 +429,63 @@
       "if_cert": "security",
       "then": [
         {
-          "speaker": "Kalb",
-          "text": "While you were fighting my team, my analysts traced Ransom's command server."
-        },
-        {
-          "speaker": "Kalb",
-          "text": "HQ Tower. Right in the middle of the valley. Under the Board's nose."
-        },
-        {
-          "speaker": "Kalb",
-          "text": "The Tower only opens for the root key... or for someone every department vouches for."
-        },
-        {
-          "speaker": "Kalb",
-          "text": "Earn the Data, Mobile and AI Lab certs. Then all eight departments sign you onto the access list. I'll open the east road when you're ready."
-        },
-        {
-          "cmd": "set_flag",
-          "flag": "hq_traced"
+          "if_flag": "cert_talk_kalb",
+          "then": [
+            {
+              "speaker": "Kalb",
+              "text": "While you were fighting my team, my analysts traced Ransom's command server."
+            },
+            {
+              "speaker": "Kalb",
+              "text": "HQ Tower. Right in the middle of the valley. Under the Board's nose."
+            },
+            {
+              "speaker": "Kalb",
+              "text": "The Tower only opens for the root key... or for someone every department vouches for."
+            },
+            {
+              "speaker": "Kalb",
+              "text": "Earn the Data, Mobile and AI Lab certs. Then all eight departments sign you onto the access list. I'll open the east road when you're ready."
+            },
+            {
+              "cmd": "set_flag",
+              "flag": "hq_traced"
+            }
+          ],
+          "else": [
+            {
+              "cmd": "include",
+              "dialogue": "hx_a6_cert6"
+            },
+            {
+              "cmd": "include",
+              "dialogue": "hx_a6_patch"
+            },
+            {
+              "cmd": "set_flag",
+              "flag": "cert_talk_kalb"
+            },
+            {
+              "speaker": "Kalb",
+              "text": "While you were fighting my team, my analysts traced Ransom's command server."
+            },
+            {
+              "speaker": "Kalb",
+              "text": "HQ Tower. Right in the middle of the valley. Under the Board's nose."
+            },
+            {
+              "speaker": "Kalb",
+              "text": "The Tower only opens for the root key... or for someone every department vouches for."
+            },
+            {
+              "speaker": "Kalb",
+              "text": "Earn the Data, Mobile and AI Lab certs. Then all eight departments sign you onto the access list. I'll open the east road when you're ready."
+            },
+            {
+              "cmd": "set_flag",
+              "flag": "hq_traced"
+            }
+          ]
         }
       ],
       "else": [
@@ -1455,6 +1493,23 @@
           ]
         }
       ]
+    }
+  ],
+  "power_plant_first_err": [
+    {
+      "cmd": "include",
+      "dialogue": "hx_a4_first_err"
+    },
+    {
+      "cmd": "start_battle",
+      "foe": [
+        [
+          "fanbat",
+          25,
+          true
+        ]
+      ],
+      "wild": true
     }
   ]
 }

@@ -180,19 +180,6 @@
       "requires_flag": "trainer_phisher_phoenix"
     },
     {
-      "type": "npc",
-      "id": "cron_summit",
-      "x": 20,
-      "y": 3,
-      "facing": "down",
-      "hidden": true,
-      "dialogue": "cron_gone",
-      "look": {
-        "shirt": "#2a3a58",
-        "hair": "#d0d0d0"
-      }
-    },
-    {
       "type": "hidden_item",
       "x": 3,
       "y": 37,

@@ -203,7 +203,7 @@ func test_cooling_units_open_the_data_center_door() -> void:
 	assert_true(world.map.is_walkable(Vector2i(26, 10)), "both cooling units on -> open")
 
 
-func test_cron_takes_sudofox_and_marge_calls() -> void:
+func test_ransom_takes_sudofox_and_skyvault_shows_up() -> void:
 	GameState.flags["data_center_arrived"] = true
 	await _open("abandoned_data_center")
 	world.player.setup(world.map, Vector2i(2, 6), Vector2i.UP)
@@ -215,8 +215,10 @@ func test_cron_takes_sudofox_and_marge_calls() -> void:
 	await wait_until(func() -> bool: return world.is_idle(), 5.0)
 	assert_true(GameState.flags.get("sudofox_taken", false))
 	assert_true(_logged("SUDOFOX"))
-	assert_true(_logged("it needs Friday"), "Marge calls")
-	assert_false(world.find_npc("cron").visible, "Cron is gone")
+	assert_true(_logged("stole the master key"), "Marge calls")
+	assert_true(_logged("Vance Lockwood, CEO of SkyVault"), "the vendor shows its hand (GDD Act 5)")
+	assert_true(_logged("CISO"), "the contract clue for the insider")
+	assert_false(world.find_npc("vance").visible, "Lockwood leaves")
 
 
 # --- Act 3: Power Plant, Cloud Summit, SecOps Fortress ---------------------------
@@ -256,8 +258,8 @@ func test_kevin_holds_the_trail_and_clondor_flees() -> void:
 	world.player.setup(world.map, Vector2i(15, 6), Vector2i.LEFT)
 	await _step(Vector2i.LEFT)
 	assert_true(GameState.flags.get("clondor_fled", false))
-	assert_true(_logged("CLONDOR"))
-	assert_true(_logged("22 years"), "Cron shows the layoff letter")
+	assert_true(_logged("Clondor"))
+	assert_true(_logged("LAST VERIFIED: TODAY"), "the off-site copy (GDD Act 5)")
 
 
 func test_the_phishing_quiz() -> void:

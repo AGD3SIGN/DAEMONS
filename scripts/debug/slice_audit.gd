@@ -282,6 +282,8 @@ func _scan_steps(steps: Array, where: String) -> void:
 				_flags_set["demo_complete"] = where
 			"give_cert":
 				_certs_given[step["cert"]] = true
+			"include":
+				_dialogues_used[step["dialogue"]] = true
 			"start_battle":
 				if step.has("done_flag"):
 					_flags_set[step["done_flag"]] = where

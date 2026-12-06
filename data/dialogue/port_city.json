@@ -87,12 +87,8 @@
       "if_flag": "port443_flicker",
       "then": [
         {
-          "text": "You saw the beacon glitch, right? Classic bad signal. I've seen it a hundred times. On YouTube.",
-          "speaker": "Kevin"
-        },
-        {
-          "text": "Why does everyone keep looking at me like that? I just got here. Again.",
-          "speaker": "Kevin"
+          "cmd": "include",
+          "dialogue": "hx_a2_kevin_trouble_2"
         }
       ],
       "else": [
@@ -338,8 +334,27 @@
       "if_cert": "networking",
       "then": [
         {
-          "speaker": "Ping",
-          "text": "Latency's down, morale's up. Go on, {player}. Facilities will let you into the Basement now."
+          "if_flag": "cert_talk_ping",
+          "then": [
+            {
+              "speaker": "Ping",
+              "text": "Latency's down, morale's up. Go on, {player}. Facilities will let you into the Basement now."
+            }
+          ],
+          "else": [
+            {
+              "cmd": "include",
+              "dialogue": "hx_a2_cert2"
+            },
+            {
+              "cmd": "set_flag",
+              "flag": "cert_talk_ping"
+            },
+            {
+              "speaker": "Ping",
+              "text": "Latency's down, morale's up. Go on, {player}. Facilities will let you into the Basement now."
+            }
+          ]
         }
       ],
       "else": [

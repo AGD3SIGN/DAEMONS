@@ -58,5 +58,24 @@
     "intro": "I run every morning. My Ramster runs every millisecond!",
     "defeat": "Out of breath. And out of RAM.",
     "after": "Stretch before you battle. Trust me."
+  },
+  "phisher_rhett": {
+    "name": "Phisher Rhett",
+    "sprite": "phisher_pete",
+    "team": [
+      [
+        "spigeon",
+        5
+      ],
+      [
+        "wormby",
+        5
+      ]
+    ],
+    "ai": "basic",
+    "prize": 200,
+    "intro": "Survey time!",
+    "defeat": "Okay, okay. You win a gift card. It's for a store that doesn't exist.",
+    "after": "I'm a growth hacker."
   }
 }

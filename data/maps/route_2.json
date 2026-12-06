@@ -176,6 +176,15 @@
       "y": 30,
       "item": "energy_drink",
       "flag": "hidden_route2_drink"
+    },
+    {
+      "type": "trigger",
+      "x": 14,
+      "y": 28,
+      "w": 2,
+      "h": 1,
+      "dialogue": "hx_a2_aggressive",
+      "once_flag": "route_2_aggressive_seen"
     }
   ]
 }

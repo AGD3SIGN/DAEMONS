@@ -140,8 +140,38 @@
   ],
   "dana": [
     {
-      "speaker": "Dana",
-      "text": "Hardware that refuses to die. That's Desktop Support. Keep at it, {player}."
+      "if_cert": "desktop_support",
+      "then": [
+        {
+          "if_flag": "cert_talk_dana",
+          "then": [
+            {
+              "speaker": "Dana",
+              "text": "Hardware that refuses to die. That's Desktop Support. Keep at it, {player}."
+            }
+          ],
+          "else": [
+            {
+              "cmd": "include",
+              "dialogue": "hx_a1_cert1"
+            },
+            {
+              "cmd": "set_flag",
+              "flag": "cert_talk_dana"
+            },
+            {
+              "speaker": "Dana",
+              "text": "Hardware that refuses to die. That's Desktop Support. Keep at it, {player}."
+            }
+          ]
+        }
+      ],
+      "else": [
+        {
+          "speaker": "Dana",
+          "text": "Hardware that refuses to die. That's Desktop Support. Keep at it, {player}."
+        }
+      ]
     }
   ],
   "ransom_email": [

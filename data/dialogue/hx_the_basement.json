@@ -18,7 +18,7 @@
   ],
   "hx_a3_restorephant": [
     {
-      "text": "Restorephant lowers its huge head and sniffs at the tape in your hand. The one labeled TESTED FRIDAYS."
+      "text": "Restorephant turns back to the shelves. Every tape on them carries the same neat block capitals as the label in the Help Desk storeroom."
     },
     {
       "text": "It goes very still. Then it rumbles, low and long, like a tape drive spinning up after years in storage."
@@ -28,7 +28,7 @@
       "speaker": "Archivist"
     },
     {
-      "text": "The on-site copy. The first of three, if the old rule means anything.",
+      "text": "The on-site copy. The first of three, if that old 3-2-1 rule means anything.",
       "speaker": "Archivist"
     }
   ],

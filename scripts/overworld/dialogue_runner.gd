@@ -35,6 +35,8 @@ extends RefCounted
 ##   {"cmd": "move_player", "path": ["down"]}                     walk the player in a cutscene
 ##   {"cmd": "open_ticket", "ticket": "onb_battle"}              put a help desk ticket in the queue (data/tickets.json)
 ##   {"cmd": "skip_tickets", "category": "onboarding"}           close a category's tickets as skipped (rewards paid)
+##   {"cmd": "include", "dialogue": "hx_a1_cert1"}           play another dialogue's steps right here (2026-12-05: the
+##        hx_ story scenes are written once and included by the map events that play them)
 ##   {"cmd": "phone", "kind": "text", "from": "Marge", "lines": ["..."]}   a text (or "kind": "email" with a
 ##        "subject") buzzes in: shown with the sender, and kept in the phone's MESSAGES (TICKETS app)
 ## Text can use {player} for the player's name and {var:load} for a counter's value.
@@ -111,6 +113,8 @@ func _command(step: Dictionary) -> void:
 	match step["cmd"]:
 		"phone":
 			await phone_message(world, step, _fill)
+		"include":
+			await run(DataRegistry.dialogues.get(String(step["dialogue"]), []))
 		"set_flag":
 			GameState.flags[step["flag"]] = step.get("value", true)
 			await _story_upgrades()
@@ -165,6 +169,9 @@ func _command(step: Dictionary) -> void:
 				config["ai"] = step.get("ai", "random" if wild else "basic")
 				if step.has("done_flag"):
 					config["done_flag"] = step["done_flag"]
+				for key in ["uncatchable", "foe_flees_after"]:  # scripted fights: no Keys, the foe leaves on its own
+					if step.has(key):
+						config[key] = step[key]
 			world.start_battle(config)
 		"give_cert":
 			if not step["cert"] in GameState.certifications:

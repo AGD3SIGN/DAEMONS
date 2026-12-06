@@ -84,6 +84,12 @@
         "hair": "#202020",
         "sprite": "barista"
       }
+    },
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 2,
+      "dialogue": "devops_staging_server"
     }
   ],
   "music": "help_desk"

@@ -154,6 +154,25 @@
       "y": 20,
       "item": "hard_reboot",
       "flag": "hidden_basement_reboot"
+    },
+    {
+      "type": "sign",
+      "x": 26,
+      "y": 1,
+      "dialogue": "hx_a3_hexforge_manual"
+    },
+    {
+      "type": "npc",
+      "id": "kevin_basement",
+      "x": 29,
+      "y": 3,
+      "facing": "left",
+      "dialogue": "hx_a3_kevin_trouble_3",
+      "look": {
+        "shirt": "#40a0e0",
+        "hair": "#e0b040",
+        "sprite": "kevin"
+      }
     }
   ],
   "escape": {
