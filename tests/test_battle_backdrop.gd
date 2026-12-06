@@ -18,6 +18,7 @@ func _arena(layout := BattleLayout.wide()) -> BattleArena:
 	var arena := BattleArena.new()
 	arena.layout = layout
 	arena.size = layout.frame
+	arena.view_rect = Rect2(Vector2.ZERO, layout.frame)
 	add_child_autofree(arena)
 	return arena
 
@@ -90,3 +91,18 @@ func test_a_route_1_battle_plays_with_its_background() -> void:
 	assert_eq(scene.arena.pad_in, 1.0, "pads in place")
 	assert_eq(scene.arena.zone_name(), "ROUTE 1: CABLE RUN", "the zone tag names the area")
 	assert_ne(scene.result.get("outcome", ""), "")
+
+
+## 2026-12-05 (Brandon: on a wide window "the walls look blurred and not blended in the whole view"): the scene's
+## edge columns used to be stretched out to the sides. Now the scene itself grows to fill the width, its horizon
+## staying where the pads stand.
+func test_a_wide_view_is_filled_by_the_scene_itself() -> void:
+	var arena := _arena()
+	arena.set_backdrop("route_1")
+	assert_eq(arena.backdrop_rect().size, Vector2(960, 642), "3x on a view the size of the frame")
+	arena.view_rect = Rect2(-189, 0, 1338, 640)  # a 2000x957 window
+	var r := arena.backdrop_rect()
+	assert_lte(r.position.x, -189.0, "reaches the left edge")
+	assert_gte(r.end.x, 1149.0, "and the right")
+	var k := r.size.x / 320.0
+	assert_almost_eq(r.position.y + 100.0 * k, arena.layout.horizon, 1.0, "the painted horizon stays on the layout's")

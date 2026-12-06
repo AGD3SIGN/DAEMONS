@@ -6,8 +6,8 @@ extends Control
 ## racks and floor keep going past the frame (`view_rect`) instead of letterboxing.
 ##
 ## Painted backgrounds (2026-12-05): an area with art in assets/battle_bg/<map id>.png (made by
-## tools/art_import/import_battle_bg.py) shows that scene instead, drawn at 3x with its edges stretched past
-## the frame, and its own two pads (<id>_pad_foe.png, <id>_pad_player.png) placed on the layout's pad spots.
+## tools/art_import/import_battle_bg.py) shows that scene instead, drawn at 3x (scaled up to fill wider
+## screens), and its own two pads (<id>_pad_foe.png, <id>_pad_player.png) placed on the layout's pad spots.
 ## The pads can slide in from the sides (`pad_in`, tweened by BattlePlayer when a battle starts).
 
 const HORIZON := 300.0
@@ -119,9 +119,14 @@ func has_backdrop() -> bool:
 
 
 ## Where the painted scene sits in frame coordinates: centered across, its horizon on the layout's horizon.
+## Drawn at 3x, or bigger when the view is wider than that, so it always fills the width.
 func backdrop_rect() -> Rect2:
-	var size := Vector2(_backdrop.get_size()) * BACKDROP_SCALE
-	return Rect2(Vector2(roundf((layout.frame.x - size.x) / 2.0), layout.horizon - BACKDROP_HORIZON), size)
+	var center := layout.frame.x / 2.0
+	var half := maxf(center - view_rect.position.x, view_rect.end.x - center)
+	var k := maxf(BACKDROP_SCALE, 2.0 * half / _backdrop.get_width())
+	var size := Vector2(_backdrop.get_size()) * k
+	var top := layout.horizon - BACKDROP_HORIZON / BACKDROP_SCALE * k
+	return Rect2(Vector2(roundf(center - size.x / 2.0), roundf(top)), size.round())
 
 
 ## Where a pad is drawn: centered on its pad spot (the top face, not the rim, under the sprite's feet),
@@ -178,31 +183,17 @@ func _draw() -> void:
 
 # --- painted background ------------------------------------------------------
 
-## The scene, plus its outermost columns stretched to the sides of the view on screens wider than the frame,
-## and the average color of its top and bottom rows above and below it on taller ones (stretching those rows
-## draws streaks).
+## The scene, scaled up past 3x on screens wider than it (2026-12-05: stretching its outermost columns drew
+## streaks), and the average color of its top and bottom rows above and below it on taller ones.
 func _draw_backdrop(v: Rect2) -> void:
 	var r := backdrop_rect()
-	var tw := float(_backdrop.get_width())
-	var th := float(_backdrop.get_height())
+	draw_texture_rect(_backdrop, r, false)
 	var left := minf(v.position.x, r.position.x)
 	var right := maxf(v.end.x, r.end.x)
-	var top := minf(v.position.y, r.position.y)
-	var bottom := maxf(v.end.y, r.end.y)
-	# Columns: left strip, the scene, right strip; each also stretched up and down.
-	var cols := [[left, r.position.x, Rect2(0, 0, 1, th)], [r.position.x, r.end.x, Rect2(0, 0, tw, th)],
-		[r.end.x, right, Rect2(tw - 1, 0, 1, th)]]
-	for c: Array in cols:
-		var x0: float = c[0]
-		var x1: float = c[1]
-		if x1 - x0 <= 0.0:
-			continue
-		var src: Rect2 = c[2]
-		draw_texture_rect_region(_backdrop, Rect2(x0, r.position.y, x1 - x0, r.size.y), src)
-	if r.position.y > top:
-		draw_rect(Rect2(left, top, right - left, r.position.y - top), _top_color)
-	if bottom > r.end.y:
-		draw_rect(Rect2(left, r.end.y, right - left, bottom - r.end.y), _bottom_color)
+	if r.position.y > v.position.y:
+		draw_rect(Rect2(left, v.position.y, right - left, r.position.y - v.position.y), _top_color)
+	if v.end.y > r.end.y:
+		draw_rect(Rect2(left, r.end.y, right - left, v.end.y - r.end.y), _bottom_color)
 
 
 # --- racks -------------------------------------------------------------------
