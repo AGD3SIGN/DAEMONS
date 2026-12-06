@@ -36,7 +36,7 @@ Architecture/System-Notes.md. Append; don't overwrite.
 
 ## Rendering rules
 - Base resolution 320x180 (16:9), stretch mode canvas_items, scale mode integer, texture filter Nearest.
-- Tiles 16x16 on the map grid; overworld tile art is 32x32, drawn at half scale (2026-12-05). Overworld characters 48x56 frames drawn at half scale (24x28 on the map), centered on their 16x16 tile. Battle sprites 64x64.
+- Tiles 16x16 on the map grid; overworld tile art is 32x32, drawn at half scale (2026-12-05). Overworld characters 32x40 frames drawn at half scale (16x20 on the map, handheld proportions), centered on their 16x16 tile. Battle sprites 64x64.
 - On wider/taller screens, show more world instead of letterboxing where possible.
 - Battle scene: a 960x640 frame scaled by whole numbers of physical pixels ("Server Floor" arena, see
   docs/battle-scene-spec.md). Areas can have their own painted background (docs/art-prompts/11-battle-backgrounds.md);

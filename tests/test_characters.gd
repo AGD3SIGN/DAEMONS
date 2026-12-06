@@ -26,13 +26,13 @@ func test_importer_finds_poses_off_an_even_grid() -> void:
 	src.save_png(path)
 	assert_eq(ImportCharacter.import_character(path, "zz_test"), "")
 	var out := Image.load_from_file(ProjectSettings.globalize_path("res://assets/sprites/characters/zz_test.png"))
-	assert_eq(out.get_size(), Vector2i(144, 224), "48x56 frames (2026-12-05: drawn at half scale)")
+	assert_eq(out.get_size(), Vector2i(96, 160), "32x40 frames (2026-12-05: drawn at half scale)")
 	for i in 12:
-		var c := out.get_pixel((i % 3) * 48 + 24, (i / 3) * 56 + 32)
+		var c := out.get_pixel((i % 3) * 32 + 16, (i / 3) * 40 + 22)
 		var want := Color.from_hsv(i / 16.0, 0.7, 0.9)
 		assert_almost_eq(Vector3(c.r, c.g, c.b), Vector3(want.r, want.g, want.b), Vector3.ONE * 0.02,
 			"frame %d holds pose %d, whole" % [i, i])
-		assert_gt(out.get_pixel((i % 3) * 48 + 24, (i / 3) * 56 + 55).a, 0.5, "frame %d: feet on the bottom row" % i)
+		assert_gt(out.get_pixel((i % 3) * 32 + 16, (i / 3) * 40 + 39).a, 0.5, "frame %d: feet on the bottom row" % i)
 	assert_eq(out.get_pixel(0, 0).a, 0.0, "background removed")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("res://assets/sprites/characters/zz_test.png"))
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("res://assets/sprites/characters/zz_test_battle.png"))
@@ -48,9 +48,9 @@ func test_npcs_with_art_use_it_and_stand_on_their_tile() -> void:
 	var kevin: NpcEvent = world.find_npc("kevin")
 	assert_eq(kevin.sprite_id, "kevin")
 	var sprite: Sprite2D = kevin._sprite
-	assert_eq(sprite.texture.get_size(), Vector2(144, 224), "Kevin's own art")
-	assert_eq(sprite.offset * sprite.scale, Vector2(-4, -12), "48x56 frame at half scale: 24x28 centered on the 16 px tile, feet on it")
-	assert_eq(world.player._sprite.offset * world.player._sprite.scale, Vector2(-4, -12), "the player too")
+	assert_eq(sprite.texture.get_size(), Vector2(96, 160), "Kevin's own art")
+	assert_eq(sprite.offset * sprite.scale, Vector2(0, -4), "32x40 frame at half scale: 16x20, one tile wide, feet on it (2026-12-05: was a giant at 24x28)")
+	assert_eq(world.player._sprite.offset * world.player._sprite.scale, Vector2(0, -4), "the player too")
 	SceneRouter.params = {}
 
 
@@ -67,7 +67,7 @@ func test_lower_characters_draw_in_front() -> void:
 	SceneRouter.params = {}
 
 
-func test_every_character_sheet_is_48x56_and_small_palette() -> void:
+func test_every_character_sheet_is_32x40_and_small_palette() -> void:
 	var files := DirAccess.get_files_at("res://assets/sprites/characters/")
 	var count := 0
 	for f in files:
@@ -76,14 +76,14 @@ func test_every_character_sheet_is_48x56_and_small_palette() -> void:
 		var battle := f.ends_with("_battle.png") or f.ends_with("_poses.png")
 		count += 0 if battle else 1
 		var img := Image.load_from_file(ProjectSettings.globalize_path("res://assets/sprites/characters/" + f))
-		var want := Vector2i(216, 80) if f.ends_with("_poses.png") else (Vector2i(96, 72) if battle else Vector2i(144, 224))
+		var want := Vector2i(216, 80) if f.ends_with("_poses.png") else (Vector2i(96, 72) if battle else Vector2i(96, 160))
 		assert_eq(img.get_size(), want, f)
 		var colors := {}
 		for y in img.get_height():
 			for x in img.get_width():
 				if img.get_pixel(x, y).a > 0.5:
 					colors[img.get_pixel(x, y).to_rgba32()] = true
-		var limit := 16  # walking sheets: 16 since they went to 48x56 (2026-12-05), was 12
+		var limit := 16  # walking sheets: 16 since 2026-12-05 (48x56, then 32x40), was 12
 		assert_lte(colors.size(), limit, "%s uses %d colors; run the polish pass with --colors %d" % [f, colors.size(), limit])
 	assert_eq(count, 33, "18 + 15 imported 2026-11-19 (Ping, the Brute, Route 2 / Port City / Dept 2 / Basement trainers, townsfolk)")
 
@@ -129,21 +129,21 @@ func test_characters_stay_put_when_they_turn_and_step() -> void:
 		var img := Image.load_from_file(ProjectSettings.globalize_path(CharacterSprites.ART_DIR + f))
 		var fw := img.get_width() / 3
 		var fh := img.get_height() / 4
-		var k := fh / 28  # texture pixels per map pixel (2 for 48x56 frames)
+		var k := 2 if fh >= 40 else 1  # texture pixels per map pixel (2 for 32x40 frames)
 		var stands := []
 		for r in 4:
 			var xs := []
 			for c in 3:
-				xs.append(_torso_x(img, c * fw, r * fh, fw, k))
+				xs.append(_torso_x(img, c * fw, r * fh, fw, fh))
 			assert_lte(xs.max() - xs.min(), 1.0 * k, "%s doesn't slide while stepping (row %d)" % [f, r])
 			stands.append(xs[0])
 		assert_lte(stands.max() - stands.min(), 1.0 * k, "%s stays on its tile when it turns: %s" % [f, stands])
 
 
 ## Middle opaque column of the torso rows (9-19 in map pixels) of one frame.
-func _torso_x(img: Image, x0: int, y0: int, w: int, k: int) -> float:
+func _torso_x(img: Image, x0: int, y0: int, w: int, h: int) -> float:
 	var xs := []
-	for y in range(9 * k, 20 * k):
+	for y in range(h * 9 / 28, h * 20 / 28):  # the torso: about a third to two thirds down the frame
 		for x in w:
 			if img.get_pixel(x0 + x, y0 + y).a > 0.5:
 				xs.append(x)

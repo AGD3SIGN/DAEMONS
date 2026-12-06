@@ -1,7 +1,7 @@
 class_name CharacterSprites
 extends RefCounted
 ## Overworld character sheets: 3 frames (idle, step A, step B) x 4 rows (down, up, left, right).
-## Real art: assets/sprites/characters/<id>.png, 48x56 frames drawn at half scale (made by tools/art_import/import_character.gd);
+## Real art: assets/sprites/characters/<id>.png, 32x40 frames drawn at half scale (made by tools/art_import/import_character.gd);
 ## without art, a 16x16 placeholder is drawn from shirt and hair colors. Frames stand on the bottom of the
 ## 16x16 tile, so taller art reaches up into the tile above (see place()).
 
@@ -26,7 +26,7 @@ static func sheet(id: String, shirt: Color, hair: Color) -> Texture2D:
 
 
 ## Sets up a Sprite2D for a sheet: 3x4 frames, centered on the tile and lifted so the feet stand on it,
-## whatever the frame size. Sheets 48 px or taller (2026-12-05: 48x56) are detailed art drawn at half scale.
+## whatever the frame size. Sheets 40 px or taller (2026-12-05: 32x40) are detailed art drawn at half scale.
 static func place(sprite: Sprite2D, tex: Texture2D) -> void:
 	var k := art_scale(tex)
 	sprite.texture = tex
@@ -37,9 +37,9 @@ static func place(sprite: Sprite2D, tex: Texture2D) -> void:
 	sprite.offset = Vector2((SIZE * k - frame_width(tex)) / 2, SIZE * k - frame_height(tex))
 
 
-## Texture pixels per map pixel: 2 for the detailed 48x56 sheets, 1 for older art and placeholders.
+## Texture pixels per map pixel: 2 for the detailed 32x40 sheets, 1 for older art and placeholders.
 static func art_scale(tex: Texture2D) -> int:
-	return 2 if frame_height(tex) >= 48 else 1
+	return 2 if frame_height(tex) >= 40 else 1
 
 
 static func frame_width(tex: Texture2D) -> int:
