@@ -115,6 +115,7 @@ var level_caps: Array = []         # level cap per Certification count (data/lev
 var demo_roster: Dictionary = {}   # demo areas + pending candidates (data/demo_roster.json)
 var tickets: Dictionary = {}       # help desk tickets (data/tickets.json)
 var kudos: Dictionary = {}         # Kudos (data/kudos.json)
+var rewards: Dictionary = {}       # KP tiers, ranks and the Swag Store (data/rewards.json); store is id -> entry
 
 
 ## raw = {"types": ..., "moves": ..., "species": ..., "items": ..., "config_profiles": ...}
@@ -142,6 +143,7 @@ func validate(raw: Dictionary) -> PackedStringArray:
 	_validate_certifications(raw.get("certifications"))
 	_validate_trainers(raw.get("trainers", {}))
 	_validate_tickets(raw.get("tickets"))
+	_validate_rewards(raw.get("rewards"))
 	_validate_kudos(raw.get("kudos"))
 	_validate_dialogue_files(raw.get("dialogue", {}))
 	_validate_goals(raw.get("goals"))
@@ -1230,14 +1232,74 @@ func _validate_tickets(raw: Variant) -> void:
 				_int(reward_items, item_id, where + " › reward", 1, 99)
 
 
-## data/kudos.json: a list of {id, name, text, goal (a Progress condition)}.
+## data/kudos.json: a list of {id, name, tier (a rewards.json tier), text, from (optional), goal (a Progress condition)}.
 func _validate_kudos(raw: Variant) -> void:
 	kudos = _index(raw, "kudos")
 	for id: String in kudos:
 		var where := "kudos › " + id
 		_string(kudos[id], "name", where)
 		_string(kudos[id], "text", where)
+		_one_of(kudos[id], "tier", where, rewards.get("tiers", {}).keys())
+		if kudos[id].has("from"):
+			_string(kudos[id], "from", where)
 		_validate_condition(kudos[id].get("goal"), where + " › goal")
+
+
+## data/rewards.json: {default_from, tiers {id: {name, points, color, dark}}, ranks [{id, name, kp}] in rising kp
+## order from 0, store [{id, tab, name, text, cost, rank, item+qty (items tab) | color (lanyards)}]}.
+const STORE_TABS: PackedStringArray = ["swag", "perks", "items"]
+
+func _validate_rewards(raw: Variant) -> void:
+	rewards = {}
+	if typeof(raw) != TYPE_DICTIONARY:
+		_err("rewards", "rewards.json is missing or isn't an object")
+		return
+	rewards = raw.duplicate(true)
+	_string(rewards, "default_from", "rewards")
+	var tiers: Variant = rewards.get("tiers")
+	if typeof(tiers) != TYPE_DICTIONARY or tiers.is_empty():
+		_err("rewards", "'tiers' must be an object of tiers")
+		rewards["tiers"] = {}
+	else:
+		for t: String in tiers:
+			var where := "rewards › tiers › " + t
+			_string(tiers[t], "name", where)
+			_int(tiers[t], "points", where, 1, 100)
+			for c in ["color", "dark"]:
+				if not Color.html_is_valid(String(tiers[t].get(c, ""))):
+					_err(where, "'%s' must be a hex color" % c)
+	var ranks: Variant = rewards.get("ranks")
+	var rank_ids := []
+	if typeof(ranks) != TYPE_ARRAY or ranks.is_empty():
+		_err("rewards", "'ranks' must be a list")
+		rewards["ranks"] = []
+	else:
+		var last := -1
+		for i in ranks.size():
+			var where := "rewards › ranks[%d]" % i
+			_string(ranks[i], "id", where)
+			_string(ranks[i], "name", where)
+			if _int(ranks[i], "kp", where, 0, 9999):
+				if int(ranks[i]["kp"]) <= last or (i == 0 and int(ranks[i]["kp"]) != 0):
+					_err(where, "ranks start at 0 KP and go up")
+				last = int(ranks[i]["kp"])
+			rank_ids.append(String(ranks[i].get("id", "")))
+	var store := _index(rewards.get("store"), "rewards › store")
+	for id: String in store:
+		var e: Dictionary = store[id]
+		var where := "rewards › store › " + id
+		_one_of(e, "tab", where, STORE_TABS)
+		_string(e, "name", where)
+		_string(e, "text", where)
+		_int(e, "cost", where, 1, 999)
+		_one_of(e, "rank", where, rank_ids)
+		if e.get("tab") == "items":
+			if not items.has(String(e.get("item", ""))):
+				_err(where, "unknown item '%s'" % e.get("item"))
+			_int(e, "qty", where, 1, 99)
+		if e.has("color") and not Color.html_is_valid(String(e["color"])):
+			_err(where, "'color' must be a hex color")
+	rewards["store"] = store
 
 
 func _validate_condition(cond: Variant, where: String) -> void:

@@ -1,0 +1,32 @@
+{
+  "_doc": "Kudos Points (KP) and the Help Desk Swag Store. Each unlocked Kudos is worth its tier's points; your rank comes from the KP you've earned (spending never lowers it). Store entries: tab swag|perks|items, cost in KP, rank needed. Items give `item` x `qty` and can be redeemed again; swag and perks are one-time.",
+  "default_from": "Marge, your manager",
+  "tiers": {
+    "bronze": {"name": "BRONZE", "points": 1, "color": "cd7f46", "dark": "78421e"},
+    "silver": {"name": "SILVER", "points": 3, "color": "c4d0e0", "dark": "68748c"},
+    "gold":   {"name": "GOLD",   "points": 10, "color": "ffc840", "dark": "966010"}
+  },
+  "ranks": [
+    {"id": "intern",          "name": "Intern",          "kp": 0},
+    {"id": "help_desk_tech",  "name": "Help Desk Tech",  "kp": 5},
+    {"id": "tier_2",          "name": "Tier 2",          "kp": 15},
+    {"id": "sysadmin",        "name": "Sysadmin",        "kp": 30},
+    {"id": "senior_engineer", "name": "Senior Engineer", "kp": 50}
+  ],
+  "store": [
+    {"id": "lanyard_blue",   "tab": "swag",  "name": "Blue Lanyard",    "cost": 1,  "rank": "intern",         "color": "3e8ee6", "text": "Standard issue, but yours. Shows on your trainer card."},
+    {"id": "lanyard_orange", "tab": "swag",  "name": "Orange Lanyard",  "cost": 3,  "rank": "intern",         "color": "ff8a3d", "text": "Hi-vis. Nobody will mistake you for a visitor again."},
+    {"id": "lanyard_green",  "tab": "swag",  "name": "Green Lanyard",   "cost": 5,  "rank": "help_desk_tech", "color": "3ddc8c", "text": "The color of a passing build."},
+    {"id": "lanyard_gold",   "tab": "swag",  "name": "Gold Lanyard",    "cost": 20, "rank": "sysadmin",       "color": "ffc840", "text": "Says 'I have root' without saying 'I have root'."},
+    {"id": "remote_support", "tab": "perks", "name": "Remote Support",  "cost": 10, "rank": "help_desk_tech", "text": "Adds a RACK app to your phone: swap Forgelings with the Server Rack from anywhere. No healing, just remote access."},
+    {"id": "supply_discount","tab": "perks", "name": "Staff Discount",  "cost": 12, "rank": "tier_2",         "text": "10% off everything at the Supply Closet. Expense reports are for other people."},
+    {"id": "swag_thumb_drives",   "tab": "items", "name": "Thumb Drives x5",   "item": "thumb_drive",    "qty": 5, "cost": 2,  "rank": "intern",         "text": "Five Quarantine Keys from the freebie bin."},
+    {"id": "swag_coffee",         "tab": "items", "name": "Coffee x3",         "item": "coffee",         "qty": 3, "cost": 2,  "rank": "intern",         "text": "Break room coffee. Restores UP, mostly through willpower."},
+    {"id": "swag_firewall_rules", "tab": "items", "name": "Firewall Rule x3",  "item": "firewall_rule",  "qty": 3, "cost": 3,  "rank": "help_desk_tech", "text": "Pre-approved change requests."},
+    {"id": "swag_encrypted_keys", "tab": "items", "name": "Encrypted Key x3",  "item": "encrypted_key",  "qty": 3, "cost": 4,  "rank": "help_desk_tech", "text": "Better Quarantine Keys, signed and everything."},
+    {"id": "swag_hard_reboots",   "tab": "items", "name": "Hard Reboot x2",    "item": "hard_reboot",    "qty": 2, "cost": 5,  "rank": "tier_2",         "text": "For when turning it off and on again needs to be firmer."},
+    {"id": "swag_pizza",          "tab": "items", "name": "Pizza Friday",      "item": "pizza_friday",   "qty": 1, "cost": 8,  "rank": "tier_2",         "text": "Marge's secret weapon."},
+    {"id": "swag_legacy_driver",  "tab": "items", "name": "Legacy Driver",     "item": "legacy_driver",  "qty": 1, "cost": 12, "rank": "sysadmin",       "text": "Found in a drawer labelled DO NOT THROW AWAY."},
+    {"id": "swag_overclock",      "tab": "items", "name": "Overclock Chip",    "item": "overclock_chip", "qty": 1, "cost": 15, "rank": "sysadmin",       "text": "One level, still under the level cap. Warranty void."}
+  ]
+}

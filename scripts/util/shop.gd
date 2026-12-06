@@ -6,12 +6,22 @@ extends RefCounted
 const MAX_STACK := 99
 
 
-static func price(item_id: String) -> int:
+## The listed price.
+static func base_price(item_id: String) -> int:
 	return int(DataRegistry.get_item(item_id).get("price", 0))
 
 
+## What you pay: 10% off with the Staff Discount perk from the Swag Store.
+static func price(item_id: String) -> int:
+	var p := base_price(item_id)
+	if GameState.swag.has("supply_discount"):
+		p -= p / 10
+	return p
+
+
+## Half the listed price (not the discounted one, so the discount can't be turned into credits).
 static func sell_price(item_id: String) -> int:
-	return price(item_id) / 2
+	return base_price(item_id) / 2
 
 
 static func can_sell(item_id: String) -> bool:

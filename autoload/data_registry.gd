@@ -22,6 +22,7 @@ const FILES := {
 	"whats_new": "whats_new.json",
 	"tickets": "tickets.json",
 	"kudos": "kudos.json",
+	"rewards": "rewards.json",
 	"goals": "goals.json",
 }
 const MAPS_DIR := "res://data/maps/"
@@ -49,7 +50,8 @@ var demo_end: Dictionary = {}         # the end-of-demo card and credits (data/d
 var whats_new: Dictionary = {}        # update notes shown once on the title screen (data/whats_new.json)
 var tickets: Dictionary = {}          # help desk ticket id -> ticket (data/tickets.json, see Progress)
 var goals: Array = []                 # the story's assignments, in order (data/goals.json, see Goals)
-var kudos: Dictionary = {}            # Kudos id -> {name, text, goal} (data/kudos.json)
+var kudos: Dictionary = {}            # Kudos id -> {name, tier, text, from, goal} (data/kudos.json)
+var rewards: Dictionary = {}          # KP tiers, ranks, Swag Store (store: id -> entry) (data/rewards.json)
 var region_map: Dictionary = {}       # the phone's Maps app: places, links, which maps belong where (data/region_map.json)
 
 var _validator: DataValidator
@@ -154,6 +156,7 @@ func load_from(raw: Dictionary, report: bool = true) -> bool:
 	tickets = validator.tickets
 	goals = validator.goals
 	kudos = validator.kudos
+	rewards = validator.rewards
 	if report:
 		_report()
 	return errors.is_empty()

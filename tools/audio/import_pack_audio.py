@@ -34,6 +34,8 @@ JINGLES = {  # id -> Jingles/<file>.wav (the music pauses while one plays)
     "item_get": "Success1",      # found or given an item
     "cert": "Secret1",           # earned a Certification
     "blackout": "GameOver2",     # whole stack down
+    "kudos": "Secret2",          # a Kudos card pops up
+    "promoted": "LevelUp1",      # your Kudos rank goes up
 }
 SFX = {  # id -> Sounds/<group>/<file>.wav
     # menus

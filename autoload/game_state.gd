@@ -22,6 +22,9 @@ var location: Dictionary = {}       # {"map": id, "x": cell x, "y": cell y, "fac
 var counters: Dictionary = {}       # story/puzzle numbers (power load, pipeline stage), name -> int; play stats as "stat_<name>"
 var tickets: Dictionary = {}        # help desk ticket id -> "open" | "resolved" | "skipped" (see Progress)
 var kudos: Dictionary = {}          # Kudos id -> true once unlocked
+var kp_spent: int = 0               # Kudos Points spent at the Swag Store (KP earned comes from `kudos`, see Kudos)
+var swag: Dictionary = {}           # Swag Store swag/perk id -> true once redeemed
+var lanyard: String = ""            # the lanyard you wear on your trainer card ("" = the gray visitor one)
 var messages: Array = []            # phone texts and emails, oldest first: {from, kind, subject, lines}
 var visited: Dictionary = {}
 var quarantined: Array = []         # corrupted Forgelings you caught, waiting for a Help Desk clean (can't battle)
@@ -67,6 +70,9 @@ func reset() -> void:
 	counters.clear()
 	tickets.clear()
 	kudos.clear()
+	kp_spent = 0
+	swag.clear()
+	lanyard = ""
 	messages.clear()
 	repel_steps = 0
 	trainer_id = 0
@@ -266,6 +272,9 @@ func to_dict() -> Dictionary:
 		"counters": counters.duplicate(),
 		"tickets": tickets.duplicate(),
 		"kudos": kudos.keys(),
+		"kp_spent": kp_spent,
+		"swag": swag.keys(),
+		"lanyard": lanyard,
 		"messages": messages.duplicate(true),
 		"last_help_desk": last_help_desk.duplicate(),
 		"repel_steps": repel_steps,
@@ -319,6 +328,10 @@ func from_dict(d: Dictionary) -> void:
 			messages.append(m)
 	for id: String in d.get("kudos", []):
 		kudos[id] = true
+	kp_spent = int(d.get("kp_spent", 0))
+	for id: String in d.get("swag", []):
+		swag[id] = true
+	lanyard = String(d.get("lanyard", ""))
 	for place: String in d.get("visited", []):
 		visited[place] = true
 	if not d.has("visited"):

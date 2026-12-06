@@ -33,6 +33,7 @@ var dialogue_log: Array[String] = []  # every line shown, in order
 
 var text_box: TextBox
 var control_hint: ControlHint
+var _ui_root: Control  # the HUD layer's root: Kudos cards and other overlays go here
 var field_menus: FieldMenus
 var _speaker_tab: Panel
 var _speaker_label: Label
@@ -411,6 +412,11 @@ func check_progress() -> void:
 		_busy = true
 		player.input_enabled = false
 		for note: Dictionary in notes:
+			if note["kind"] == "kudos":
+				text_box.visible = false
+				_speaker_tab.visible = false
+				await KudosCard.present(_ui_root, String(note["id"]), auto_advance_text)
+				continue
 			AudioManager.play_sfx("select" if note["kind"] == "new_ticket" else "confirm")
 			for line: String in note["lines"]:
 				await say(line)
@@ -602,6 +608,7 @@ func _build_ui() -> void:
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(root)
+	_ui_root = root
 
 	_banner = Panel.new()
 	_banner.position = Vector2(4, -24)

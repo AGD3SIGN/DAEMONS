@@ -8,7 +8,7 @@ extends Control
 ##   bag_screen()        4 pockets (left/right), use / toss
 ##   cmdb_screen()       every Daemon, seen/caught, entries
 ##   tickets_screen()    help desk ticket queue: open tickets by priority, then closed ones; pick one to read it
-##   kudos_screen()      every Kudos: unlocked ones by name, locked ones as ??? until earned
+##   kudos_screen()      every Kudos: unlocked ones by name, locked ones as ??? until earned; your rank and KP up top
 ##   rack_screen()       Server Rack: withdraw / deposit / move between 12 racks of 30
 ##   shop(stock)         Supply Closet: buy / sell
 ## Messages and yes/no questions go through the Overworld's text box (world.show_message / ask).
@@ -1050,10 +1050,13 @@ func kudos_screen() -> void:
 	for id: String in ids:
 		rows.append(("* " + String(DataRegistry.kudos[id]["name"])) if GameState.kudos.has(id) else "  ???")
 	list.describe = func(i: int) -> String:
-		return String(DataRegistry.kudos[ids[i]]["text"]) if GameState.kudos.has(ids[i]) else "Locked. Keep working."
+		var tier := "%s, %d KP. " % [String(Kudos.tier(ids[i]).get("name", "")).capitalize(), Kudos.points(ids[i])]
+		return tier + String(DataRegistry.kudos[ids[i]]["text"]) if GameState.kudos.has(ids[i]) else tier + "Locked. Keep working."
 	var start := 0
 	while true:
-		var r := await list.choose("KUDOS  %d/%d" % [GameState.kudos.size(), ids.size()], rows, [], start)
+		var title := "KUDOS %d/%d  %s  %d KP" % [GameState.kudos.size(), ids.size(), String(Kudos.rank()["name"]).to_upper(),
+			Kudos.balance()]
+		var r := await list.choose(title, rows, [], start)
 		if r["action"] != "pick":
 			break
 		start = r["index"]
