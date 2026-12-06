@@ -1161,19 +1161,22 @@ def build(name: str, painters: dict) -> None:
         import import_tile_sheet
         n = import_tile_sheet.overlay(sheet, painted, name, LAYOUT)
         print("  %d painted tiles from %s" % (n, painted))
-    fix = "art_src/tiles/%s_seamless.png" % name  # repainted ground that tiles without seams
-    if os.path.exists(fix):
-        sys.path.insert(0, "tools/art_import")
-        import import_tile_sheet
-        slots = json.load(open(import_tile_sheet.SLOTS))["seamless"][name]
+        # Even the painted ground so copies join without a grid (one palette per kind of tile, an evened outer
+        # pixel), then move props, signs and flowers onto it. A fix sheet (<theme>_seamless.png) repaints the
+        # ground first.
         old = import_tile_sheet.ground_colors(sheet, LAYOUT)
-        n = import_tile_sheet.overlay(sheet, fix, name, LAYOUT, slots)
+        slots = ["grass", "grass#1", "grass#2", "grass#3", "water", "water#1"]
+        fix = "art_src/tiles/%s_seamless.png" % name
+        if os.path.exists(fix):
+            fixed = json.load(open(import_tile_sheet.SLOTS))["seamless"][name]
+            print("  %d seamless tiles from %s" % (import_tile_sheet.overlay(sheet, fix, name, LAYOUT, fixed), fix))
         import_tile_sheet.make_seamless(sheet, LAYOUT, slots)
-        print("  %d tiles moved onto the new grass" % import_tile_sheet.reground(sheet, LAYOUT, old))
-        print("  %d seamless tiles from %s" % (n, fix))
+        print("  %d tiles moved onto the evened grass" % import_tile_sheet.reground(sheet, LAYOUT, old))
     import nature  # separate trees for forests, seamless cable tangles and their "over" cells (row 7)
     nature.forest(sheet, name, LAYOUT)
     nature.cables(sheet, name, LAYOUT)
+    nature.docks(sheet, name, LAYOUT)
+    nature.roofs(sheet, name, LAYOUT)
     sheet.save(OUT % name)
     print("wrote", OUT % name)
 

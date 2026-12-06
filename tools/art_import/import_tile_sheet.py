@@ -137,7 +137,8 @@ def make_seamless(sheet: Image.Image, layout: dict, slots: list, colors: int = 1
             sheet.paste(q.crop((T * i, 0, T * i + T, T)).convert("RGBA"), (cx * T, cy * T))
 
 
-GROUND = ("grass", "water", "tree")  # slots that are ground themselves (trees are cut later by nature.py)
+# Slots painted standing on grass. (Not plants, whose leaves reach the tile's edge, or ledges, whose lip is grass.)
+ON_GRASS = ("prop_a", "prop_b", "prop_c", "prop_d", "decor_a", "decor_b", "sign", "flowers", "fence", "cable_tangle")
 
 
 def ground_colors(sheet: Image.Image, layout: dict) -> list:
@@ -151,8 +152,8 @@ def ground_colors(sheet: Image.Image, layout: dict) -> list:
 
 
 def reground(sheet: Image.Image, layout: dict, old: list, tol: int = 36) -> int:
-    """After the grass is repainted, props, signs and flowers still stand on the old painted grass. In every other
-    slot, the old grass reachable from the tile's edge (green, so not an outline, a pebble or metal) becomes the new grass
+    """After the grass is repainted, props, signs and flowers still stand on the old painted grass. In each slot in
+    ON_GRASS, the old grass reachable from the tile's edge (green, so not an outline, a pebble or metal) becomes the new grass
     at the same spot. Returns how many tiles changed."""
     green = lambda p: p[1] > p[0] + 12 and p[1] > p[2] + 12 and sum(p) > 150  # not pebbles, outlines or metal
     old = [g for g in old if green(g)]
@@ -161,7 +162,7 @@ def reground(sheet: Image.Image, layout: dict, old: list, tol: int = 36) -> int:
     grass = sheet.crop((gx * T, gy * T, gx * T + T, gy * T + T)).load()
     changed = 0
     for slot, (cx, cy) in layout.items():
-        if slot.split("#")[0].split("@")[0] in GROUND:
+        if slot.split("#")[0] not in ON_GRASS:
             continue
         tile = sheet.crop((cx * T, cy * T, cx * T + T, cy * T + T))
         px = tile.load()

@@ -212,41 +212,48 @@ def draw_tangle(ground: Image.Image, outline: tuple, cables: list, seed: int) ->
     """A 64x64 tangle that wraps on every side. Returns (image, mask of cable pixels)."""
     size = A * 2
     im = Image.new("RGBA", (size, size))
+    deep = Image.eval(ground.convert("RGB"), lambda v: int(v * 0.3)).convert("RGBA")  # the inside of the pile
     for y in (0, A):
         for x in (0, A):
-            im.paste(ground, (x, y))
+            im.paste(deep, (x, y))
     px = im.load()
     mask = [[False] * size for _ in range(size)]
     rng = random.Random(seed)
 
     def dot(cx, cy, rad, col):
-        for dy in range(-2, 3):
-            for dx in range(-2, 3):
+        for dy in range(-3, 4):
+            for dx in range(-3, 4):
                 if dx * dx + dy * dy <= rad * rad:
                     x, y = int(round(cx + dx)) % size, int(round(cy + dy)) % size
                     px[x, y] = col + (255,)
                     mask[y][x] = True
 
+    # 2026-12-05 (Brandon: the tangles "still look messy"): fewer, thicker cables, and the ones lower in the pile
+    # drawn darker so it reads as a heap with depth instead of flat noodles.
+    n = 12
+    heads = [(1, 0), (0, 1), (1, 1), (1, -1)]   # across, down and both diagonals; each wraps once per 64 pixels
     lines = []
-    for i in range(14):
-        lines.append((i % 2 == 0, (i * 9 + rng.randint(0, 8)) % size, rng.choice([1, 2]), rng.uniform(3, 7),
-                      rng.uniform(0, 6.28), rng.choice([1, 2, 3]), rng.uniform(1, 3), rng.uniform(0, 6.28),
-                      cables[i % len(cables)]))
+    for i in range(n):
+        # Wiggles in both directions, kept gentle enough (slope under 1) that a cable never folds back on itself.
+        wig = [[(k, rng.uniform(1.5, 5.0) / k, rng.uniform(0, 6.28)) for k in (1, 2)] for _ in range(2)]
+        lines.append((heads[i % 4], (rng.uniform(0, size), rng.uniform(0, size)), wig, cables[i % len(cables)]))
     rng.shuffle(lines)
-    for across, base, k1, a1, p1, k2, a2, p2, (main, shade, light) in lines:
-        pts = []
-        for s in range(size * 4):
-            t = s / 4.0
-            off = base + a1 * math.sin(2 * math.pi * k1 * t / size + p1) + a2 * math.sin(2 * math.pi * k2 * t / size + p2)
-            pts.append((t, off) if across else (off, t))
+    for depth, ((hx, hy), (x0, y0), wig, (main, shade, light)) in enumerate(lines):
+        dim = 0.45 + 0.55 * depth / (n - 1)   # bottom of the pile in shadow, top in the light
+        tone = lambda col: tuple(int(v * dim) for v in col)
+        wave = lambda w, t: sum(amp * math.sin(2 * math.pi * k * t / size + ph) for k, amp, ph in w)
+        pts = [(x0 + hx * t + wave(wig[0], t), y0 + hy * t + wave(wig[1], t)) for t in (s / 4.0 for s in range(size * 4))]
+        across = hx != 0
+        for x, y in pts:  # its shadow on what's under it
+            dot(x + (0 if across else 1.5), y + (1.5 if across else 0), 2.6, tone(tuple(int(v * 0.5) for v in outline)))
         for x, y in pts:
-            dot(x, y, 2.2, outline)
+            dot(x, y, 2.8, outline)
         for x, y in pts:
-            dot(x, y, 1.2, shade)
+            dot(x, y, 1.9, tone(shade))
         for x, y in pts:
-            dot(x - (0 if across else 0.6), y - (0.6 if across else 0), 0.7, main)
-        for x, y in pts[::3]:
-            dot(x - (0 if across else 1), y - (1 if across else 0), 0.3, light)
+            dot(x - (0 if across else 0.7), y - (0.7 if across else 0), 1.1, tone(main))
+        for x, y in pts[::2]:
+            dot(x - (0 if across else 1.3), y - (1.3 if across else 0), 0.4, tone(light))
     return im, mask
 
 
@@ -281,3 +288,42 @@ def cables(sheet: Image.Image, theme: str, layout: dict) -> None:
         put(sheet, xy, tile)
         tp = tile.load()
         put(sheet, OVER[i], over_tile(tile, lambda x, y, tp=tp: not near_ground(tp[x, y], pal)))
+
+
+PLANK_THEMES = {"harbor"}  # "path" is dock planks
+
+
+def docks(sheet: Image.Image, theme: str, layout: dict) -> None:
+    """Dock planks whose boards line up from tile to tile (2026-12-05: the painted variants put their boards and
+    nails at different heights, so every join showed). The variants become the base tile and its mirror image:
+    same board lines, nail rows at either end like real plank joints."""
+    if theme not in PLANK_THEMES:
+        return
+    base = cell(sheet, layout["path"])
+    put(sheet, layout["path#1"], base.transpose(Image.FLIP_LEFT_RIGHT))
+    put(sheet, layout["path#2"], base)
+
+
+def roofs(sheet: Image.Image, theme: str, layout: dict) -> None:
+    """Roof tiles that stack (2026-12-05: painted roofs carry their own outline and eave in their top and bottom
+    rows, so a roof two tiles tall showed a band across its middle). Rows touching the top or bottom edge that are
+    much darker or brighter than the middle of the tile take the row 8 pixels further in (roof patterns repeat about
+    that often). MapView's DepthView draws the ridge and eave once, around the whole roof."""
+    for slot in ("roof_red", "roof_blue"):
+        tile = cell(sheet, layout[slot])
+        lum = [sum(sum(tile.getpixel((x, y))[:3]) for x in range(A)) / A for y in range(A)]
+        mid = sorted(lum[8:24])[8]
+        off = lambda y: lum[y] < mid * 0.85 or lum[y] > mid * 1.06
+        band = []
+        for ys in (range(A), range(A - 1, -1, -1)):
+            for y in ys:
+                if not off(y) or y in band or len(band) > 10:
+                    break
+                band.append(y)
+        fixed = tile.copy()
+        for y in band:
+            src = y + 8 if y < A // 2 else y - 8
+            while src in band:
+                src += 8 if y < A // 2 else -8
+            fixed.paste(tile.crop((0, src, A, src + 1)), (0, y))
+        put(sheet, layout[slot], fixed)
