@@ -396,7 +396,16 @@ when it starts, usually a phone message), "wait_in"? (maps where it doesn't star
 Starting a goal sets flag `goal_<id>`, finishing it `goal_<id>_done`.
 
 ## kudos.json (achievements, GDD §6)
-A list of `{"id", "name", "text", "goal" (condition)}`. Unlocked Kudos show on the phone's KUDOS app.
+A list of `{"id", "name", "tier", "text", "from" (optional), "goal" (condition)}`. `tier` is a key of rewards.json
+tiers (bronze, silver, gold); `from` is who signs the card (default: rewards.json `default_from`). Unlocking one shows
+the KUDOS! card; the phone's KUDOS app lists them with your rank and KP.
+
+## rewards.json (Kudos Points and the Swag Store, 2026-12-06)
+- `tiers`: `{id: {name, points, color, dark}}`: KP per Kudos and the card's header colors.
+- `ranks`: `[{id, name, kp}]`, starting at 0 and rising. Your rank is the highest whose `kp` your *earned* KP reaches.
+- `store`: `[{id, tab, name, text, cost, rank, ...}]`. `tab` is swag, perks or items; `rank` is the rank needed.
+  Items add `item` and `qty` and can be redeemed again. Swag and perks are one-time; lanyards add `color` (shown on
+  the trainer card). Perk ids the code knows: `remote_support`, `supply_discount`.
 
 Depth (2026-12-05): MapView adds a DepthView that shades roofs (roof_red, roof_blue), walls (wall, window, door),
 water shores and cable_tangle edges, and the ground around them, using only tile names. A new tile that should get

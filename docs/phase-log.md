@@ -4,6 +4,32 @@ Newest entries at the top. Each entry: what's done, decisions, what's next.
 
 ---
 
+## 2026-12-06 — Kudos Points, the KUDOS! card, the Swag Store and button art
+
+**Done**
+- **Button art** from "UI Pixel Buttons" (dizeoakamatsu, free for commercial use; raw pack in the gitignored
+  `art_src/packs/`). `tools/art_import/import_button_glyphs.py` copies the glyphs into `assets/ui/buttons/` and draws
+  the Z, X and M keycaps and white Nintendo letters the pack lacks. `InputPrompts.glyph(action)` picks the one for the
+  scheme in use (none on touch, none for Nintendo +/-). `ButtonPrompt` shows `[glyph] WORD` rows and falls back to the
+  button's name. Used by the overworld corner tag, battle BACK hints, the end-of-demo prompt, the card and the store.
+  Credited in the end-of-demo roll.
+- **Kudos Points.** Each Kudos has a tier (bronze 1 KP, silver 3, gold 10) and a sender (Marge unless the joke
+  belongs to someone else). `data/rewards.json` holds tiers, ranks (Intern 0, Help Desk Tech 5, Tier 2 15, Sysadmin
+  30, Senior Engineer 50) and the store. Rank comes from KP *earned*, so spending never demotes you. The 15 demo
+  Kudos add up to 56 KP. Helpers in `scripts/util/kudos.gd`.
+- **KUDOS! card** (Brandon's pick of the mockups): tier header band, medal, joke, sender, +KP pill, rank progress or
+  PROMOTED!, confetti, its own jingle (`kudos`, `promoted` from Ninja Adventure). A half-second guard stops a held
+  button skipping it. Auto-advancing runs (tests) skip it.
+- **Swag Store** kiosk (a terminal at the top-left of every Help Desk, dialogue cmd `open_swag_store`). Dark terminal
+  style; tabs SWAG / PERKS / ITEMS; YES/NO before spending; keyboard, pad, mouse and touch.
+  - Swag: four lanyards, worn on the trainer card (which also shows RANK).
+  - Perks: Remote Support (RACK in each Forgeling's STACK menu, no healing), Staff Discount (10% off buying;
+    selling still pays half the listed price, so it can't be farmed).
+  - Items: supply bundles, the rarer ones rank-gated. Nothing makes battles easier than money already could.
+- Saves keep `kp_spent`, `swag` and `lanyard` (older saves load with none).
+
+**Tests:** 537 passing (new: test_button_glyphs, test_kudos_rewards, test_swag_store).
+
 ## 2026-12-06 — Real audio: Ninja Adventure music, jingles and sounds
 
 Brandon: "add the Ninja Adventure audio to the game, but put the audio where it obviously belongs. Forgelings level

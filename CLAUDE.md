@@ -76,12 +76,12 @@ res://
   autoload/        DataRegistry, GameState, SaveManager, AudioManager, SceneRouter, ScreenFitter, Settings,
                    InputPrompts, TouchControls, AppLifecycle
   data/            species, moves, types, items, config_profiles, tiles, balance, level_caps, region_map, tickets,
-                   kudos, goals, certifications, demo_roster, demo_end, title_screen, whats_new, feedback, build_info (.json);
+                   kudos, rewards, goals, certifications, demo_roster, demo_end, title_screen, whats_new, feedback, build_info (.json);
                    maps/, encounters/, dialogue/ (per-town files, act1_phone, hx_* story placeholders), trainers/
   scenes/          overworld/, battle/, ui/, debug/, menus/ (empty for now)
   scripts/         battle/ (battle_scene.gd, sim/, ui/), overworld/ (+ events/), ui/ (+ title/), daemon/, util/, debug/
   assets/          audio/ (music, jingles, sfx: Ninja Adventure, CC0), sprites/daemons/ (<id>_sheet.png), sprites/characters/, battle_bg/ (<map_id>.png + 2 pads), tiles/ (<theme>.png per area),
-                   ui/, fonts/, audio/
+                   ui/ (+ buttons/: prompt glyphs from UI Pixel Buttons), fonts/, audio/
   tests/           test_*.gd (GUT, flat)
   docs/            gdd.md, design.md, phase-log.md, data-format.md, build.md, story-outline.md, story-demo-draft.md,
                    battle-scene-spec.md, whats-new-spec.md, slice-audit.md, gdd-gap-report.md, rename-leftovers.md,
@@ -93,7 +93,7 @@ res://
   services/        feedback-worker/ (Cloudflare Worker: in-game feedback -> private AGD3SIGN/daemons-feedback issues)
   tools/           feedback/ (feedback_report.sh, run by the SessionStart hook), audio/ (import_pack_audio.py: Ninja Adventure
                    audio -> assets/audio/<music|jingles|sfx>/<id>), art_import/ (import_sheet.gd,
-                   import_character.gd, pixel_map_sheet.gd, polish_sheet.py, import_battle_bg.py), art_prompts/ (build_prompts.py),
+                   import_character.gd, pixel_map_sheet.gd, polish_sheet.py, import_battle_bg.py, import_button_glyphs.py), art_prompts/ (build_prompts.py),
                    balance/ (run.gd: battle-sim probes, e.g. the no-grind road to Dana), tiles/ (build_tilesets.py: one overworld tileset
                    per area, matched to its battle background), type_map/ (build_type_map.py
                    -> docs/type-map.html; re-run when data/types.json changes), export_ios.sh, run_ios_simulator.sh,
