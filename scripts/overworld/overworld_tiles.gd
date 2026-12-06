@@ -19,6 +19,8 @@ static var _tile_sets: Dictionary = {}   # theme -> TileSet
 static var _coords_by_name: Dictionary = {}
 static var _variants_by_name: Dictionary = {}
 static var _edge_by_name: Dictionary = {}
+static var _pattern_by_name: Dictionary = {}
+static var _over_by_name: Dictionary = {}
 
 
 static func texture_path(theme: String) -> String:
@@ -49,6 +51,8 @@ static func tile_set(theme: String = DEFAULT_THEME) -> TileSet:
 	_coords_by_name = {}
 	_variants_by_name = {}
 	_edge_by_name = {}
+	_pattern_by_name = {}
+	_over_by_name = {}
 	for tile_name: String in DataRegistry.tiles:
 		var t: Dictionary = DataRegistry.tiles[tile_name]
 		var cells: Array[Vector2i] = [Vector2i(int(t["atlas"][0]), int(t["atlas"][1]))]
@@ -58,7 +62,17 @@ static func tile_set(theme: String = DEFAULT_THEME) -> TileSet:
 		if t.has("edge"):
 			edge = Vector2i(int(t["edge"][0]), int(t["edge"][1]))
 			_edge_by_name[tile_name] = edge
-		for coords in cells + ([edge] if edge.x >= 0 else []):
+		var extra: Array[Vector2i] = []
+		if edge.x >= 0:
+			extra.append(edge)
+		for key in ["pattern", "over"]:
+			if t.has(key):
+				var list: Array[Vector2i] = []
+				for v: Array in t[key]:
+					list.append(Vector2i(int(v[0]), int(v[1])))
+				extra.append_array(list)
+				(_pattern_by_name if key == "pattern" else _over_by_name)[tile_name] = list
+		for coords in cells + extra:
 			source.create_tile(coords)
 			var data := source.get_tile_data(coords, 0)
 			data.set_custom_data("name", tile_name)
@@ -68,6 +82,25 @@ static func tile_set(theme: String = DEFAULT_THEME) -> TileSet:
 		_variants_by_name[tile_name] = cells
 	_tile_sets[theme] = ts
 	return ts
+
+
+## The cell drawn above a character standing on `tile_name` at `cell` (their legs vanish into it), or (-1, -1).
+static func over_at(tile_name: String, cell: Vector2i) -> Vector2i:
+	tile_set()
+	if not _over_by_name.has(tile_name):
+		return Vector2i(-1, -1)
+	return _over_by_name[tile_name][_parity(cell)]
+
+
+static func _parity(cell: Vector2i) -> int:
+	return posmod(cell.x, 2) + 2 * posmod(cell.y, 2)
+
+
+## A forest's separate-tree art (tools/tiles/nature.py): assets/tiles/<theme>_tree.png, or null if the theme's
+## "tree" isn't a tree (a wall, a cliff).
+static func tree_texture(theme: String) -> Texture2D:
+	var path := "res://assets/tiles/%s_tree.png" % theme
+	return load(path) if ResourceLoader.exists(path) else null
 
 
 static func coords_of(tile_name: String) -> Vector2i:
@@ -82,6 +115,8 @@ static func coords_at(tile_name: String, cell: Vector2i, below: String = "") -> 
 	tile_set()
 	if _edge_by_name.has(tile_name) and below != "" and below != tile_name:
 		return _edge_by_name[tile_name]
+	if _pattern_by_name.has(tile_name):  # a 2x2 pattern that wraps, so no tile edges show
+		return _pattern_by_name[tile_name][_parity(cell)]
 	var cells: Array = _variants_by_name.get(tile_name, [])
 	if cells.size() <= 1:
 		return coords_of(tile_name)

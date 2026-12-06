@@ -1160,6 +1160,9 @@ def build(name: str, painters: dict) -> None:
         import import_tile_sheet
         n = import_tile_sheet.overlay(sheet, painted, name, LAYOUT)
         print("  %d painted tiles from %s" % (n, painted))
+    import nature  # separate trees for forests, seamless cable tangles and their "over" cells (row 7)
+    nature.forest(sheet, name, LAYOUT)
+    nature.cables(sheet, name, LAYOUT)
     sheet.save(OUT % name)
     print("wrote", OUT % name)
 

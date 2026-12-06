@@ -99,6 +99,12 @@ layout), so this list is shared by every theme: a theme only changes how a tile 
 | behavior | none, hot_zone (wild encounters, Phase 5), ledge_down (hop down only), water (blocked until surfing), door (warp, Phase 4b), counter (talk across) |
 | variants | optional [[column, row], ...]: other looks for the same tile; MapView scatters them (fixed per cell) |
 | edge | optional [column, row]: the front face (a wall's face, a tree with its trunk), drawn where the tile below is a different tile |
+| pattern | optional 4 cells [[x even, y even], [x odd, y even], [x even, y odd], [x odd, y odd]]: a 2x2 pattern picked by cell position, so a patch shows no tile edges (cable_tangle) |
+| over | optional 4 cells, one per pattern cell: drawn just above a character standing on the tile, so their legs vanish into it |
+
+Forests (2026-12-05): in themes with `assets/tiles/<theme>_tree.png` (made by tools/tiles/nature.py from the painted
+front-row tree), "tree" cells are drawn as separate trees by ForestView; the tile under them is dark forest floor,
+or plain ground (the tree's `edge` cell) along the forest's sides.
 
 `prop_a`-`prop_d` (solid) and `decor_a`/`decor_b` (walkable) are each area's own small props: cable spools and cones on
 Route 2, crates and containers at the harbor, turbines in the Power Plant.

@@ -83,3 +83,40 @@ func test_every_area_tileset_has_a_painted_sheet_slot_list() -> void:
 				used[m["legend"][ch]] = true
 		for tile_name: String in used:
 			assert_true(tile_name in list, "%s's sheet asks for %s (used by %s)" % [theme, tile_name, id])
+
+
+## 2026-12-05 (Brandon: "The tree borders need to look like the trees that are actually separated"): towns draw
+## their forests as separate painted trees (tools/tiles/nature.py) over a dark floor, with plain ground under the
+## trees along every side.
+func test_town_forests_are_separate_trees() -> void:
+	var view := MapView.new()
+	add_child_autofree(view)
+	assert_true(view.load_map("onboarding_town"))
+	assert_not_null(view.forest, "the town has a forest")
+	assert_gt(view.forest.tree_count(), 200, "one tree per tree cell, plus more between them")
+	var edge := Vector2i(DataRegistry.tiles["tree"]["edge"][0], DataRegistry.tiles["tree"]["edge"][1])
+	assert_eq(view.layer.get_cell_atlas_coords(Vector2i(1, 5)), edge, "beside the grass: ground under the tree")
+	assert_ne(view.layer.get_cell_atlas_coords(Vector2i(0, 0)), edge, "deep in the forest: forest floor")
+	assert_false(view.is_walkable(Vector2i(1, 5)), "trees still block")
+	var route := MapView.new()
+	add_child_autofree(route)
+	route.load_map("route_1")
+	assert_null(route.forest, "Route 1's 'trees' are corridor walls")
+
+
+## Cable tangles: a 2x2 pattern so no tile edges show, and "over" cells drawn just above characters standing in
+## them (Brandon: "it should look like I'm submerged in a pile of cables").
+func test_standing_in_cables_hides_your_legs() -> void:
+	var view := MapView.new()
+	add_child_autofree(view)
+	view.load_map("onboarding_town")
+	var a := view.layer.get_cell_atlas_coords(Vector2i(2, 2))
+	var b := view.layer.get_cell_atlas_coords(Vector2i(3, 2))
+	var c := view.layer.get_cell_atlas_coords(Vector2i(4, 2))
+	assert_ne(a, b, "neighbors use different parts of the pattern")
+	assert_eq(a, c, "and it repeats every 2 cells")
+	var over: TileMapLayer = view.get_node("Over2")
+	assert_eq(over.z_index, CharacterSprites.depth(2) + 1, "above someone standing in row 2")
+	assert_lt(over.z_index, CharacterSprites.depth(3), "below someone in the row in front")
+	assert_ne(over.get_cell_source_id(Vector2i(3, 2)), -1, "the tangle has an over cell")
+	assert_eq(over.get_cell_source_id(Vector2i(10, 2)), -1, "grass doesn't")

@@ -307,9 +307,19 @@ func _validate_tiles(raw: Variant) -> void:
 			_err(where, "'collision' must be true or false")
 		_one_of(t, "behavior", where, TILE_BEHAVIORS)
 		# Extra looks for the same tile, scattered by MapView (2026-12-05); "edge" is its front face.
+		# "pattern" (4 cells picked by cell parity) and "over" (drawn above characters standing on it, one per
+		# pattern cell) are for cable tangles that don't show tile edges (tools/tiles/nature.py).
 		var looks: Array = t.get("variants", []).duplicate()
 		if t.has("edge"):
 			looks.append(t["edge"])
+		for key in ["pattern", "over"]:
+			if t.has(key):
+				if typeof(t[key]) != TYPE_ARRAY or t[key].size() != 4:
+					_err(where, "'%s' must be 4 cells: [x even, y even], [x odd, y even], [x even, y odd], [x odd, y odd]" % key)
+				else:
+					looks.append_array(t[key])
+		if t.has("over") and not t.has("pattern"):
+			_err(where, "'over' needs a 'pattern'")
 		for v: Variant in looks:
 			if typeof(v) != TYPE_ARRAY or v.size() != 2 or not _is_int(v[0]) or not _is_int(v[1]):
 				_err(where, "'variants' must be a list of [column, row]")

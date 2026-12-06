@@ -27,7 +27,7 @@ func test_tileset_custom_data() -> void:
 	assert_eq(ts.tile_size, Vector2i(32, 32), "32x32 art, drawn into 16-pixel cells by MapView (2026-12-05)")
 	assert_eq(OverworldTiles.coords_of("tree"), Vector2i(4, 0))
 	var source: TileSetAtlasSource = ts.get_source(OverworldTiles.SOURCE_ID)
-	assert_eq(source.get_tiles_count(), 50, "30 tiles + 6 props + 12 variants + 2 edges (area tilesets, 2026-12-05)")
+	assert_eq(source.get_tiles_count(), 58, "30 tiles + 6 props + 12 variants + 2 edges + the cable pattern's 4 + 4 over (2026-12-05)")
 	var tangle := source.get_tile_data(OverworldTiles.coords_of("cable_tangle"), 0)
 	assert_eq(tangle.get_custom_data("behavior"), "hot_zone")
 	assert_true(source.get_tile_data(OverworldTiles.coords_of("tree"), 0).get_custom_data("collision"))

@@ -10,6 +10,10 @@ var map_id: String = ""
 var map_data: Dictionary = {}
 var size_cells := Vector2i.ZERO
 var layer: TileMapLayer
+## Cable tangles' "over" cells, one layer per row, drawn above characters standing in that row.
+var overs: Array = []
+## Separate trees for themes whose "tree" is a real tree (OverworldTiles.tree_texture).
+var forest: Node2D
 ## Cells taken by NPCs and other solid events (Phase 4b fills this in).
 var occupied: Dictionary = {}
 
@@ -20,23 +24,85 @@ func load_map(id: String) -> bool:
 	map_data = DataRegistry.get_map(id)
 	if map_data.is_empty():
 		return false
-	if layer != null:
-		layer.queue_free()
+	for old in [layer, forest] + overs:
+		if old != null:
+			old.queue_free()
+	overs = []
+	var theme := String(map_data.get("tileset", OverworldTiles.DEFAULT_THEME))
 	layer = TileMapLayer.new()
 	layer.name = "Ground"
-	layer.tile_set = OverworldTiles.tile_set(String(map_data.get("tileset", OverworldTiles.DEFAULT_THEME)))
+	layer.tile_set = OverworldTiles.tile_set(theme)
 	layer.scale = Vector2.ONE * float(TILE) / OverworldTiles.ART_SIZE  # 32px art in 16px cells
 	add_child(layer)
 	var legend: Dictionary = map_data["legend"]
 	var rows: Array = map_data["rows"]
 	size_cells = Vector2i(String(rows[0]).length(), rows.size())
+	var tree_tex := OverworldTiles.tree_texture(theme)
+	var over_rows := {}   # row -> {cell: atlas coords}
 	for y in rows.size():
 		var row := String(rows[y])
 		for x in row.length():
 			var cell := Vector2i(x, y)
+			var tile_name: String = legend[row[x]]
 			var below: String = legend[String(rows[y + 1])[x]] if y + 1 < rows.size() else ""
-			layer.set_cell(cell, OverworldTiles.SOURCE_ID, OverworldTiles.coords_at(legend[row[x]], cell, below))
+			if tree_tex != null and tile_name == "tree":
+				# A forest of separate trees (drawn by `forest`): plain ground under the ones on its sides, dark
+				# forest floor inside.
+				below = "" if _all_trees_around(cell) else "grass"
+			layer.set_cell(cell, OverworldTiles.SOURCE_ID, OverworldTiles.coords_at(tile_name, cell, below))
+			var over := OverworldTiles.over_at(tile_name, cell)
+			if over.x >= 0:
+				over_rows.get_or_add(y, {})[cell] = over
+	for y: int in over_rows:
+		# Above a character standing in this row (their legs vanish into the cables), below the next row's.
+		var o := TileMapLayer.new()
+		o.name = "Over%d" % y
+		o.tile_set = layer.tile_set
+		o.scale = layer.scale
+		o.z_index = CharacterSprites.depth(y) + 1
+		for cell: Vector2i in over_rows[y]:
+			o.set_cell(cell, OverworldTiles.SOURCE_ID, over_rows[y][cell])
+		add_child(o)
+		overs.append(o)
+	forest = null
+	if tree_tex != null:
+		forest = ForestView.new()
+		forest.name = "Forest"
+		forest.setup(tree_tex, _tree_spots())
+		add_child(forest)
 	return true
+
+
+func _is_tree(cell: Vector2i) -> bool:
+	if not is_inside(cell):
+		return true  # the forest carries on past the map's edge
+	var row := String(map_data["rows"][cell.y])
+	return String(map_data["legend"][row[cell.x]]) == "tree"
+
+
+func _all_trees_around(cell: Vector2i) -> bool:
+	for d: Vector2i in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+		if not _is_tree(cell + d):
+			return false
+	return true
+
+
+## Where the forest's trees stand (top-left, in map pixels), back to front: one per tree cell, and one more
+## between every 2x2 block of tree cells, so a forest is packed with separate trees and no tile edges show.
+func _tree_spots() -> Array[Vector3]:
+	var spots: Array[Vector3] = []   # x, y, mirrored (0/1)
+	for y in size_cells.y:
+		for x in size_cells.x:
+			var cell := Vector2i(x, y)
+			if not _is_tree(cell):
+				continue
+			var h := absi((x * 73856093) ^ (y * 19349663))
+			spots.append(Vector3(x * TILE + (h % 3) - 1, y * TILE, h % 2))
+			if _is_tree(cell + Vector2i(1, 0)) and _is_tree(cell + Vector2i(0, 1)) and _is_tree(cell + Vector2i(1, 1)) \
+					and y + 1 < size_cells.y and x + 1 < size_cells.x:
+				spots.append(Vector3(x * TILE + TILE / 2, y * TILE + TILE / 2, (h / 7) % 2))
+	spots.sort_custom(func(a: Vector3, b: Vector3) -> bool: return a.y < b.y or (a.y == b.y and a.x < b.x))
+	return spots
 
 
 func pixel_size() -> Vector2i:

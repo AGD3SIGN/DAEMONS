@@ -44,8 +44,8 @@ static func frame_height(tex: Texture2D) -> int:
 
 
 ## Draw order for characters: lower on screen = in front (tall sprites overlap the row above).
-static func depth(row: int) -> int:
-	return 1 + row
+static func depth(row: int) -> int:  # every other z, so a row can draw things just above its characters (cable tangles)
+	return 1 + 2 * row
 
 
 static func frame_index(facing: Vector2i, frame: int) -> int:

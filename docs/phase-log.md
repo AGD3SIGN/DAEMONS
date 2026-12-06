@@ -4,6 +4,29 @@ Newest entries at the top. Each entry: what's done, decisions, what's next.
 
 ---
 
+## 2026-12-05 — Separate trees, cables you sink into, detailed characters, battle fills wide screens
+
+Brandon, after the painted tiles went in: tile edges showed, forests should "look like the trees that are actually
+separated", walking in cables should look "submerged", characters should match the detail, and on a wide window
+the battle's edges were streaky.
+
+- **Forests** (town, harbor, terraces, construction): tools/tiles/nature.py cuts the painted front-row tree off its
+  ground (along its dark outline) into assets/tiles/<theme>_tree.png. MapView's ForestView draws one per tree cell,
+  plus one between every 2x2 block, back to front. Under them: dark forest floor inside, plain ground along the
+  sides. The Dead Zone keeps its painted twigs; indoor "trees" are walls and stay tiles.
+- **Cable tangles**: tiles.json `pattern` (2x2 by cell parity, atlas row 7) and `over` cells. Town, harbor and
+  Dead Zone get a seamless tangle drawn in the painted tangle's colors; other themes repeat their painted tile.
+  Over cells are drawn per row at depth(row) + 1, so a character's legs vanish into the cables. CharacterSprites.depth
+  is now 1 + 2 * row to leave that gap.
+- **Characters**: walking sheets are 48x56 frames from the same source art (import_character.gd --all), polished to
+  16 colors, drawn at half scale. Nothing new to generate.
+- **Battle**: the painted scene grows to fill a view wider than 3x (horizon kept on the layout's) instead of
+  stretching its edge columns.
+
+Known: some painted grass and water tiles (harbor, terraces, Port City water) still show faint tile edges.
+
+---
+
 ## 2026-12-05 — Painted tile sheets, at 32x32
 
 Brandon's 18 painted sheets (art_src/tiles/<theme>.png, copied from art_src/tile sheets/) are imported for every
