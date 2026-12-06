@@ -1,8 +1,8 @@
 """Import a painted overworld tile sheet (docs/art-prompts/12-tile-sheets.md) into assets/tiles/<theme>.png.
 
-The source is magenta with up to 6 columns of square tiles (16x16 art pixels each, about 9x scale), in the order
-tools/tiles/sheet_slots.json lists for that theme. Each tile is found by the magenta gaps around it, snapped to
-16x16 clean pixels (majority color of the middle of each art pixel) and written into its slot of the theme's
+The source is magenta with up to 6 columns of square tiles, in the order tools/tiles/sheet_slots.json lists for that
+theme. Each tile is found by the magenta gaps around it, snapped to 32x32 clean pixels (2026-12-05: the generator
+paints finer than 16x16, and squeezing to 16 smeared it; the game draws 32x32 tiles into its 16-pixel grid) (majority color of the middle of each art pixel) and written into its slot of the theme's
 8x8 atlas. Squares left magenta keep the script-drawn tile.
 
 Run from the repo root with any Python that has Pillow:
@@ -17,8 +17,12 @@ from collections import Counter
 
 from PIL import Image
 
-T = 16
+T = 32  # atlas tile size in texture pixels (OverworldTiles.ART_SIZE)
 COLS = 6
+# Painted slots that stay script-drawn. The generator paints indoor wall TOPS like wall fronts (a cream panel with
+# trim), so a wall two or more tiles tall shows as stacked bands; the plain script top reads as a wall seen from
+# above. The painted front (interior_wall@edge) is still used. (2026-12-05)
+KEEP_SCRIPT = {"interior_wall", "interior_wall#1"}
 SLOTS = "tools/tiles/sheet_slots.json"
 OUT = "assets/tiles/%s.png"
 
@@ -62,7 +66,7 @@ def find_tiles(im: Image.Image) -> list:
 
 
 def snap(im: Image.Image, box: tuple) -> Image.Image:
-    """One tile, resampled to 16x16 by majority vote over the middle of each art pixel."""
+    """One tile, resampled to TxT by majority vote over the middle of each art pixel."""
     x0, y0, x1, y1 = box
     px = im.load()
     out = Image.new("RGBA", (T, T))
@@ -94,7 +98,7 @@ def overlay(sheet: Image.Image, src_path: str, theme: str, layout: dict) -> int:
             flat += row + [None] * (COLS - len(row))
     placed = 0
     for slot, box in zip(slots, flat):
-        if box is None:
+        if box is None or slot in KEEP_SCRIPT:
             continue
         cx, cy = layout[slot]
         sheet.paste(snap(im, box), (cx * T, cy * T))

@@ -25,6 +25,7 @@ func load_map(id: String) -> bool:
 	layer = TileMapLayer.new()
 	layer.name = "Ground"
 	layer.tile_set = OverworldTiles.tile_set(String(map_data.get("tileset", OverworldTiles.DEFAULT_THEME)))
+	layer.scale = Vector2.ONE * float(TILE) / OverworldTiles.ART_SIZE  # 32px art in 16px cells
 	add_child(layer)
 	var legend: Dictionary = map_data["legend"]
 	var rows: Array = map_data["rows"]

@@ -11,8 +11,10 @@ only the look: no map, collision or encounter changes.
    background (`art_src/battle_bg/<map_id>.png`) so the colors and materials match.
 2. Save the approved image as `art_src/tiles/<theme>.png` (the theme is in each heading, e.g. `cable_run.png`).
 3. Import: `python tools/art_import/import_tile_sheet.py art_src/tiles/<theme>.png`, then
-   `godot --headless --import`. It reads each square, snaps it to 16x16 clean pixels and writes
-   `assets/tiles/<theme>.png`. EMPTY or failed squares keep the script-drawn tile.
+   `godot --headless --import`. It reads each square, snaps it to 32x32 clean pixels and writes
+   `assets/tiles/<theme>.png`. EMPTY or failed squares keep the script-drawn tile. (2026-12-05: the generator
+   paints finer than the 16x16 the style block asks for, so tiles are kept at 32x32 and drawn into the game's
+   16-pixel grid at half scale. Indoor wall TOPS stay script-drawn: the generator paints them like wall fronts.)
 4. If a tile has visible seams in game, ask for "the same tile, but seamless: its left edge must continue into its
    right edge and its top into its bottom", and re-import.
 

@@ -4,6 +4,19 @@ Newest entries at the top. Each entry: what's done, decisions, what's next.
 
 ---
 
+## 2026-12-05 — Painted tile sheets, at 32x32
+
+Brandon's 18 painted sheets (art_src/tiles/<theme>.png, copied from art_src/tile sheets/) are imported for every
+area. The generator painted at roughly 32 pixels per tile, and squeezing to 16x16 smeared props like the bookshelf
+and crates, so the atlases are now 8x8 of 32x32 tiles (256x256). Script-drawn tiles are doubled to match.
+OverworldTiles.ART_SIZE = 32 is the TileSet tile size; MapView scales the layer by 0.5, so the grid, movement,
+collision and events still count 16-pixel cells. Indoor wall tops (interior_wall, interior_wall#1) stay script-drawn
+because the painted ones were wall fronts and stacked into bands on tall walls (KEEP_SCRIPT in the importer).
+
+Known: a few sheets show faint seams (Port City water, Hexforge floor edges); re-generate those tiles if they bother.
+
+---
+
 ## 2026-12-05 — hx_ story scenes wired into the built maps
 
 New dialogue command `include` (runner, validator, slice audit). 27 hx_ scenes now play: the e-waste starter and

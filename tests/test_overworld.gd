@@ -24,7 +24,7 @@ func _place(cell: Vector2i, facing: Vector2i = Vector2i.DOWN) -> void:
 
 func test_tileset_custom_data() -> void:
 	var ts := OverworldTiles.tile_set()
-	assert_eq(ts.tile_size, Vector2i(16, 16))
+	assert_eq(ts.tile_size, Vector2i(32, 32), "32x32 art, drawn into 16-pixel cells by MapView (2026-12-05)")
 	assert_eq(OverworldTiles.coords_of("tree"), Vector2i(4, 0))
 	var source: TileSetAtlasSource = ts.get_source(OverworldTiles.SOURCE_ID)
 	assert_eq(source.get_tiles_count(), 50, "30 tiles + 6 props + 12 variants + 2 edges (area tilesets, 2026-12-05)")

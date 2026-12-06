@@ -21,7 +21,7 @@ func test_tilesets_share_one_layout() -> void:
 		var tex: Texture2D = load(OverworldTiles.texture_path(theme))
 		assert_not_null(tex, theme)
 		if tex:
-			assert_eq(tex.get_size(), Vector2(128, 128), "%s is the 8x8 atlas" % theme)
+			assert_eq(tex.get_size(), Vector2(256, 256), "%s is the 8x8 atlas of 32x32 tiles" % theme)
 
 
 func test_variants_and_edges_walk_like_the_tile_they_dress_up() -> void:
@@ -62,6 +62,8 @@ func test_route_1_draws_with_its_own_tiles() -> void:
 	assert_eq(source.texture.resource_path, "res://assets/tiles/cable_run.png")
 	assert_true(view.is_walkable(Vector2i(10, 5)), "the walkway is still walkable")
 	assert_false(view.is_walkable(Vector2i(0, 5)), "the corridor wall still blocks")
+	var cell_px := view.layer.to_global(view.layer.map_to_local(Vector2i(3, 2))) - view.global_position
+	assert_eq(cell_px, Vector2(3.5, 2.5) * OverworldTiles.TILE_SIZE, "32x32 tiles land on the 16-pixel grid")
 
 
 ## Painted sheets (docs/art-prompts/12-tile-sheets.md) are read in the order tools/tiles/sheet_slots.json lists.

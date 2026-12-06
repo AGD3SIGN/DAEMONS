@@ -3,7 +3,7 @@
 Brandon: "have the environment be a little more detailed as you walk around just so it fits the same feel as
 the battle backgrounds when they transition into the scene." Colors are taken from assets/battle_bg/<map>.png.
 
-Every theme is an 8x8 atlas of 16x16 tiles in the same layout, so data/tiles.json (names, collision,
+Every theme is an 8x8 atlas of 32x32 tiles (script tiles drawn at 16x16 and doubled; painted ones at 32) in the same layout, so data/tiles.json (names, collision,
 behaviors) is shared and a theme only changes the look: Route 1's "grass" is office floor and its "tree" a wall
 with a cable tray, but it still walks and blocks the same. Rows 0-3 are the base tiles, rows 4-5 variants that
 MapView scatters for texture, row 6 props (solid) and decor (walkable).
@@ -19,7 +19,8 @@ import sys
 
 from PIL import Image
 
-T = 16
+T = 16    # script-drawn tile size
+ART = 32  # atlas tile size (OverworldTiles.ART_SIZE); script tiles are doubled
 COLS, ROWS = 8, 8
 OUT = "assets/tiles/%s.png"
 DEFAULT_SRC = "assets/tiles/placeholder_overworld.png"  # rows 0-3 of the default theme
@@ -1152,6 +1153,7 @@ def build(name: str, painters: dict) -> None:
             continue
         fn(t)
         sheet.paste(t.im, (cx * T, cy * T))
+    sheet = sheet.resize((COLS * ART, ROWS * ART), Image.NEAREST)  # script tiles are drawn at 16, the atlas is 32
     painted = "art_src/tiles/%s.png" % name  # a painted sheet (docs/art-prompts/12-tile-sheets.md) wins
     if os.path.exists(painted):
         sys.path.insert(0, "tools/art_import")

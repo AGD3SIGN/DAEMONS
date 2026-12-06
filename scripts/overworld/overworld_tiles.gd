@@ -9,6 +9,9 @@ extends RefCounted
 ## collision and behavior; MapView scatters them so big areas don't look stamped.
 
 const TILE_SIZE := 16
+## Atlas tiles are 32x32 texture pixels (2026-12-05: painted sheets keep their detail), drawn into the 16-pixel
+## world grid at half scale by MapView. The grid, movement and collision still count in 16-pixel cells.
+const ART_SIZE := 32
 const DEFAULT_THEME := "default"
 const SOURCE_ID := 0
 
@@ -28,7 +31,7 @@ static func tile_set(theme: String = DEFAULT_THEME) -> TileSet:
 	if _tile_sets.has(theme):
 		return _tile_sets[theme]
 	var ts := TileSet.new()
-	ts.tile_size = Vector2i(TILE_SIZE, TILE_SIZE)
+	ts.tile_size = Vector2i(ART_SIZE, ART_SIZE)
 	ts.add_custom_data_layer()
 	ts.set_custom_data_layer_name(0, "name")
 	ts.set_custom_data_layer_type(0, TYPE_STRING)
@@ -41,7 +44,7 @@ static func tile_set(theme: String = DEFAULT_THEME) -> TileSet:
 
 	var source := TileSetAtlasSource.new()
 	source.texture = load(texture_path(theme))
-	source.texture_region_size = Vector2i(TILE_SIZE, TILE_SIZE)
+	source.texture_region_size = Vector2i(ART_SIZE, ART_SIZE)
 	ts.add_source(source, SOURCE_ID)
 	_coords_by_name = {}
 	_variants_by_name = {}
