@@ -1,11 +1,11 @@
 class_name ControlHint
 extends PanelContainer
-## Overworld corner tag: "Space PHONE  M MAP  Z TALK" in the buttons of whatever you're holding, so a browser
-## player knows how to open the menu (player feedback, 2026-11-14). Hidden on touch (the overlay has
+## Overworld corner tag: "[Space] PHONE  [M] MAP  [Z] TALK" with the button art of whatever you're holding
+## (ButtonPrompt), so a browser player knows how to open the menu (player feedback, 2026-11-14). Hidden on touch (the overlay has
 ## real buttons), while a menu or dialogue is open, and when Options > CONTROL HINTS is off.
 
 var world: Overworld
-var _label: Label
+var _prompt: ButtonPrompt
 
 
 func _init() -> void:
@@ -16,21 +16,16 @@ func _init() -> void:
 	offset_right = -4
 	grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	modulate = Color(1, 1, 1, 0.85)
-	_label = Label.new()
-	add_child(_label)
-
-
-func _ready() -> void:
-	InputPrompts.scheme_changed.connect(func(_s: String) -> void: refresh())
-	refresh()
+	_prompt = ButtonPrompt.new([["menu", "PHONE"], ["map", "MAP"], ["ui_accept", "TALK"]], UiTheme.INK)
+	add_child(_prompt)
 
 
 func text() -> String:
-	return "%s PHONE  %s MAP  %s TALK" % [InputPrompts.label("menu"), InputPrompts.label("map"), InputPrompts.label("ui_accept")]
+	return _prompt.text()
 
 
 func refresh() -> void:
-	_label.text = text()
+	_prompt.refresh()
 
 
 func should_show() -> bool:

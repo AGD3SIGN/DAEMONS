@@ -6,6 +6,7 @@ extends Button
 ## Hovering (mouse) or tapping (touch) moves focus to it, like CursorButton, so every input shares one cursor.
 
 const CARET_W := 14.0
+const GLYPH_SCALE := 2
 
 var label_text := "":
 	set(value):
@@ -52,6 +53,13 @@ func shown_hint() -> String:
 	return key_hint if scheme == "keyboard" else ""
 
 
+## The pack's button art for hint_action (B, Circle, the X key...), or null to draw the text hint instead.
+func hint_glyph() -> Texture2D:
+	if hint_action.is_empty() or InputPrompts.scheme == "touch":
+		return null
+	return InputPrompts.glyph(hint_action)
+
+
 func set_enabled(enabled: bool) -> void:
 	disabled = not enabled
 	focus_mode = Control.FOCUS_ALL if enabled else Control.FOCUS_NONE
@@ -73,7 +81,12 @@ func _draw() -> void:
 		text_color = Color(BattleStyle.TEXT_MUTED, 0.6)
 	var hint := shown_hint()
 	var sk := BattleStyle.silkscreen()
-	if not hint.is_empty():
+	var pad := hint_glyph()
+	if pad != null:  # the controller's own button art, at 2x like the rest of the battle UI
+		var gs := pad.get_size() * GLYPH_SCALE
+		var cy := size.y * (0.3 if not type_id.is_empty() else 0.5)
+		draw_texture_rect(pad, Rect2(Vector2(roundf(size.x - 10 - gs.x), roundf(cy - gs.y / 2.0)), gs), false)
+	elif not hint.is_empty():
 		var hint_y := (size.y + sk.get_ascent(11)) / 2.0 - 1
 		if not type_id.is_empty():
 			hint_y = roundf(size.y * 0.3 + sk.get_ascent(11) / 2.0)  # the type tag takes the lower half
@@ -106,6 +119,8 @@ func text_room() -> float:
 	if not key_hint.is_empty() or not hint_action.is_empty():
 		var longest := key_hint if hint_action.is_empty() else "[%s]" % InputPrompts.label(hint_action).to_upper()
 		hint_w = BattleStyle.silkscreen().get_string_size(longest, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x + 10
+		if not hint_action.is_empty():
+			hint_w = maxf(hint_w, 20 * GLYPH_SCALE + 10)
 	if not type_id.is_empty():  # "■ NET": the widest tag is reserved, so every move button fits the same way
 		hint_w = maxf(hint_w, BattleStyle.silkscreen().get_string_size("PER", HORIZONTAL_ALIGNMENT_LEFT, -1,
 			TYPE_TAG_SIZE).x + TYPE_MARK + 14)

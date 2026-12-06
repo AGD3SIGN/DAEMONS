@@ -18,7 +18,7 @@ var finished := false
 
 var _card := VBoxContainer.new()
 var _roll := VBoxContainer.new()
-var _prompt := Label.new()
+var _prompt := ButtonPrompt.new([["ui_accept", "FOR THE TITLE"]])
 var _speed := 1.0
 var _rolling := false
 
@@ -52,8 +52,8 @@ func _ready() -> void:
 		gap.custom_minimum_size = Vector2(0, 10)
 		_roll.add_child(gap)
 	_roll.add_child(_label(String(data.get("thanks", "")), ACCENT))
-	_prompt.text = InputPrompts.press("ui_accept").to_upper() + " FOR THE TITLE"
-	_prompt.add_theme_color_override("font_color", MUTED)
+	_prompt.color = MUTED
+	_prompt.on_touch = true
 	_prompt.visible = false
 	add_child(_prompt)
 	_run()

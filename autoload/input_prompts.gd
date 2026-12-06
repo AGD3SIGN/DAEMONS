@@ -14,7 +14,18 @@ const LABELS := {
 	"touch":       {"ui_accept": "the check button", "ui_cancel": "the back button", "menu": "the menu button", "map": "Maps on your phone", "run": "push the d-pad far"},
 }
 
+## Button art per scheme (assets/ui/buttons/, from "UI Pixel Buttons" by dizeoakamatsu; see
+## tools/art_import/import_button_glyphs.py). No entry means the word is shown instead (Nintendo + and -, touch).
+const GLYPH_DIR := "res://assets/ui/buttons/"
+const GLYPHS := {
+	"keyboard":    {"ui_accept": "key_z", "ui_cancel": "key_x", "menu": "key_space", "map": "key_m", "run": "key_shift"},
+	"xbox":        {"ui_accept": "xbox_a", "ui_cancel": "xbox_b", "menu": "xbox_start", "map": "xbox_select", "run": "xbox_x"},
+	"playstation": {"ui_accept": "ps_cross", "ui_cancel": "ps_circle", "menu": "ps_start", "map": "ps_select", "run": "ps_square"},
+	"nintendo":    {"ui_accept": "nin_b", "ui_cancel": "nin_a", "run": "nin_y"},
+}
+
 var scheme: String = "keyboard"
+var _glyph_cache := {}
 
 
 func _ready() -> void:
@@ -57,6 +68,19 @@ static func brand_from_name(joy_name: String) -> String:
 func label(action: String, for_scheme: String = "") -> String:
 	var s := for_scheme if not for_scheme.is_empty() else scheme
 	return LABELS.get(s, LABELS["keyboard"]).get(action, action)
+
+
+## The button's picture for an action in the current scheme (or a given one); null when there isn't one
+## (touch, or a Nintendo +/-), so callers fall back to label().
+func glyph(action: String, for_scheme: String = "") -> Texture2D:
+	var s := for_scheme if not for_scheme.is_empty() else scheme
+	var id: String = GLYPHS.get(s, {}).get(action, "")
+	if id.is_empty():
+		return null
+	if not _glyph_cache.has(id):
+		var path := GLYPH_DIR + id + ".png"
+		_glyph_cache[id] = load(path) if ResourceLoader.exists(path) else null
+	return _glyph_cache[id]
 
 
 ## "press Z" / "press A" / "tap the check button" style verb + button.
