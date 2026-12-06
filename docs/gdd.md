@@ -39,7 +39,7 @@ The core loop is classic monster-collector: explore, battle, catch, build a stac
 
 ### Core loop
 
-1. Explore an area; step into hot zones (cable tangles, server racks, Wi-Fi dead zones) for wild encounters.
+1. Explore an area; step into hot zones (tall grass outdoors, cable tangles indoors, server racks, Wi-Fi dead zones) for wild encounters.
 2. Battle turn-based; weaken and catch with a Quarantine Key (menu-based, inside battle only).
 3. Build and train your Active Stack (6); store the rest in the Server Rack.
 4. Clear trainers, side tickets and quest chains for credits and items.
@@ -159,7 +159,7 @@ Root Valley is the only region at launch; it's longer than the original 13-area 
 - **Main path (in order):** Onboarding Town, Route 1: Cable Run, Patch Town, Route 2, Wi-Fi Dead Zone, Port City, Route 3, The Basement, DevOps Heights, Route 4, Power Plant, Abandoned Data Center, Cloud Summit, Data/Analytics Dept, SecOps Fortress, Mobile Dept, AI Lab, final route, HQ Tower.
 - **Change from the old plan:** the Power Plant now comes before the Abandoned Data Center, so the blackouts set up the forge reveal.
 - **Optional side areas:** two per act plus one post-game, each tied to the story, for extra creatures, items, sysadmin notes and quest chains. The full list (names, puzzles, story payoffs) is in docs/side-areas.md (decided 2026-12-05).
-- **Hot zones:** cable tangles (tall grass), server racks, Wi-Fi dead zones, water.
+- **Hot zones:** tall grass outdoors, cable tangles indoors (e.g. Route 1, a service corridor), server racks, Wi-Fi dead zones, water. (2026-12-05, Brandon: IT equipment stays inside buildings; outside, Forgelings live in tall grass, and outdoor props are nature: bushes, boulders, stumps.)
 - **Corruption on the map:** as the story goes on, later areas look more corrupted (flickering lights, glitched tiles); they heal after the restore.
 
 ## 6. Side Content & Long-Term Play

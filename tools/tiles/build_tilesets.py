@@ -1175,6 +1175,7 @@ def build(name: str, painters: dict) -> None:
     import nature  # separate trees for forests, seamless cable tangles and their "over" cells (row 7)
     nature.forest(sheet, name, LAYOUT)
     nature.cables(sheet, name, LAYOUT)
+    nature.outdoors(sheet, name, LAYOUT)  # tall grass and nature props outside; after cables, which it replaces
     nature.docks(sheet, name, LAYOUT)
     nature.roofs(sheet, name, LAYOUT)
     sheet.save(OUT % name)

@@ -327,3 +327,249 @@ def roofs(sheet: Image.Image, theme: str, layout: dict) -> None:
                 src += 8 if y < A // 2 else -8
             fixed.paste(tile.crop((0, src, A, src + 1)), (0, y))
         put(sheet, layout[slot], fixed)
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Outdoors (2026-12-05, Brandon: "keep the IT related equipment inside the buildings and then on the outside, have
+# like the 'tall grass' type that forgelings live in"). In these themes the hot zone (tile name cable_tangle, still
+# behavior hot_zone) is drawn as tall grass, and the props are nature: bush, boulder, stump, flowering bush, and
+# walkable pebbles and mushrooms. Indoor themes (and Route 1's service corridor) keep their cables and IT gear.
+OUTDOOR = {"town", "harbor", "terraces", "construction", "cloud", "security", "turbine_hall", "dead_zone"}
+
+
+def main_color(im: Image.Image) -> tuple:
+    counts = {}
+    for p in im.convert("RGB").getdata():
+        q = (p[0] // 6 * 6, p[1] // 6 * 6, p[2] // 6 * 6)
+        counts[q] = counts.get(q, 0) + 1
+    return max(counts, key=counts.get)
+
+
+def scale(col: tuple, k: float, add: int = 0) -> tuple:
+    return tuple(max(0, min(255, int(v * k) + add)) for v in col[:3])
+
+
+def mix(a: tuple, b: tuple, t: float) -> tuple:
+    return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
+
+
+def grass_ramp(g: tuple) -> dict:
+    """Tall grass colors from the area's ground grass: a little deeper and more saturated, like the handheld games."""
+    sat = tuple(int(v + (v - sum(g) / 3) * 0.35) for v in g)
+    return {"out": scale(sat, 0.26), "dark": scale(sat, 0.58), "mid": scale(sat, 0.8), "light": scale(mix(sat, (230, 240, 140), 0.25), 1.0, 8),
+            "floor": scale(sat, 0.42)}
+
+
+def clump(px, mask: dict, ox: int, oy: int, ramp: dict, blades: list) -> None:
+    """One clump of tall grass whose bottom row is oy + 15: blades as (base x, tip x, tip y, base width), back to
+    front. Each blade is lit on its left, shaded on its right and dark at its base; blades are outlined."""
+    owner = {}
+    for i, (bx, tx, ty, w) in enumerate(blades):
+        for y in range(ty, 16):
+            f = (y - ty) / max(1, 15 - ty)
+            cx = tx + (bx - tx) * f
+            hw = w / 2 * f + 0.35
+            for x in range(int(cx - hw - 1), int(cx + hw + 2)):
+                if abs(x + 0.5 - cx) <= hw:
+                    owner[(x, y)] = (i, (x + 0.5 - cx) / max(hw, 0.6), y)
+    for (x, y), (i, u, _) in owner.items():
+        if y >= 14:
+            col = ramp["dark"]
+        elif u < -0.35:
+            col = ramp["light"]
+        elif u > 0.35:
+            col = ramp["dark"]
+        else:
+            col = ramp["mid"]
+        left = owner.get((x - 1, y))
+        if left is not None and left[0] < i and u < -0.35:
+            col = ramp["out"]  # where a front blade overlaps one behind it
+        X, Y = (ox + x) % A, (oy + y) % A
+        px[X, Y] = col + (255,)
+        mask[(X, Y)] = True
+    for (x, y) in list(owner):
+        for d in ((1, 0), (-1, 0), (0, -1), (1, -1), (-1, -1)):
+            q = (x + d[0], y + d[1])
+            if q not in owner and q[1] < 16:
+                X, Y = (ox + q[0]) % A, (oy + q[1]) % A
+                if not mask.get((X, Y)) or mask[(X, Y)] == "edge":
+                    px[X, Y] = ramp["out"] + (255,)
+                    mask[(X, Y)] = "edge"
+
+
+# Clumps fan out from a narrow base, outer blades leaning out and shorter, so each reads as a tuft.
+BACK = [(5, 0, 6, 4), (11, 16, 6, 4), (6, 3, 2, 5), (10, 13, 2, 5), (8, 8, 0, 5)]
+FRONT = [(5, -1, 5, 4), (11, 17, 5, 4), (6, 2, 1, 5), (10, 14, 1, 5), (8, 8, 3, 6)]
+
+
+def tall_grass(g: tuple) -> tuple:
+    """One 32x32 tile of tall grass (it repeats seamlessly) and its mask of blade pixels."""
+    ramp = grass_ramp(g)
+    im = Image.new("RGBA", (A, A), ramp["floor"] + (255,))
+    px = im.load()
+    mask = {}
+    for ox in (-8, 8, 24):
+        clump(px, mask, ox, 0, ramp, BACK)
+    for ox in (0, 16):
+        clump(px, mask, ox, 16, ramp, FRONT)
+    return im, mask
+
+
+def over_grass(tile: Image.Image, mask: dict) -> Image.Image:
+    """Drawn above someone standing in tall grass: the front row of blades, so their legs and waist disappear."""
+    out = Image.new("RGBA", (A, A), (0, 0, 0, 0))
+    src = tile.load()
+    for y in range(A):
+        for x in range(A):
+            if y >= 24 or (y >= 15 and mask.get((x, y))):
+                out.putpixel((x, y), src[x, y])
+    return out
+
+
+def blob(size: tuple, circles: list) -> dict:
+    """Pixels inside any of the circles (cx, cy, r) -> the circle it's most inside (for shading)."""
+    out = {}
+    for y in range(size[1]):
+        for x in range(size[0]):
+            best = None
+            for c in circles:
+                d = ((x + 0.5 - c[0]) ** 2 + (y + 0.5 - c[1]) ** 2) ** 0.5 / c[2]
+                if d <= 1 and (best is None or d < best[0]):
+                    best = (d, c)
+            if best:
+                out[(x, y)] = best[1]
+    return out
+
+
+def shade_blob(im: Image.Image, shape: dict, ramp: list, outline: tuple, speckle: int = 0, seed: int = 1) -> None:
+    """Paints a blob lit from the top left: ramp is dark -> light (4 colors). speckle adds leaf clusters."""
+    px = im.load()
+    rng = random.Random(seed)
+    for (x, y), (cx, cy, r) in shape.items():
+        nx, ny = (x + 0.5 - cx) / r, (y + 0.5 - cy) / r
+        lit = -0.6 * nx - 0.8 * ny  # light from the top left
+        k = 0 if lit < -0.35 else 1 if lit < 0.15 else 2 if lit < 0.55 else 3
+        if speckle and rng.random() < speckle / 100:
+            k = min(3, k + 1) if rng.random() < 0.6 else max(0, k - 1)
+        px[x, y] = ramp[k] + (255,)
+    for (x, y) in shape:
+        for d in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            q = (x + d[0], y + d[1])
+            if q not in shape and 0 <= q[0] < A and 0 <= q[1] < A:
+                px[q] = outline + (255,)
+
+
+def ground_shadow(im: Image.Image, cx: float, cy: float, rx: float, ry: float) -> None:
+    px = im.load()
+    for y in range(A):
+        for x in range(A):
+            if ((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2 <= 1:
+                px[x, y] = scale(px[x, y], 0.7) + (255,)
+
+
+def nature_props(grass: Image.Image, g: tuple) -> dict:
+    ramp = grass_ramp(g)
+    leaf = [ramp["dark"], scale(ramp["mid"], 0.92), ramp["mid"], ramp["light"]]
+    out_leaf = ramp["out"]
+    tile = lambda: grass.copy().convert("RGBA")
+    props = {}
+    # Bush: a round shrub.
+    im = tile()
+    ground_shadow(im, 18, 27, 12, 4)
+    shade_blob(im, blob((A, A), [(16, 17, 10), (10, 20, 7), (22, 20, 7), (16, 11, 7)]), leaf, out_leaf, 22, 3)
+    props["prop_a"] = im
+    # Boulder.
+    stone = mix(g, (150, 150, 150), 0.8)
+    im = tile()
+    ground_shadow(im, 18, 27, 12, 4)
+    rock = blob((A, A), [(15, 20, 9), (21, 22, 7), (11, 23, 6)])
+    shade_blob(im, rock, [scale(stone, 0.55), scale(stone, 0.75), stone, scale(stone, 1.15, 12)], scale(stone, 0.28), 8, 5)
+    p = im.load()
+    for x, y in ((14, 16), (15, 17), (15, 18), (16, 19), (20, 21), (21, 22)):  # a crack
+        p[x, y] = scale(stone, 0.4) + (255,)
+    props["prop_b"] = im
+    # Tree stump with rings.
+    wood, bark = (178, 132, 82), (112, 74, 44)
+    im = tile()
+    ground_shadow(im, 18, 27, 11, 4)
+    p = im.load()
+    for y in range(14, 27):
+        for x in range(8, 25):
+            if abs(x + 0.5 - 16) <= 8 - (1 if y > 24 else 0):
+                p[x, y] = (scale(bark, 1.15) if x < 12 else bark if x < 21 else scale(bark, 0.75)) + (255,)
+    for x in range(9, 24, 4):
+        for y in range(16, 26):
+            p[x, y] = scale(bark, 0.6) + (255,)
+    top = blob((A, A), [(16, 14, 8)])
+    top = {k: v for k, v in top.items() if abs(k[1] + 0.5 - 14) <= 4.2}
+    for (x, y) in top:
+        d = ((x + 0.5 - 16) ** 2 + ((y + 0.5 - 14) * 2) ** 2) ** 0.5
+        p[x, y] = (wood if int(d) % 3 else scale(wood, 0.78)) + (255,)
+    for (x, y) in list(top) + [(x, y) for y in range(14, 27) for x in range(8, 25) if abs(x + 0.5 - 16) <= 8 - (1 if y > 24 else 0)]:
+        for d in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            q = (x + d[0], y + d[1])
+            if q not in top and not (14 <= q[1] < 27 and abs(q[0] + 0.5 - 16) <= 8 - (1 if q[1] > 24 else 0)) and 0 <= q[0] < A and 0 <= q[1] < A:
+                p[q] = scale(bark, 0.35) + (255,)
+    props["prop_c"] = im
+    # Flowering bush.
+    im = tile()
+    ground_shadow(im, 18, 27, 12, 4)
+    shape = blob((A, A), [(16, 18, 9), (10, 21, 6), (22, 21, 6), (16, 12, 6)])
+    shade_blob(im, shape, leaf, out_leaf, 18, 7)
+    p = im.load()
+    rng = random.Random(11)
+    spots = [k for k in shape if 2 < k[0] < 29 and k[1] < 25]
+    for _ in range(9):
+        x, y = rng.choice(spots)
+        for q, col in (((x, y), (236, 92, 104)), ((x + 1, y), (250, 160, 170)), ((x, y + 1), (180, 56, 72))):
+            if q in shape:
+                p[q] = col + (255,)
+    props["prop_d"] = im
+    # Walkable: pebbles and a clover tuft.
+    im = tile()
+    p = im.load()
+    for cx, cy, r in ((9, 22, 2.2), (14, 24, 1.6), (22, 12, 2.0)):
+        peb = blob((A, A), [(cx, cy, r)])
+        for (x, y) in peb:
+            p[x, y] = (scale(stone, 1.1, 10) if y + 0.5 < cy and x + 0.5 < cx else stone) + (255,)
+        p[int(cx), int(cy + r)] = scale(stone, 0.45) + (255,)
+    for x, y in ((20, 22), (21, 21), (22, 22), (21, 23), (19, 21), (23, 21)):
+        p[x, y] = (ramp["light"] if (x + y) % 2 else ramp["dark"]) + (255,)
+    props["decor_a"] = im
+    # Walkable: two mushrooms.
+    im = tile()
+    p = im.load()
+    cap, spot, stem = (200, 70, 56), (250, 236, 220), (236, 222, 196)
+    for cx, cy, r in ((12, 19, 4.5), (21, 23, 3.2)):
+        for y in range(int(cy), int(cy + r * 1.1)):
+            for x in range(int(cx - r * 0.35), int(cx + r * 0.35) + 1):
+                p[x, y] = (stem if x < cx else scale(stem, 0.85)) + (255,)
+        hat = {k: v for k, v in blob((A, A), [(cx, cy, r)]).items() if k[1] + 0.5 <= cy}
+        for (x, y) in hat:
+            p[x, y] = (scale(cap, 1.15) if x < cx - 1 and y < cy - r / 2 else cap) + (255,)
+        p[int(cx - r / 3), int(cy - r / 2)] = spot + (255,)
+        p[int(cx + r / 3), int(cy - r / 3)] = spot + (255,)
+        for (x, y) in hat:
+            for d in ((1, 0), (-1, 0), (0, -1)):
+                q = (x + d[0], y + d[1])
+                if q not in hat and p[q][:3] != stem and p[q][:3] != scale(stem, 0.85):
+                    p[q] = scale(cap, 0.35) + (255,)
+    props["decor_b"] = im
+    return props
+
+
+def outdoors(sheet: Image.Image, theme: str, layout: dict) -> bool:
+    if theme not in OUTDOOR:
+        return False
+    grass = cell(sheet, layout["grass"])
+    g = main_color(grass)
+    tile, mask = tall_grass(g)
+    over = over_grass(tile, mask)
+    for i in range(4):
+        put(sheet, PATTERN[i], tile)
+        put(sheet, OVER[i], over)
+    put(sheet, layout["cable_tangle"], tile)
+    put(sheet, layout["cable_tangle#1"], tile)
+    for slot, im in nature_props(grass, g).items():
+        put(sheet, layout[slot], im)
+    return True
