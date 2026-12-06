@@ -21,6 +21,6 @@ func can_interact() -> bool:
 func interact() -> void:
 	GameState.flags[flag] = true
 	GameState.bag[item_id] = int(GameState.bag.get(item_id, 0)) + count
-	AudioManager.play_sfx("confirm")
+	AudioManager.play_jingle("item_get")
 	var item_name: String = DataRegistry.get_item(item_id)["name"]
 	await world.show_message("You found %s%s!" % [item_name, " x%d" % count if count > 1 else ""])

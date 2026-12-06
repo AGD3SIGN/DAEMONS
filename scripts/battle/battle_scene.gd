@@ -415,14 +415,15 @@ func _trainer_rewards() -> void:
 	var prize := int(config.get("prize", 0))
 	if prize > 0:
 		GameState.credits += prize
-		AudioManager.play_sfx("confirm")
+		AudioManager.play_sfx("coins")
 		await text_box.show_text("You got %d CR for winning!" % prize)
 	var cert: String = config.get("cert", "")
 	if not cert.is_empty() and not cert in GameState.certifications:
 		GameState.certifications.append(cert)
-		AudioManager.play_sfx("confirm")
+		AudioManager.play_jingle("cert")
 		await text_box.show_text("You earned the %s!" % DataRegistry.certifications[cert]["name"])
 		for pair: Array in GameState.apply_story_upgrades():  # "cert" upgrade triggers
+			AudioManager.play_jingle("upgrade")
 			await text_box.show_text("%s upgraded into %s!" % [pair[0], pair[1]])
 
 
@@ -456,6 +457,8 @@ func _black_out() -> void:
 	GameState.location = GameState.last_help_desk.duplicate()
 	GameState.repel_steps = 0
 	var dropped := " You dropped %d CR in the panic" % lost if lost > 0 else ""
+	AudioManager.stop_music()
+	AudioManager.play_jingle("blackout")
 	await text_box.show_text("Everything went dark...%s and rushed back to the Help Desk." % dropped)
 
 
@@ -473,6 +476,7 @@ func _play_upgrade(d: DaemonInstance, index: int, target: String) -> void:
 	var interval := 0.45
 	var cancelled := false
 	var calm := Settings.calm_effects()  # SHAKE & FLASH off: slow swaps, no bright white
+	AudioManager.play_sfx("upgrade_charge")
 	for i in (6 if calm else 16):
 		_upgrade_sprite.texture = new_texture if i % 2 == 1 else old_texture
 		_upgrade_sprite.self_modulate = Color.WHITE if calm else Color(6, 6, 6)
@@ -493,6 +497,7 @@ func _play_upgrade(d: DaemonInstance, index: int, target: String) -> void:
 	flash.tween_property(_upgrade_overlay, "color", UPGRADE_BG if Settings.calm_effects() else Color.WHITE, 0.15 * time_scale)
 	flash.tween_property(_upgrade_overlay, "color", UPGRADE_BG, 0.35 * time_scale)
 	_upgrade_sprite.texture = new_texture
+	AudioManager.play_jingle("upgrade")
 	await flash.finished
 	var old_name := d.display_name()
 	d.evolve(target)

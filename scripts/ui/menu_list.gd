@@ -111,6 +111,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("ui_accept"):
 		_try_pick(_cursor)
 	elif event.is_action_pressed("ui_cancel") and cancellable:
+		AudioManager.play_sfx("cancel")
 		_finish("cancel", _cursor)
 	elif allow_lr and event.is_action_pressed("ui_left"):
 		_finish("left", _cursor)

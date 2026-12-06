@@ -1201,7 +1201,7 @@ func _buy(stock: Array) -> void:
 		var item_name: String = DataRegistry.get_item(item_id)["name"]
 		if await world.ask("%d %s will be %d CR. OK?" % [qty, item_name, qty * Shop.price(item_id)]):
 			var reason := Shop.buy(item_id, qty)
-			AudioManager.play_sfx("confirm")
+			AudioManager.play_sfx("coins" if reason.is_empty() else "error")
 			await _say(reason if not reason.is_empty() else "Here you go! Thank you.")
 
 
@@ -1228,7 +1228,7 @@ func _sell() -> void:
 			continue
 		if await world.ask("I can pay %d CR for that. OK?" % (qty * Shop.sell_price(item_id))):
 			var reason := Shop.sell(item_id, qty)
-			AudioManager.play_sfx("confirm")
+			AudioManager.play_sfx("coins" if reason.is_empty() else "error")
 			await _say(reason if not reason.is_empty() else "Turned over the item and received %d CR." % (qty * Shop.sell_price(item_id)))
 
 

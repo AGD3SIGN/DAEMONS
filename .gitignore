@@ -20,3 +20,6 @@ mono_crash.*.json
 
 # Local Apple Team ID for iOS exports (tools/export_ios.sh)
 .ios_team_id
+
+# Downloaded asset packs: only the pieces we use are copied into assets/ (tools/audio/import_pack_audio.py)
+/art_src/packs/

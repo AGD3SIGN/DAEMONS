@@ -63,6 +63,7 @@ func _ready() -> void:
 	_read_data()
 	_build()
 	_build_menu()
+	AudioManager.play_music("title")
 	_reduced = Settings.wants_reduced_motion()
 	vertical = InputPrompts.scheme == "touch"
 	InputPrompts.scheme_changed.connect(_on_scheme_changed)

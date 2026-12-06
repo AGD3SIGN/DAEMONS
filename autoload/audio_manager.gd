@@ -1,11 +1,16 @@
 extends Node
 ## Plays music, jingles and one-shot SFX, and owns volume settings.
-## Music: play_music("town") loads res://assets/audio/music/town.ogg (or .wav/.mp3) and loops it.
-## Until the soundtrack exists the hooks are silent, but `current_music` still tracks what
-## should be playing (tests check it). Track ids used so far: town, route, dead_zone, help_desk,
-## department, battle_wild, battle_trainer, battle_rival, battle_boss, victory. Jingles: heal.
-## Until real SFX exist, a few placeholder blips are synthesized in code (square waves).
-## Real files at res://assets/audio/sfx/<id>.wav or .ogg replace them automatically.
+## Music: play_music("town") loads res://assets/audio/music/town.ogg (or .wav/.mp3) and loops it;
+## `current_music` tracks what should be playing (tests check it). Jingles pause the music and resume it.
+## The sounds come from the Ninja Adventure pack (CC0), copied in by tools/audio/import_pack_audio.py, which
+## lists every id and its file (2026-12-06). Ids:
+##   music:   title, town, route, dead_zone, help_desk, department, battle_wild, battle_trainer,
+##            battle_rival, battle_boss, victory
+##   jingles: heal, level_up, captured, new_forgeling, upgrade, item_get, cert, blackout
+##   sfx:     select, confirm, cancel, click, error, unlock, coins, phone, bump, lane, trip, alarm,
+##            send_out, recall, move_physical, move_special, miss, hit_weak, hit, hit_super, hit_crit,
+##            status, heal_hp, stat_up, stat_down, faint, throw_key, capture_shake, break_free, upgrade_charge
+## A missing file falls back to the square-wave blips below (or silence).
 
 const SFX_DIR := "res://assets/audio/sfx/"
 const MUSIC_DIR := "res://assets/audio/music/"
@@ -34,6 +39,7 @@ var last_jingle: String = ""
 
 var _sfx_cache: Dictionary = {}
 var _music_player: AudioStreamPlayer
+var _jingles_playing := 0
 
 
 func play_music(track_id: String) -> void:
@@ -52,6 +58,7 @@ func play_music(track_id: String) -> void:
 	_music_player.stream = stream
 	_music_player.volume_db = linear_to_db(maxf(music_volume, 0.0001))
 	_music_player.play()
+	_music_player.stream_paused = _jingles_playing > 0
 
 
 func stop_music() -> void:
@@ -72,8 +79,18 @@ func play_jingle(jingle_id: String) -> void:
 	player.stream = stream
 	player.volume_db = linear_to_db(maxf(music_volume, 0.0001))
 	add_child(player)
-	player.finished.connect(player.queue_free)
+	_jingles_playing += 1
+	if _music_player != null:
+		_music_player.stream_paused = true  # the fanfare plays alone, then the music picks up where it was
+	player.finished.connect(_jingle_done.bind(player))
 	player.play()
+
+
+func _jingle_done(player: AudioStreamPlayer) -> void:
+	player.queue_free()
+	_jingles_playing = maxi(_jingles_playing - 1, 0)
+	if _jingles_playing == 0 and _music_player != null:
+		_music_player.stream_paused = false
 
 
 func _find_stream(dir: String, id: String) -> AudioStream:

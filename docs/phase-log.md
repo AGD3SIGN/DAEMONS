@@ -4,6 +4,24 @@ Newest entries at the top. Each entry: what's done, decisions, what's next.
 
 ---
 
+## 2026-12-06 — Real audio: Ninja Adventure music, jingles and sounds
+
+Brandon: "add the Ninja Adventure audio to the game, but put the audio where it obviously belongs. Forgelings level
+up, successes, etc." The pack is CC0 (Pixel-boy & AAA); credited in the demo-end credits anyway.
+- `tools/audio/import_pack_audio.py` copies 11 music tracks, 8 jingles and 30 sounds into `assets/audio/` under the
+  ids AudioManager uses. The id -> file table lives in that script: change a line and re-run it to swap a sound.
+- New sound moments: send out / recall, attack (physical whoosh, special chime), miss, hits by strength (weak, normal,
+  super effective, critical), status, heal, stat up / down, faint, Quarantine Key throw, shakes, break free, capture
+  jingle, level-up jingle, upgrade charge + jingle, cert jingle, item jingle (found or given), new-Forgeling jingle
+  (starter, gifts), black-out jingle, coins (prize money, shop), menu cancel, title music.
+- Jingles pause the music and resume it when they finish.
+- `art_src/packs/` is gitignored: only the pieces we use are copied into the game.
+- Test: `test_audio.gd` checks every sound, jingle and track the code or maps ask for has a file.
+
+**Next:** Brandon listens and swaps any sound that doesn't fit.
+
+---
+
 ## 2026-12-05 — Handheld proportions: smaller characters, tall grass outside, GBA-style houses
 
 Brandon compared the game with the handheld games: "My character looks like a giant", "keep the IT related equipment

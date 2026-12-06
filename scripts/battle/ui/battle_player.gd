@@ -72,6 +72,7 @@ func _play_event(e: Dictionary) -> void:
 				if err != null:
 					_sprite(side).texture = err
 			_sprite(side).flip_h = side == BattleState.PLAYER and DaemonSprites.flip_back(d.species_id)
+			AudioManager.play_sfx("send_out")
 			await _anim_enter(side)
 			_rest(side)
 			if side == BattleState.FOE:
@@ -82,9 +83,11 @@ func _play_event(e: Dictionary) -> void:
 		"switch_out":
 			_aura(side).looping = false  # Looping ends when it leaves
 			await _say(text, false)
+			AudioManager.play_sfx("recall")
 			await _anim_exit(side)
 			_panel(side).visible = false
 		"move_missed":
+			AudioManager.play_sfx("miss")
 			await _anim_dodge(BattleState.opponent(side))
 			await _say(text)
 		"move_used":
@@ -92,6 +95,7 @@ func _play_event(e: Dictionary) -> void:
 			await _say(text, false)
 			var category := String(DataRegistry.get_move(String(e.get("move", ""))).get("category", "physical"))
 			_hold_pose(side, "attack" if category == "physical" else "special")
+			AudioManager.play_sfx("move_physical" if category == "physical" else "move_special")
 			await _anim_lunge(side)
 			await _play_move_fx(side, String(e.get("move", "")))
 			_release_pose(side)
@@ -112,6 +116,7 @@ func _play_event(e: Dictionary) -> void:
 			await _panel(side).animate_uptime(int(e["uptime"]), int(e["max_uptime"]))
 			_release_pose(side)
 		"heal", "revived":
+			AudioManager.play_sfx("heal_hp")
 			if int(e.get("target_index", -1)) == _active[side]:
 				await _panel(side).animate_uptime(int(e["uptime"]), int(e["max_uptime"]))
 			await _say(text)
@@ -119,6 +124,7 @@ func _play_event(e: Dictionary) -> void:
 			await _panel(side).animate_uptime(int(e["uptime"]), int(e["max_uptime"]))
 			await _say(text)
 		"status_applied":
+			AudioManager.play_sfx("status")
 			if e["status"] == "looping":
 				_aura(side).looping = true
 			if e["status"] != "looping":
@@ -134,12 +140,14 @@ func _play_event(e: Dictionary) -> void:
 				_rest(side)
 			await _say(text)
 		"stat_changed":
+			AudioManager.play_sfx("stat_up" if int(e["delta"]) > 0 else "stat_down")
 			await _anim_tint(side, int(e["delta"]) > 0)
 			await _say(text)
 		"fainted":
 			_aura(side).status = ""
 			_aura(side).looping = false
 			_hold_pose(side, "faint")
+			AudioManager.play_sfx("faint")
 			await _anim_faint(side)
 			_held[side] = false
 			_panel(side).visible = false
@@ -158,16 +166,20 @@ func _play_event(e: Dictionary) -> void:
 		"item_used":
 			await _say(text)
 			if int(e["target_index"]) == -1:
+				AudioManager.play_sfx("throw_key")
 				await _anim_throw_key()
 		"capture_shake":
+			AudioManager.play_sfx("capture_shake")
 			await _anim_stage_passed(int(e["n"]) - 1)
 			await _say(text, false)
 		"capture_failed":
 			await _anim_stage_failed(int(e["shakes"]))
+			AudioManager.play_sfx("break_free")
 			await _anim_break_free()
 			await _say(text)
 			view.capture_meter.visible = false
 		"captured":
+			AudioManager.play_jingle("captured")
 			await _anim_captured()
 			await _say(text)
 			view.capture_meter.visible = false
@@ -197,6 +209,7 @@ func _play_level_up(e: Dictionary, text: String) -> void:
 		panel.set_uptime(roundi(panel.shown_uptime) + int(gains["uptime"]), panel.max_uptime + int(gains["uptime"]))
 		panel.exp_ratio = 0.0
 		await panel.animate_exp(exp_fraction(index))
+	AudioManager.play_jingle("level_up")
 	await _say(text)
 	var lines := PackedStringArray()
 	for stat: String in DaemonInstance.STATS:
@@ -510,6 +523,7 @@ static func hit_strength(e: Dictionary) -> String:
 ##   weak: two soft blinks, a 1px nudge      normal: three blinks, a 3px shake
 ##   super: hard shake, a quick white flash  crit: bigger shake with a jolt, a stronger flash and a burst of sparks
 func _hit_flash(side: int, strength: String = "normal") -> void:
+	AudioManager.play_sfx({"weak": "hit_weak", "super": "hit_super", "crit": "hit_crit"}.get(strength, "hit"))
 	var s := _sprite(side)
 	if Settings.calm_effects():  # SHAKE & FLASH off: one soft dip, no shake, no white flash
 		var dip := _tween()

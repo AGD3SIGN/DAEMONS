@@ -141,7 +141,7 @@ func _command(step: Dictionary) -> void:
 		"give_item":
 			var count := int(step.get("count", 1))
 			GameState.bag[step["item"]] = int(GameState.bag.get(step["item"], 0)) + count
-			AudioManager.play_sfx("confirm")
+			AudioManager.play_jingle("item_get")
 			var item_name: String = DataRegistry.get_item(step["item"])["name"]
 			await world.show_message("You received %s%s!" % [item_name, " x%d" % count if count > 1 else ""])
 		"give_daemon":
@@ -149,7 +149,7 @@ func _command(step: Dictionary) -> void:
 			rng.randomize()
 			var d := DaemonInstance.create(step["species"], int(step["level"]), rng, 1)
 			var where := GameState.add_daemon(d)
-			AudioManager.play_sfx("confirm")
+			AudioManager.play_jingle("new_forgeling")
 			await world.show_message("You received %s!" % d.display_name())
 			if where == "rack":
 				await world.show_message("Your stack is full, so %s went to the Server Rack." % d.display_name())
@@ -176,7 +176,7 @@ func _command(step: Dictionary) -> void:
 		"give_cert":
 			if not step["cert"] in GameState.certifications:
 				GameState.certifications.append(step["cert"])
-				AudioManager.play_sfx("confirm")
+				AudioManager.play_jingle("cert")
 				await world.show_message("You earned the %s!" % DataRegistry.certifications[step["cert"]]["name"])
 				await _story_upgrades()
 		"open_shop":
@@ -193,7 +193,7 @@ func _command(step: Dictionary) -> void:
 			GameState.add_daemon(starter)
 			GameState.flags["got_starter"] = true
 			GameState.flags["starter_" + species_id] = true
-			AudioManager.play_jingle("heal")
+			AudioManager.play_jingle("new_forgeling")
 			await world.show_message("You received %s!" % starter.display_name())
 		"move_player":
 			await world.move_player(step["path"])
@@ -235,7 +235,7 @@ func _command(step: Dictionary) -> void:
 ## Upgrades triggered by a story flag or a Certification (species "trigger": "flag" / "cert").
 func _story_upgrades() -> void:
 	for pair: Array in GameState.apply_story_upgrades():
-		AudioManager.play_jingle("heal")
+		AudioManager.play_jingle("upgrade")
 		await world.show_message("%s upgraded into %s!" % [pair[0], pair[1]])
 
 
