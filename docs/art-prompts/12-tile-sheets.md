@@ -499,7 +499,7 @@ TILE SHEET — HOUSES AND HELP DESKS (WARM OFFICE)
 MOOD: Warm, cozy small-town office: wooden floor, cream walls. Matches the Onboarding Town battle background.
 KEY PALETTE: #9E6C46 wood floor, #6D4A36 wood dark, #C07D42 wood light, #E8D2AD wall cream, #B49674 wall shade, #8F5E3B trim brown, #3A4150 rack, #40E060 LED green, #B84848 rug red, #F0D060 rug gold.
 
-SQUARES: 20 tiles in 4 rows of 6, left to right (numbers are column 1-6):
+SQUARES: 21 tiles in 4 rows of 6, left to right (numbers are column 1-6):
 ROW 1:
   1. FLOOR, plain: the main indoor floor. Must tile seamlessly on all four sides.
   2. SERVICE COUNTER: a long front desk seen from the front-top. Tiles left and right (the counter is several squares long).
@@ -524,7 +524,7 @@ ROW 3:
 ROW 4:
   1. DECOR (walkable): a coil of blue cable on the floor.
   2. DECOR (walkable): a dropped screwdriver.
-  3. EMPTY
+  3. TERMINAL: the Swag Store kiosk, a small standing computer seen from the front-top, screen lit.
   4. EMPTY
   5. EMPTY
   6. EMPTY

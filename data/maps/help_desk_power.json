@@ -12,12 +12,13 @@
     "t": "table",
     "p": "plant",
     "r": "rug",
-    "C": "counter"
+    "C": "counter",
+    "T": "terminal"
   },
   "rows": [
     "IIIIIIIIIIIII",
     "IIIIIIIIIIIII",
-    "Ip________ccI",
+    "IT________ccI",
     "I__CCCCCCC__I",
     "I___________I",
     "I___________I",
@@ -71,6 +72,12 @@
       "x": 10,
       "y": 2,
       "dialogue": "server_rack"
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 2,
+      "dialogue": "swag_store"
     }
   ],
   "music": "help_desk"

@@ -261,7 +261,8 @@
   "prop_c",
   "prop_d",
   "decor_a",
-  "decor_b"
+  "decor_b",
+  "terminal"
  ],
  "desk_support": [
   "floor",

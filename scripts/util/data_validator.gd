@@ -34,6 +34,7 @@ const DIALOGUE_COMMANDS := {
 	"hide_npc": ["npc"],
 	"open_shop": ["stock"],
 	"open_rack": [],
+	"open_swag_store": [],
 	"name_player": [],
 	"choose_starter": ["options"],
 	"move_player": ["path"],

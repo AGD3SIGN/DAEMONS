@@ -778,5 +778,16 @@
         }
       ]
     }
+  ],
+  "swag_store": [
+    {
+      "text": "SWAG STORE KIOSK. \"Your Kudos, redeemed for things. Terms and conditions apply.\""
+    },
+    {
+      "cmd": "open_swag_store"
+    },
+    {
+      "text": "The kiosk prints a receipt nobody asked for."
+    }
   ]
 }

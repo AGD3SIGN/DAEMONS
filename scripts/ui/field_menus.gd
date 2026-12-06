@@ -656,21 +656,28 @@ func stack_screen() -> void:
 			break
 		start = r["index"]
 		var d: DaemonInstance = GameState.active_stack[start]
-		var choice := await sub.choose(d.display_name(), PackedStringArray(["SUMMARY", "MOVES", "SWAP", "ITEM", "CANCEL"]))
+		var options := PackedStringArray(["SUMMARY", "MOVES", "SWAP", "ITEM"])
+		if GameState.swag.has("remote_support"):
+			options.append("RACK")  # Remote Support perk (Swag Store): the Server Rack from anywhere, no healing
+		options.append("CANCEL")
+		var choice := await sub.choose(d.display_name(), options)
 		sub.close()
 		if choice["action"] != "pick":
 			continue
-		match choice["index"]:
-			0:
+		match options[choice["index"]]:
+			"SUMMARY":
 				await summary.open(GameState.active_stack, start)
-			1:
+			"MOVES":
 				await moves_screen(d)
-			2:
+			"RACK":
+				await rack_screen()
+				start = 0
+			"SWAP":
 				var other := await list.choose("Swap %s with?" % d.display_name(), stack_rows(), [], start)
 				if other["action"] == "pick":
 					GameState.swap_stack(start, other["index"])
 					start = other["index"]
-			3:
+			"ITEM":
 				var item_id := await _pick_bag_item("Use which item?", func(id: String) -> bool: return ItemUse.needs_target(id))
 				if not item_id.is_empty():
 					await _use_on(item_id, d)
@@ -1087,6 +1094,16 @@ func cmdb_screen() -> void:
 
 
 # --- Server Rack -------------------------------------------------------------
+
+## The Help Desk Swag Store (Kudos Points for swag, perks and supplies), over the world.
+func swag_store() -> void:
+	if world != null and world.auto_choice != null:
+		return  # scripted runs don't shop
+	if world != null:
+		world.text_box.visible = false  # the kiosk's greeting would sit over the store
+		world._speaker_tab.visible = false
+	await SwagStore.present(self)
+
 
 func rack_screen() -> void:
 	var options := PackedStringArray(["WITHDRAW", "DEPOSIT", "MOVE", "CLOSE"])

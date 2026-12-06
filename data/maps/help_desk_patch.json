@@ -12,12 +12,13 @@
     "t": "table",
     "p": "plant",
     "r": "rug",
-    "C": "counter"
+    "C": "counter",
+    "T": "terminal"
   },
   "rows": [
     "IIIIIIIIIIIII",
     "IIIIIIIIIIIII",
-    "Ip________ccI",
+    "IT________ccI",
     "I__CCCCCCC__I",
     "I___________I",
     "I___________I",
@@ -49,8 +50,9 @@
       "dialogue": "help_desk_tech",
       "look": {
         "shirt": "#3858c0",
-        "hair": "#902020"
-      , "sprite": "help_desk_tech"}
+        "hair": "#902020",
+        "sprite": "help_desk_tech"
+      }
     },
     {
       "type": "npc",
@@ -61,8 +63,9 @@
       "dialogue": "supply_closet_patch",
       "look": {
         "shirt": "#a04040",
-        "hair": "#303030"
-      , "sprite": "supply_clerk"}
+        "hair": "#303030",
+        "sprite": "supply_clerk"
+      }
     },
     {
       "type": "sign",
@@ -79,11 +82,28 @@
       "dialogue": "patch_patron",
       "look": {
         "shirt": "#80a040",
-        "hair": "#c0a060"
-      , "sprite": "courier"}
+        "hair": "#c0a060",
+        "sprite": "courier"
+      }
     },
-    {"type": "sign", "x": 11, "y": 2, "dialogue": "patch_router"},
-    {"type": "sign", "x": 1, "y": 6, "dialogue": "backup_copy_offsite"}
+    {
+      "type": "sign",
+      "x": 11,
+      "y": 2,
+      "dialogue": "patch_router"
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 6,
+      "dialogue": "backup_copy_offsite"
+    },
+    {
+      "type": "sign",
+      "x": 1,
+      "y": 2,
+      "dialogue": "swag_store"
+    }
   ],
   "music": "help_desk"
 }

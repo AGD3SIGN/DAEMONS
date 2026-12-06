@@ -29,6 +29,7 @@ extends RefCounted
 ##   {"cmd": "show_npc", "npc": "kevin_burst", "facing": "up"}  /  {"cmd": "hide_npc", "npc": "kevin_burst"}
 ##   {"cmd": "open_shop", "stock": ["coffee", "thumb_drive"]}   Supply Closet buy/sell
 ##   {"cmd": "open_rack"}                                         Server Rack storage
+##   {"cmd": "open_swag_store"}                                   Swag Store: spend Kudos Points (Kudos, rewards.json)
 ##   {"cmd": "name_player"}                                       pick or type the player's name
 ##   {"cmd": "choose_starter", "options": ["chipmunk", "pingo", "glowbit"], "level": 5}
 ##        sets flags got_starter and starter_<species>
@@ -183,6 +184,8 @@ func _command(step: Dictionary) -> void:
 			await world.field_menus.shop(step["stock"])
 		"open_rack":
 			await world.field_menus.rack_screen()
+		"open_swag_store":
+			await world.field_menus.swag_store()
 		"name_player":
 			GameState.player_name = await world.field_menus.choose_name()
 		"choose_starter":
